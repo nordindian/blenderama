@@ -5,6 +5,9 @@
 `solar_panels_stickman_hindi.mp4`: 2:43, Hindi narration and labels, no background music (sound effects only),
 ending with a request to subscribe to InfoCapsule4U.
 
+`solar_india_shorts_hindi.mp4`: 1:59, 1080x1920 for YouTube Shorts, Hindi, rewritten for India: flat concrete roof,
+PM Surya Ghar application, DISCOM approval, earthing and lightning arrester, net meter, subsidy in rupees. Captions are burned in.
+
 The animation is authored in Python and baked to normal keyframes, so `solar_panels_stickman.blend`
 opens and plays in stock Blender without these scripts.
 
@@ -31,11 +34,18 @@ For the Hindi version, also `pip install uharfbuzz fonttools`, then use the same
     python audio.py solar_panels_stickman_hindi.json mix_hi.wav --no-music
     python captions.py solar_panels_stickman_hindi.json solar_panels_stickman_hindi.srt hi
 
+For the vertical India version (it has its own scenes in `build_india.py`):
+
+    python build_india.py solar_india_shorts_hindi.blend
+    python render.py solar_india_shorts_hindi.blend frames_in 1-2850
+    python audio.py solar_india_shorts_hindi.json mix_in.wav --no-music
+
 | File | What it does |
 | --- | --- |
 | `scenes.py` | The scenes (the tenth, the subscribe request, is Hindi only); edit this to change the story |
 | `rig.py` | Stick-figure rig (two-bone IK), labels, camera, keyframe baking |
 | `build.py` | Scene durations, render settings, saves the `.blend` |
+| `build_india.py` | The vertical India version: scenes, captions, timing |
 | `lang_hi.py` | Hindi labels, captions and timing |
 | `audio.py` | Mixes the voice-over with synthesised music and effects |
 

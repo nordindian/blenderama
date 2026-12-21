@@ -160,7 +160,9 @@ def shaped_mesh(s, scale=1.24, leading=1.2):
     face = hb.Face(hb.Blob.from_file_path(SHAPED_FONT)); font = hb.Font(face); tt = TTFont(SHAPED_FONT); gs = tt.getGlyphSet(); k = scale / face.upem
     bm = bmesh.new(); y0 = 0
     for ln in s.split('\n'):
-        buf = hb.Buffer(); buf.add_str(ln); buf.guess_segment_properties(); hb.shape(font, buf); items = []; x = 0
+        buf = hb.Buffer(); buf.add_str(ln); buf.guess_segment_properties()
+        if any('\u0900' <= ch <= '\u097f' for ch in ln): buf.script = 'Deva'      # mixed Latin/Hindi lines
+        hb.shape(font, buf); items = []; x = 0
         for i, p in zip(buf.glyph_infos, buf.glyph_positions): items.append((tt.getGlyphName(i.codepoint), x + p.x_offset, p.y_offset)); x += p.x_advance
         for g, gx, gy in items:
             pen = DecomposingRecordingPen(gs); gs[g].draw(pen); cs = []; c = []
