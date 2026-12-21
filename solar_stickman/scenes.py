@@ -296,7 +296,29 @@ def s9(t, D):
     if s: x, y = screen(sam.head); tick('no', x + .30, y + .27, .09, pop(t, 6.2, 9.6), ok=False)
     label('w1', 'FALLS KILL', -1.1, .52, .1, INK, YEL, pop(t, 7.64, 9.6)); label('w2', 'ELECTRICITY KILLS', 1.1, .52, .1, INK, YEL, pop(t, 8.16, 9.6))
     label('hire', 'HIRE A LICENSED PRO', 0, .8, .17, INK, YEL, pop(t, 10.0))
-    label('cr', 'Made with Blender  |  Voice: elevenlabs.io', 0, -.9, .06, '#ffffff', INK, pop(t, 11.6))
+    if CREDIT: label('cr', 'Made with Blender  |  Voice: elevenlabs.io', 0, -.9, .06, '#ffffff', INK, pop(t, 11.6))
+
+CREDIT = True
+def s10(t, D):
+    """Subscribe call to action (Hindi version)."""
+    k = ss(t, -.3, 2.5); camera((mix(.8, 0, k), mix(-14.2, -13.2, k), 3.7), (0, 1, 2.35)); sun(t, 9.5, 8.6); windows(True); mounts(); rail(0, 0); rail(1, 0)
+    for i in range(5): panel(i, PU[i], PV, .23)
+    hop = lambda o: abs(math.sin(t * 6 + o)) * .2 if 5.8 < t < 8.2 else 0
+    wave = lambda o: (.36, 0, .5 + .06 * math.sin(t * 9 + o))
+    for i, (m, x) in enumerate(((sparky, -3.3), (pro, -1.65), (sam, 0), (pal, 1.65), (insp, 3.3))):
+        a = dict(rh=wave(i)) if t < 4 else dict(lh=(-.34, 0, .55), rh=(.34, 0, .55))
+        m.pose(t, (x, -3, hop(i)), harness=1 if m in (pro, pal) else 0, talk=m is sam and t < 7.3, **a)
+    label('like', 'वीडियो पसंद आया?', 0, .66, .13, INK, YEL, pop(t, .1, 3.7))
+    s = pop(t, 4.0)
+    if s:
+        hud('ch', ('card', 1.75, .36, .1), '#ffffff', 0, .72, s, layer=4); hud('chi', ('card', .27, .2, .06), RED, -.68, .72, s, layer=5); hud('cht', 'tri', '#ffffff', -.675, .72, .09 * s, layer=6)
+        hudtext('chn', 'InfoCapsule4U', .16, .72, .2, INK, s, layer=5)
+    press = 1 - .1 * ss(t, 6.55, 6.65) * (1 - ss(t, 6.7, 6.85)); s = pop(t, 5.6) * press * (1 + .025 * math.sin(t * 5) * (t > 7))
+    if s: label('sub', 'सब्सक्राइब करें', 0, .29, .15, '#ffffff', RED, s, layer=4)
+    if t > 6.7: tick('subt', .66, .29, .1, pop(t, 6.75), layer=7)
+    c = ss(t, 5.9, 6.5)
+    if 5.8 < t < 8.2: hud('cur0', 'arrow', '#ffffff', mix(1.5, .22, c), mix(-.5, .28, c), .2 * press, layer=12); hud('cur1', 'arrow', INK, mix(1.5, .22, c) - .012, mix(-.5, .28, c) + .02, .235 * press, layer=11)
+    label('cr2', 'Made with Blender  |  Voice: elevenlabs.io', 0, -.92, .05, '#ffffff', INK, pop(t, 8.4))
 
 SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9]
 TITLES = [None, 'CHECK THE ROOF', 'SAFETY FIRST', 'THE MOUNTS', 'THE RAILS', 'THE WIRING', 'THE PANELS', 'THE HOOKUP', None]
@@ -305,4 +327,5 @@ SFX = [(1, 3.8, 'pop'), (1, 4.5, 'whoosh'), (1, 7.4, 'ding'), (2, 3.64, 'pop'), 
        (3, 4.2, 'pop'), (3, 8.48, 'click'), (3, 9.55, 'pop'), (3, 10.5, 'click'), (4, 6.5, 'whoosh'), (4, 7.8, 'click'), (4, 12.3, 'thud'), (4, 12.7, 'drill'),
        (5, 3.0, 'thud'), (5, 3.8, 'thud'), (5, 5.3, 'ding'), (6, 6.6, 'pop'), (6, 8.0, 'pop'), (6, 8.8, 'ding'), (6, 10.1, 'whoosh'), (7, 4.1, 'click'),
        (8, 5.0, 'click'), (8, 7.1, 'ding'), (8, 9.1, 'thud'), (9, .5, 'click'), (9, 1.05, 'ding'), (9, 5.9, 'thud'), (9, 10.0, 'ding')]
+SFX_CTA = [(10, .1, 'pop'), (10, 4.0, 'whoosh'), (10, 5.6, 'pop'), (10, 6.6, 'click'), (10, 6.75, 'ding')]
 SFX += [(6, 3.3 + i * .32, 'pop') for i in range(5)] + [(7, 5.0 + i * .2, 'thud') for i in range(5)] + [(7, 5.95 + i * .07, 'click') for i in range(6)]

@@ -2,6 +2,9 @@
 
 `solar_panels_stickman.mp4`: 1:46, 1920x1080, 24 fps, narrated, with a caption track (also in the `.srt`).
 
+`solar_panels_stickman_hindi.mp4`: 2:43, Hindi narration and labels, no background music (sound effects only),
+ending with a request to subscribe to InfoCapsule4U.
+
 The animation is authored in Python and baked to normal keyframes, so `solar_panels_stickman.blend`
 opens and plays in stock Blender without these scripts.
 
@@ -21,16 +24,25 @@ On a headless Linux box also install `libegl1 libgl1-mesa-dri`.
       -ar 48000 -c:a aac -b:a 160k -c:s mov_text -metadata:s:s:0 language=eng -shortest -movflags +faststart \
       solar_panels_stickman.mp4
 
+For the Hindi version, also `pip install uharfbuzz fonttools`, then use the same steps with these changes:
+
+    python build.py solar_panels_stickman_hindi.blend hi
+    python render.py solar_panels_stickman_hindi.blend frames_hi 1-3902
+    python audio.py solar_panels_stickman_hindi.json mix_hi.wav --no-music
+    python captions.py solar_panels_stickman_hindi.json solar_panels_stickman_hindi.srt hi
+
 | File | What it does |
 | --- | --- |
-| `scenes.py` | The nine scenes; edit this to change the story |
+| `scenes.py` | The scenes (the tenth, the subscribe request, is Hindi only); edit this to change the story |
 | `rig.py` | Stick-figure rig (two-bone IK), labels, camera, keyframe baking |
 | `build.py` | Scene durations, render settings, saves the `.blend` |
+| `lang_hi.py` | Hindi labels, captions and timing |
 | `audio.py` | Mixes the voice-over with synthesised music and effects |
 
 ## Credits
 
-Voice: ElevenLabs (elevenlabs.io), voice "David - Clear, Friendly Explainer". Generated on the free plan,
+Voice: ElevenLabs (elevenlabs.io), voices "David - Clear, Friendly Explainer" (English) and "Akash" (Hindi). Generated on the free plan,
 which ElevenLabs says is for non-commercial use with attribution:
 https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 Music and effects are synthesised by `audio.py`.
+Hindi labels use Mukta ExtraBold, under the SIL Open Font License (`fonts/Mukta-OFL.txt`).

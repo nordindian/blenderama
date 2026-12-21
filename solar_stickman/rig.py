@@ -14,6 +14,7 @@ from mathutils import Euler, Matrix, Quaternion, Vector as V
 FPS = 24
 FONT = None
 frame = 1            # frame being authored
+clock = None         # real seconds when a scene is time-stretched (keeps blinking natural)
 tracks = {}          # object name -> {frame: (loc, quat, scale)}
 cam_mat = Matrix()   # camera matrix on this frame
 K = 2 * math.tan(math.atan(18 / 35)) / (2 * 16 / 9)  # half screen height at depth 1
@@ -59,6 +60,9 @@ def mesh(kind):
         for i, (x, z) in enumerate(pts):
             n = math.hypot(x, z); ring.append((x * (1 + w / n), z * (1 + w / n)))
         poly(bm, pts + ring[::-1], .1)
+    elif kind == 'tri': bm.faces.new([bm.verts.new(p) for p in ((-.5, -.58, 0), (.5, 0, 0), (-.5, .58, 0))])
+    elif kind == 'arrow':
+        for q in (((0, 0), (0, -.82), (.58, -.58)), ((.17, -.55), (.34, -.98), (.5, -.91), (.32, -.5))): bm.faces.new([bm.verts.new((x, y, 0)) for x, y in q])
     elif kind[0] == 'card':       # ('card', w, h, r)
         _, w, h, r = kind; pts = []
         for cx, cy, a0 in ((w/2-r, h/2-r, 0), (r-w/2, h/2-r, 90), (r-w/2, r-h/2, 180), (w/2-r, r-h/2, 270)):
@@ -136,15 +140,60 @@ def hud(name, kind, col, x, y, sc=1, rot=0, layer=0):
     s = (sc,) * 3 if isinstance(sc, (int, float)) else sc
     put(name, kind, col, cam_mat @ V((x * k, y * k, -d)), cam_mat.to_quaternion() @ Quaternion((0, 0, 1), rot), (s[0] * k, s[1] * k, s[2] * k), False)
 
+TR = {}              # translations: English label -> label in the chosen language
+SHAPED_FONT = None   # set for scripts such as Devanagari, which need HarfBuzz shaping
+
+def _curve_mesh(contours):
+    cu = bpy.data.curves.new('g', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
+    for c in contours:
+        sp = cu.splines.new('POLY'); sp.points.add(len(c) - 1); sp.use_cyclic_u = True
+        for p, (x, y) in zip(sp.points, c): p.co = (x, y, 0, 1)
+    o = bpy.data.objects.new('g', cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update()
+    m = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o); bpy.data.curves.remove(cu); return m
+
+def shaped_mesh(s, scale=1.24, leading=1.2):
+    """Text laid out by HarfBuzz; one fill per glyph so overlapping glyphs do not cancel out."""
+    import uharfbuzz as hb
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.ttLib import TTFont
+    face = hb.Face(hb.Blob.from_file_path(SHAPED_FONT)); font = hb.Font(face); tt = TTFont(SHAPED_FONT); gs = tt.getGlyphSet(); k = scale / face.upem
+    bm = bmesh.new(); y0 = 0
+    for ln in s.split('\n'):
+        buf = hb.Buffer(); buf.add_str(ln); buf.guess_segment_properties(); hb.shape(font, buf); items = []; x = 0
+        for i, p in zip(buf.glyph_infos, buf.glyph_positions): items.append((tt.getGlyphName(i.codepoint), x + p.x_offset, p.y_offset)); x += p.x_advance
+        for g, gx, gy in items:
+            pen = DecomposingRecordingPen(gs); gs[g].draw(pen); cs = []; c = []
+            for op, a in pen.value:
+                if op == 'moveTo': c = [a[0]]
+                elif op == 'lineTo': c.append(a[0])
+                elif op == 'qCurveTo':
+                    pts = list(a)
+                    if pts[-1] is None: pts = pts[:-1]; c = [((pts[-1][0] + pts[0][0]) / 2, (pts[-1][1] + pts[0][1]) / 2)]; pts.append(c[0])
+                    for j in range(len(pts) - 1):
+                        q = pts[j]; e = pts[j + 1] if j == len(pts) - 2 else ((q[0] + pts[j + 1][0]) / 2, (q[1] + pts[j + 1][1]) / 2); b = c[-1]
+                        for n in range(1, 7): u = n / 6; c.append(tuple((1 - u) ** 2 * b[d] + 2 * u * (1 - u) * q[d] + u * u * e[d] for d in (0, 1)))
+                elif op in ('closePath', 'endPath') and c:
+                    if c[0] == c[-1]: c = c[:-1]
+                    cs.append([((px + gx - x / 2) * k, (py + gy) * k + y0) for px, py in c])
+            if cs: m = _curve_mesh(cs); bm.from_mesh(m); bpy.data.meshes.remove(m)
+        y0 -= leading * scale
+    m = bpy.data.meshes.new('shaped'); bm.to_mesh(m); bm.free(); return m
+
 _txt = {}
 def text(name, s, col):
     if name in _txt: return _txt[name]
+    s = TR.get(s, s)
+    if SHAPED_FONT and any(ord(ch) > 0x900 for ch in s): return _store(name, shaped_mesh(s))
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.font = FONT; cu.size = 1
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.space_line = .9; cu.resolution_u = 6
     tmp = bpy.data.objects.new(name + '_t', cu); bpy.context.scene.collection.objects.link(tmp)
     bpy.context.view_layer.update()
     m = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bpy.data.objects.remove(tmp); bpy.data.curves.remove(cu)
+    return _store(name, m)
+
+def _store(name, m):
     co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
     lo, hi = co.min(0), co.max(0); co -= (lo + hi) / 2; m.vertices.foreach_set('co', co.ravel())
     k = 'txt:' + name; _mesh[k] = m; _txt[name] = (k, *(hi - lo)[:2])
@@ -191,7 +240,7 @@ class Man:
 
     def pose(s, t, pos, yaw=0, lean=0, crouch=0, lh=None, rh=None, walk=None, ground=None, harness=0, sad=False, tilt=0, talk=False):
         """lh/rh are world points, or (side, forward, up) offsets given as tuples. 'l' is screen-left when yaw=0."""
-        n = s.n; p = V(pos); f = V((math.sin(yaw), -math.cos(yaw), 0)); r = V((math.cos(yaw), math.sin(yaw), 0)); up = V((0, 0, 1))
+        t = t if clock is None else clock; n = s.n; p = V(pos); f = V((math.sin(yaw), -math.cos(yaw), 0)); r = V((math.cos(yaw), math.sin(yaw), 0)); up = V((0, 0, 1))
         idle = math.sin(t * 3 + len(n)) * .012
         g = ground or (lambda q: q.z)
         feet = []
