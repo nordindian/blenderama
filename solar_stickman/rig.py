@@ -238,21 +238,22 @@ class Man:
     INK = '#1d2433'
     def __init__(s, name, hat, vest=None): s.n, s.hat, s.vest = name, hat, vest
 
-    def pose(s, t, pos, yaw=0, lean=0, crouch=0, lh=None, rh=None, walk=None, ground=None, harness=0, sad=False, tilt=0, talk=False):
-        """lh/rh are world points, or (side, forward, up) offsets given as tuples. 'l' is screen-left when yaw=0."""
+    def pose(s, t, pos, yaw=0, lean=0, crouch=0, lh=None, rh=None, walk=None, ground=None, harness=0, sad=False, tilt=0, talk=False, sit=0, look=None, mouth=None):
+        """lh/rh are world points, or (side, forward, up) offsets given as tuples. 'l' is screen-left when yaw=0.
+        sit=1 is seated; look turns only the head; mouth is None, 'flat' or 'o'."""
         t = t if clock is None else clock; n = s.n; p = V(pos); f = V((math.sin(yaw), -math.cos(yaw), 0)); r = V((math.cos(yaw), math.sin(yaw), 0)); up = V((0, 0, 1))
         idle = math.sin(t * 3 + len(n)) * .012
         g = ground or (lambda q: q.z)
         feet = []
         for sg in (-1, 1):
-            q = p + r * sg * .15; lift = 0
+            q = p + r * sg * .15 + f * .4 * sit; lift = 0
             if walk is not None:
                 ph = walk + (math.pi if sg > 0 else 0); q += f * math.sin(ph) * .26; lift = max(0, math.cos(ph)) * .14
             q.z = g(q) + lift + .04; feet.append(q)
-        hip = V((p.x, p.y, (feet[0].z + feet[1].z) / 2 if ground else p.z)) + up * (.80 - crouch * .42 + idle) - f * crouch * .12
+        hip = V((p.x, p.y, (feet[0].z + feet[1].z) / 2 if ground else p.z)) + up * (.80 - crouch * .42 - sit * .32 + idle * (1 - .6 * sit)) - f * crouch * .12
         spine = (up * math.cos(lean) + f * math.sin(lean)); chest = hip + spine * .56; sh = hip + spine * .50; head = chest + spine * .22 + up * .06
         for i, (q, sg) in enumerate(zip(feet, (-1, 1))):
-            k, q = ik(hip + r * sg * .05, q, .43, .43, f + r * sg * .25)
+            k, q = ik(hip + r * sg * .05, q, .43, .43, f + r * sg * .25 * (1 - sit) + up * sit)
             line(f'{n}.th{i}', hip, k, .055, s.INK); line(f'{n}.sn{i}', k, q, .055, s.INK); put(f'{n}.kn{i}', 'ball', s.INK, k, sc=.055)
             put(f'{n}.ft{i}', 'ball', s.INK, q + f * .06, (0, 0, yaw), (.07, .13, .055))
         put(f'{n}.hip', 'ball', s.INK, hip, sc=.055)
@@ -273,15 +274,16 @@ class Man:
             if i == 0: s.L = w
             else: s.R = w
         put(f'{n}.shj', 'ball', s.INK, sh, sc=.055)
-        q = Euler((-lean * .4, tilt, yaw), 'XYZ').to_quaternion()
+        q = Euler((-lean * .4, tilt, yaw if look is None else look), 'XYZ').to_quaternion()
         put(f'{n}.head', 'ball', '#ffffff', head, q, .27)
         blink = .15 if (t + len(n) * .7) % 2.9 < .12 else 1
         for i, sg in enumerate((-1, 1)): put(f'{n}.eye{i}', 'ball', s.INK, head + q @ V((sg * .095, -.25, .05)), q, (.032, .03, .05 * blink))
-        if talk and (t * 7) % 2 < 1: put(f'{n}.mo', 'ball', s.INK, head + q @ V((0, -.255, -.09)), q, (.045, .02, .04))
+        if mouth == 'flat' and not (talk and (t * 7) % 2 < 1): put(f'{n}.mflat', 'cube', s.INK, head + q @ V((0, -.255, -.10)), q, (.12, .02, .018))
+        elif mouth == 'o' or talk and (t * 7) % 2 < 1: put(f'{n}.mo', 'ball', s.INK, head + q @ V((0, -.255, -.09)), q, (.045, .02, .04))
         else: put(f'{n}.mouth', 'smile', s.INK, head + q @ V((0, -.262, -.06 if not sad else -.13)), q @ Quaternion((0, 1, 0), math.pi if sad else 0), (.085, .25, .085))
         if s.hat:
             put(f'{n}.hat', 'dome', s.hat, head + q @ V((0, 0, .115)), q, (.28, .285, .24)); put(f'{n}.brim', 'rod', s.hat, head + q @ V((0, -.07, .115)), q, (.30, .34, .03))
-        s.back = sh - f * .12; s.head = head
+        s.back = sh - f * .12; s.head = head; s.hq = q; s.sh = sh; s.f = f; s.r = r; s.sp = spine
 
 # ---------- bake to keyframes ----------
 def bake(last):
