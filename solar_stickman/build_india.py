@@ -201,11 +201,11 @@ def s7(t, D):
         d = mix(1.6, 0, bounce(t, 5.4, 6.0)); put('mt', 'cube', '#ffffff', (x0, .62 - d * .3, 2.35 + d), sc=(.78, .16, .95)); put('mts', 'cube', '#bfe3c2', (x0, .52 - d * .3, 2.55 + d), sc=(.58, .03, .28)); put('mtr', 'cube', RED, (x0 - .15, .52 - d * .3, 2.12 + d), sc=(.16, .03, .16)); put('mtg', 'cube', GRN, (x0 + .15, .52 - d * .3, 2.12 + d), sc=(.16, .03, .16))
         if t > 6: label('nml', 'नेट मीटर', *screen((x0, .5, 3.35)), .08, INK, YEL, pop(t, 6.0))
     else: put('om', 'rod', '#ffffff', (x0, .71, 2.4), (PI / 2, 0, 0), (.32, .32, .08))
-    x = mix(303, 300.6, ss(t, 1.4, 2.7)); w = 1.4 < t < 2.65; out = ss(t, 7.0, 8.0); wk = 7.0 < t < 8.0
+    x = mix(302.6, 300.6, ss(t, -.3, 1.3)); w = t < 1.25; out = ss(t, 7.0, 8.0); wk = 7.0 < t < 8.0
     if t < 8.0:
         disc.pose(t, (x + 3 * out, -.3, 0), yaw=-PI / 2 if w else PI / 2 if wk else -2.2 if t < 6.4 else -.3, walk=t * 9 if w or wk else None, lh=(-.12, .3, -.1) if t < 5.2 else (-.2, .4, .5) if t < 6.2 else (-.12, .3, -.1), talk=2.8 < t < 5)
         if t < 5.2: put('clip', 'cube', WOOD, disc.L + V((.05, -.08, .1)), (1.3, 0, 0), (.3, .4, .03)); put('clipp', 'cube', '#ffffff', disc.L + V((.05, -.11, .1)), (1.3, 0, 0), (.25, .33, .03))
-        X, Y = screen(disc.head); label('dl', 'डिस्कॉम', X, Y + .13, .058, '#ffffff', GRN, pop(t, 2.7, 6.8))
+        X, Y = screen(disc.head); label('dl', 'डिस्कॉम', X, Y + .13, .058, '#ffffff', GRN, pop(t, 1.3, 6.8))
     tick('ins', *screen((x0, .5, 2.4)), .085, pop(t, 4.0, 5.2))
     if t > 7.3:                             # spare power goes out to the grid pole
         s = pop(t, 7.3); px = 301.75; put('pole', 'cube', '#8c8478', (px, .6, 1.6 * s), sc=(.14, .14, 3.2 * s)); put('arm', 'cube', '#8c8478', (px, .6, 2.95 * s), sc=(1.0, .1, .1))
