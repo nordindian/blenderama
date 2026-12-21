@@ -7,6 +7,8 @@ opens and plays in stock Blender without these scripts.
 
 ## Rebuild
 
+With a software (no-GPU) renderer Blender may crash after a few hundred frames; run `render.py` again and it resumes.
+
 Needs Python 3.13, `ffmpeg`, the Inter font (path in `build.py`), and `pip install bpy==5.3.1 numpy`.
 On a headless Linux box also install `libegl1 libgl1-mesa-dri`.
 
