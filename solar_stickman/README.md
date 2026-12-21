@@ -14,7 +14,7 @@ On a headless Linux box also install `libegl1 libgl1-mesa-dri`.
     python render.py solar_panels_stickman.blend frames 1-2545
     python audio.py solar_panels_stickman.json mix.wav
     python captions.py solar_panels_stickman.json solar_panels_stickman.srt
-    ffmpeg -framerate 24 -i frames/%05d.png -i mix.wav -i solar_panels_stickman.srt \
+    ffmpeg -framerate 24 -i frames/%05d.jpg -i mix.wav -i solar_panels_stickman.srt \
       -map 0:v -map 1:a -map 2:s -c:v libx264 -crf 18 -pix_fmt yuv420p -af loudnorm=I=-16:TP=-1.5 \
       -ar 48000 -c:a aac -b:a 160k -c:s mov_text -metadata:s:s:0 language=eng -shortest -movflags +faststart \
       solar_panels_stickman.mp4

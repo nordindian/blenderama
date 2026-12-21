@@ -126,7 +126,7 @@ def s1(t, D):
 def s2(t, D):
     k = ss(t, 0, D); camera((mix(.6, 1.3, k), -14, 5.0), (mix(.6, 1.1, k), 1, 2.55)); sun(t, 12.5); windows(False); 
     sam.pose(t, (-3.2, -2.2, 0), yaw=.5, tilt=.05); x = mix(-6.5, -1.7, ss(t, -.3, 1.8)); w = t * 9 if t < 1.7 else None
-    pro.pose(t, (x, -2.3, 0), yaw=math.pi / 2 if w else (.35 if t < 3 else 2.6), walk=w, lh=(-.15, .3, -.12), rh=None if t < 3 else (.35, .3, .45 + .05 * math.sin(t * 5)), talk=t < 7.6)
+    pro.pose(t, (x, mix(-3.3, -2.3, ss(t, .7, 1.8)), 0), yaw=math.pi / 2 if w else (.35 if t < 3 else 2.6), walk=w, lh=(-.15, .3, -.12), rh=None if t < 3 else (.35, .3, .45 + .05 * math.sin(t * 5)), talk=t < 7.6)
     put('clip', 'cube', WOOD, pro.L + V((.08, -.05, .06)), (1.1, 0, 0), (.3, .4, .03)); put('clipp', 'cube', '#ffffff', pro.L + V((.08, -.07, .08)), (1.1, 0, 0), (.25, .33, .03))
     a = pop(t, 3.64, 7.0); callout('q1', 'CONDITION', roof(-1.3, 2.4), .02, .30, a); 
     if t > 4 and a: x, y = screen(roof(-1.3, 2.4)); tick('tk', x + .34, y + .30, .06, pop(t, 4.0, 7.0))
