@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Things the two Telugu battery videos share: the factory hall, the talking cell, the car, confetti, captions and the main loop.
+"""Things the battery videos share: the factory hall, the talking cell, the car, confetti, captions and the main loop.
 Sets stand 100 m apart in x; every helper takes the set's X."""
-import json, math, os, sys
+import importlib, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy
 from mathutils import Euler, Quaternion, Vector as V
@@ -14,6 +14,9 @@ _obj = R.obj
 def checked(name, kind, *a, **k):
     o = _obj(name, kind, *a, **k); assert o.data == R.mesh(kind), f'two different things are called {name}'; return o
 R.obj = checked
+HI = 'hi' in sys.argv[2:]; ONLY = next(([int(v) for v in a.split(',')] for a in sys.argv[2:] if a[0].isdigit()), None)      # python build_*.py OUT.blend [hi] [SCENES]
+def words(n):
+    m = importlib.import_module(f'{n}_{"hi" if HI else "te"}_script'); R.TR.update(getattr(m, 'LABELS', {})); return m.S, f'voice_{n}_{"hi" if HI else "te"}'
 BOLT = ('prism', ((.12, .5), (-.26, -.06), (-.03, -.06), (-.12, -.5), (.26, .08), (.03, .08)), .12)
 raju = Man('raju', YEL, ORG); sita = Man('sita', '#ff6fa3', GRN); NOW = {'who': None}      # who is speaking on this frame
 def rj(t, pos, **k): k.setdefault('talk', NOW['who'] == 'R'); raju.pose(t, pos, **k)
@@ -105,7 +108,7 @@ def web(n, X, x0, x1, y, z, w, t, col, coat=None, coat2=None, speed=1.1, thick=.
 def load(voice): return json.load(open(os.path.join(HERE, voice, 'timing.json')))
 def run(out, S, scenes, voice, sfx, tall, build, overlay, lead=.25, tail=.25, hold=3.5, only=None, tails={}):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-    R.FONT = bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'); R.SHAPED_FONT = os.path.join(HERE, 'fonts', 'BalooTammudu2-ExtraBold.ttf'); R.MERGE = True; R.LATIN = not tall; R.EDGE = .535 if tall else 1.7
+    R.FONT = bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'); R.SHAPED_FONT = os.path.join(HERE, 'fonts', 'Mukta-ExtraBold.ttf' if HI else 'BalooTammudu2-ExtraBold.ttf'); R.MERGE = True; R.LATIN = not tall; R.EDGE = .535 if tall else 1.7
     cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera')); sc.collection.objects.link(cam); cam.data.clip_start = .1; cam.data.clip_end = 300; sc.camera = cam
     if tall: R.K = .45; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.lens = 12 / .45
     else: cam.data.lens = 35; cam.data.sensor_width = 36

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""python build_cell_te.py OUT.blend [SCENES]   - vertical Telugu Short: Raju makes an EV battery cell.
+"""python build_cell_te.py OUT.blend [hi] [SCENES]   - vertical Telugu Short: Raju makes an EV battery cell.
 In a scene, t is seconds since its narration began and P[i] is when caption i starts."""
 from factory import *
-from cell_te_script import S
+S, VOICE = words('cell')
 STEPS = {2: 'మిక్సింగ్', 3: 'కోటింగ్', 4: 'డ్రైయింగ్', 5: 'రోలింగ్', 6: 'స్టాకింగ్', 7: 'ప్యాకింగ్', 8: 'ఫార్మేషన్'}
 X = lambda k: 100 * k
 def cam(k, x=0, y=-10.5, z=2.6, tz=1.45, tx=0, ty=0): camera((X(k) + x, y, z), (X(k) + tx, ty, tz - .55))
@@ -256,4 +256,4 @@ SFX = [(1, 1, .9, 'whoosh'), (1, 2, 0, 'ding'), (1, 0, 0, 'pop'), (1, 0, .4, 'po
        (5, 0, 0, 'whoosh'), (5, 1, 0, 'pop'), (5, 2, 0, 'thud'), (5, 2, .5, 'thud'), (5, 3, 0, 'click'), (5, 3, .3, 'click'), (5, 3, .6, 'click'), (6, 0, 0, 'whoosh'), (6, 5, .1, 'whoosh'), (6, 5, .55, 'thud'), (6, 6, 0, 'whoosh'), (6, 7, .55, 'ding'), (7, 0, 0, 'whoosh'), (7, 1, .7, 'thud'), (7, 2, 0, 'click'), (7, 2, .1, 'drill'), (7, 3, .1, 'pop'), (7, 4, 0, 'thud'), (7, 5, -.2, 'whoosh'),
        (8, 0, 0, 'whoosh'), (8, 1, .5, 'ding'), (8, 2, .3, 'pop'), (8, 3, .1, 'pop'), (8, 4, 0, 'ding'), (9, 0, .55, 'click'), (9, 0, 1.1, 'click'), (9, 0, 1.6, 'click'), (9, 1, .1, 'pop'), (9, 2, 0, 'thud'), (9, 2, .1, 'whoosh'), (9, 3, .3, 'click'), (9, 3, .5, 'click'), (9, 3, .7, 'click'), (9, 4, 0, 'ding'), (10, 0, 0, 'pop'), (10, 1, -1, 'whoosh'), (10, 2, 0, 'pop'), (10, 3, 0, 'pop'), (10, 4, 0, 'pop'), (10, 4, .75, 'click'), (10, 4, .85, 'ding')]
 SFX += [(6, i, .1, 'thud') for i in (1, 2, 3, 4)] + [(10, 1, .2 * i, 'pop') for i in range(4)]
-if __name__ == '__main__': run(sys.argv[1], S, [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10], 'voice_cell_te', SFX, True, build, overlay, only=[int(v) for v in sys.argv[2].split(',')] if len(sys.argv) > 2 else None)
+if __name__ == '__main__': run(sys.argv[1], S, [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10], VOICE, SFX, True, build, overlay, only=ONLY)

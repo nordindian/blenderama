@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""python build_pack_te.py OUT.blend [SCENES]   - 16:9 Telugu video: Chitti the cell becomes part of an EV battery pack.
+"""python build_pack_te.py OUT.blend [hi] [SCENES]   - 16:9 Telugu video: Chitti the cell becomes part of an EV battery pack.
 In a scene, t is seconds since its narration began and P[i] is when caption i starts."""
 from factory import *
-from pack_te_script import S
+S, VOICE = words('pack')
 from build_cell_te import drop
 X = lambda k: 100 * k
 def cam(k, x=0, y=-11.5, z=2.9, tz=1.45, tx=0, ty=0): camera((X(k) + x, y, z), (X(k) + tx, ty, tz))
@@ -419,4 +419,4 @@ SFX = [(1, 0, .2, 'pop'), (1, 2, 0, 'pop'), (1, 3, 0, 'whoosh'), (1, 5, .1, 'who
        (13, 1, 0, 'pop'), (13, 2, .4, 'pop'), (13, 2, 1.15, 'pop'), (13, 2, 1.9, 'pop'), (13, 4, 0, 'ding'), (13, 5, .7, 'thud'), (13, 5, .85, 'ding'), (14, 1, 1.2, 'pop'), (14, 2, 2.0, 'ding'), (14, 3, 0, 'pop'), (14, 4, 0, 'ding'), (14, 5, .2, 'drill'), (14, 6, -.5, 'thud'), (14, 7, 0, 'whoosh'), (15, 1, 0, 'whoosh'), (15, 2, 0, 'pop'), (15, 3, 1, 'pop'), (15, 4, .4, 'pop'), (15, 5, .5, 'ding'),
        (16, 2, 0, 'pop'), (16, 3, 0, 'pop'), (16, 4, 0, 'pop'), (16, 4, 1.7, 'click'), (16, 4, 1.8, 'ding'), (16, 6, .3, 'whoosh')]
 SFX += [(6, 1, .95 + .18 * i, 'click') for i in range(5)] + [(9, 4, .1 + .29 * i, 'click') for i in range(9)] + [(10, 1, .35 + .52 * i, 'thud') for i in range(9)] + [(16, 0, .3 + .35 * i, 'pop') for i in range(5)] + [(5, 3, .55 + .13 * i, 'click') for i in range(9)]
-if __name__ == '__main__': run(sys.argv[1], S, [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16], 'voice_pack_te', SFX, False, build, overlay, hold=4.5, tails={14: 1.9, 1: .9}, only=[int(v) for v in sys.argv[2].split(',')] if len(sys.argv) > 2 else None)
+if __name__ == '__main__': run(sys.argv[1], S, [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16], VOICE, SFX, False, build, overlay, hold=4.5, tails={14: 1.9, 1: .9}, only=ONLY)

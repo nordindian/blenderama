@@ -200,7 +200,7 @@ _txt = {}
 def text(name, s, col):
     name = PFX + name
     if name in _txt: return _txt[name]
-    s = TR.get(s, s)
+    s = TR.get(s, s); assert not (TR and any('\u0c00' <= c <= '\u0c7f' for c in s)), f'no translation for {s}'
     if SHAPED_FONT and (LATIN or any(ord(ch) > 0x900 for ch in s)): return _store(name, shaped_mesh(s))
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.font = FONT; cu.size = 1
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.space_line = .9; cu.resolution_u = 6

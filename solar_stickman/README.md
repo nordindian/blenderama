@@ -50,12 +50,13 @@ For the long cost video (`hisaab_script.py` holds the words, `build_hisaab.py` t
     python render.py solar_hisaab_hindi.blend frames_h 1-7236 2x
     python audio.py solar_hisaab_hindi.json mix_h.wav --no-music
 
-For the two Telugu battery videos (`cell_te_script.py`/`pack_te_script.py` hold the words, `build_*_te.py` the scenes, `factory.py` what
-they share), also `pip install uharfbuzz fonttools skia-pathops`:
+For the battery videos in Telugu and Hindi (`cell_*_script.py`/`pack_*_script.py` hold the words and, for Hindi, the labels;
+`build_*_te.py` the scenes for both languages; `factory.py` what they share), also `pip install uharfbuzz fonttools skia-pathops`:
 
     python tts_te.py cell_te_script voice_cell_te cache  # only to change the voice; needs a Sarvam AI key
     python build_cell_te.py cell.blend                   # the Short, 2,089 frames
     python build_pack_te.py pack.blend                   # the long video, 7,070 frames; add e.g. 4,5,6 to build only those scenes
+    python build_cell_te.py cell_hi.blend hi             # the Hindi Short, 2,209 frames; also build_pack_te.py pack_hi.blend hi, 7,460 frames
     python render.py cell.blend frames_c 1-2089 2x
     python audio.py cell.json mix_c.wav --no-music
 
@@ -66,7 +67,7 @@ they share), also `pip install uharfbuzz fonttools skia-pathops`:
 | `build.py` | Scene durations, render settings, saves the `.blend` |
 | `build_india.py` | The vertical India version: scenes, captions, timing |
 | `hisaab_script.py`, `build_hisaab.py`, `tts_hisaab.py` | The long cost video: words, scenes, voice |
-| `factory.py`, `build_cell_te.py`, `build_pack_te.py` | The Telugu battery videos: shared parts, Short, long video |
+| `factory.py`, `build_cell_te.py`, `build_pack_te.py` | The battery videos: shared parts, Short, long video |
 | `lang_hi.py` | Hindi labels, captions and timing |
 | `audio.py` | Mixes the voice-over with synthesised music and effects |
 
@@ -76,7 +77,7 @@ Voice: ElevenLabs (elevenlabs.io), voices "David - Clear, Friendly Explainer" (E
 which ElevenLabs says is for non-commercial use with attribution:
 https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 `voice_hisaab/`: Sarvam AI (sarvam.ai), model bulbul:v3, voice "shubh"; terms: https://www.sarvam.ai/terms-of-service
-`voice_cell_te/`, `voice_pack_te/`: Sarvam AI, model bulbul:v4-flash; the voices are named in the script files; same terms.
+`voice_cell_te/`, `voice_pack_te/`, `voice_cell_hi/`, `voice_pack_hi/`: Sarvam AI, model bulbul:v4-flash; the voices are named in the script files; same terms.
 Music and effects are synthesised by `audio.py`.
 Hindi labels use Mukta ExtraBold, under the SIL Open Font License (`fonts/Mukta-OFL.txt`).
 Telugu labels use Baloo Tammudu 2 ExtraBold, under the same licence (`fonts/BalooTammudu2-LICENSE.txt`).
@@ -95,7 +96,7 @@ The split of the cost into panels, inverter and so on is an estimate; the total 
 
 ## Sources for the battery videos
 
-Both are simplified: real lines differ by maker and cell type, 400 V and the 216-cell pack are examples, and the "wedding" of car and
+All are simplified: real lines differ by maker and cell type, 400 V and the 216-cell pack are examples, and the "wedding" of car and
 battery is a joke.
 
 - Cell steps: https://www.batterydesign.net/manufacture/cell-manufacturing/battery-cell-manufacturing-process/
