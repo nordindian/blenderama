@@ -15,6 +15,7 @@ FPS = 24
 FONT = None
 frame = 1            # frame being authored
 clock = None         # real seconds when a scene is time-stretched (keeps blinking natural)
+PFX = ''; SHARED = ()  # put before every moving object's name (one per scene, so scenes may reuse names), except these
 tracks = {}          # object name -> {frame: (loc, quat, scale)}
 cam_mat = Matrix()   # camera matrix on this frame
 K = 2 * math.tan(math.atan(18 / 35)) / (2 * 16 / 9)  # half screen height at depth 1
@@ -104,6 +105,7 @@ def put(name, kind, col, loc, rot=(0, 0, 0), sc=1, shadow=True):
     """Dynamic object: visible on this frame at this transform."""
     s = (sc,) * 3 if isinstance(sc, (int, float)) else tuple(sc)
     if min(abs(x) for x in s) < 1e-4 : return
+    if PFX and not name.startswith(SHARED): name = PFX + name
     obj(name, kind, col, shadow)
     tracks.setdefault(name, {})[frame] = (tuple(loc), tuple(quat(rot)), s)
 
@@ -141,6 +143,9 @@ def hud(name, kind, col, x, y, sc=1, rot=0, layer=0):
     put(name, kind, col, cam_mat @ V((x * k, y * k, -d)), cam_mat.to_quaternion() @ Quaternion((0, 0, 1), rot), (s[0] * k, s[1] * k, s[2] * k), False)
 
 TR = {}              # translations: English label -> label in the chosen language
+LATIN = False        # True: set English and digits in SHAPED_FONT as well
+MERGE = False; _fonts = {}
+EDGE = None          # keep labels within +-EDGE of the centre, shrinking them if they are too wide
 SHAPED_FONT = None   # set for scripts such as Devanagari, which need HarfBuzz shaping
 
 def _curve_mesh(contours):
@@ -157,16 +162,25 @@ def shaped_mesh(s, scale=1.24, leading=1.2):
     import uharfbuzz as hb
     from fontTools.pens.recordingPen import DecomposingRecordingPen
     from fontTools.ttLib import TTFont
-    face = hb.Face(hb.Blob.from_file_path(SHAPED_FONT)); font = hb.Font(face); tt = TTFont(SHAPED_FONT); gs = tt.getGlyphSet(); k = scale / face.upem
+    face = hb.Face(hb.Blob.from_file_path(SHAPED_FONT)); font = hb.Font(face); tt = _fonts.get(SHAPED_FONT) or _fonts.setdefault(SHAPED_FONT, TTFont(SHAPED_FONT)); gs = tt.getGlyphSet(); k = scale / face.upem
+    def outline(g):          # some fonts draw a letter with overlapping strokes, which would cancel out in the fill: merge them
+        if (SHAPED_FONT, g) not in _fonts:
+            pen = DecomposingRecordingPen(gs); gs[g].draw(pen)
+            if MERGE:
+                import pathops
+                a = pathops.Path(); pen.replay(a.getPen(glyphSet=gs)); a.simplify(fix_winding=True, keep_starting_points=False); pen = DecomposingRecordingPen(gs); a.draw(pen)
+            _fonts[SHAPED_FONT, g] = pen.value
+        return _fonts[SHAPED_FONT, g]
     bm = bmesh.new(); y0 = 0
     for ln in s.split('\n'):
         buf = hb.Buffer(); buf.add_str(ln); buf.guess_segment_properties()
         if any('\u0900' <= ch <= '\u097f' for ch in ln): buf.script = 'Deva'      # mixed Latin/Hindi lines
+        if any('\u0c00' <= ch <= '\u0c7f' for ch in ln): buf.script = 'Telu'
         hb.shape(font, buf); items = []; x = 0
         for i, p in zip(buf.glyph_infos, buf.glyph_positions): items.append((tt.getGlyphName(i.codepoint), x + p.x_offset, p.y_offset)); x += p.x_advance
         for g, gx, gy in items:
-            pen = DecomposingRecordingPen(gs); gs[g].draw(pen); cs = []; c = []
-            for op, a in pen.value:
+            cs = []; c = []
+            for op, a in outline(g):
                 if op == 'moveTo': c = [a[0]]
                 elif op == 'lineTo': c.append(a[0])
                 elif op == 'qCurveTo':
@@ -184,9 +198,10 @@ def shaped_mesh(s, scale=1.24, leading=1.2):
 
 _txt = {}
 def text(name, s, col):
+    name = PFX + name
     if name in _txt: return _txt[name]
     s = TR.get(s, s)
-    if SHAPED_FONT and any(ord(ch) > 0x900 for ch in s): return _store(name, shaped_mesh(s))
+    if SHAPED_FONT and (LATIN or any(ord(ch) > 0x900 for ch in s)): return _store(name, shaped_mesh(s))
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = s; cu.font = FONT; cu.size = 1
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.space_line = .9; cu.resolution_u = 6
     tmp = bpy.data.objects.new(name + '_t', cu); bpy.context.scene.collection.objects.link(tmp)
@@ -206,7 +221,10 @@ def hudtext(name, s, x, y, size, col='#1d2433', sc=1, rot=0, layer=1):
 
 def label(name, s, x, y, size=.085, fg='#ffffff', bg='#1d2433', sc=1, rot=0, layer=2):
     if sc <= .001: return
-    _, w, h = text(name, s, fg); w, h = round(w * size + size * 1.1, 3), round(h * size + size * .95, 3)
+    _, w, h = text(name, s, fg)
+    if EDGE:
+        size = min(size, round(2 * EDGE / (w + 1.1), 4)); b = EDGE - (w + 1.1) * size / 2; x = max(-b, min(b, x))
+    w, h = round(w * size + size * 1.1, 3), round(h * size + size * .95, 3)
     hud(name + '.bg', ('card', w, h, round(min(h * .35, size * .6), 3)), bg, x, y, sc, rot, layer)
     hudtext(name, s, x, y, size, fg, sc, rot, layer + 1)
 
