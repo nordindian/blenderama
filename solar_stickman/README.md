@@ -8,6 +8,9 @@ ending with a request to subscribe to InfoCapsule4U.
 `solar_india_shorts_hindi.mp4`: 1:59, 1080x1920 for YouTube Shorts, Hindi, rewritten for India: flat concrete roof,
 PM Surya Ghar application, DISCOM approval, earthing and lightning arrester, net meter, subsidy in rupees. Captions are burned in.
 
+`solar_hisaab_hindi.mp4`: 5:01, 1920x1080, Hindi: how many kW a New Delhi home needs, cost, subsidy, and break-even for
+100% home use and for half sold to the grid (figures as of December 2026). No background music; caption track included.
+
 The animation is authored in Python and baked to normal keyframes, so `solar_panels_stickman.blend`
 opens and plays in stock Blender without these scripts.
 
@@ -40,12 +43,20 @@ For the vertical India version (it has its own scenes in `build_india.py`):
     python render.py solar_india_shorts_hindi.blend frames_in 1-2850
     python audio.py solar_india_shorts_hindi.json mix_in.wav --no-music
 
+For the long cost video (`hisaab_script.py` holds the words, `build_hisaab.py` the scenes):
+
+    python tts_hisaab.py voice_cache                     # only to change the voice; needs a Sarvam AI key
+    python build_hisaab.py solar_hisaab_hindi.blend      # also writes the .json and .srt
+    python render.py solar_hisaab_hindi.blend frames_h 1-7236 2x
+    python audio.py solar_hisaab_hindi.json mix_h.wav --no-music
+
 | File | What it does |
 | --- | --- |
 | `scenes.py` | The scenes (the tenth, the subscribe request, is Hindi only); edit this to change the story |
 | `rig.py` | Stick-figure rig (two-bone IK), labels, camera, keyframe baking |
 | `build.py` | Scene durations, render settings, saves the `.blend` |
 | `build_india.py` | The vertical India version: scenes, captions, timing |
+| `hisaab_script.py`, `build_hisaab.py`, `tts_hisaab.py` | The long cost video: words, scenes, voice |
 | `lang_hi.py` | Hindi labels, captions and timing |
 | `audio.py` | Mixes the voice-over with synthesised music and effects |
 
@@ -54,5 +65,18 @@ For the vertical India version (it has its own scenes in `build_india.py`):
 Voice: ElevenLabs (elevenlabs.io), voices "David - Clear, Friendly Explainer" (English) and "Akash" (Hindi). Generated on the free plan,
 which ElevenLabs says is for non-commercial use with attribution:
 https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+`voice_hisaab/`: Sarvam AI (sarvam.ai), model bulbul:v3, voice "shubh"; terms: https://www.sarvam.ai/terms-of-service
 Music and effects are synthesised by `audio.py`.
 Hindi labels use Mukta ExtraBold, under the SIL Open Font License (`fonts/Mukta-OFL.txt`).
+
+## Sources for the cost video
+
+Break-even is simple payback (what you pay divided by yearly saving), for 500 units a month and a 4 kW sanctioned load.
+The split of the cost into panels, inverter and so on is an estimate; the total is the Delhi portal's.
+
+- Subsidies, free 3 kW scheme, APPC example: https://solar.delhi.gov.in/public/assets/solar/delhi_solar_energy_policy_2023_second_amendment.pdf
+- Worked bills: https://solar.delhi.gov.in/public/assets/solar/for-more-information.pdf
+- Cost per kW: https://solar.delhi.gov.in/solar/calculator
+- Units per kW, roof area, inverter life: https://www.bsesdelhi.com/documents/55701/1611949183/RTS_FAQ_Sep25.pdf
+- Tariff: https://www.derc.gov.in/sites/default/files/Press%20Release%202022%20Eng%2030.09.2021.pdf
+- Fuel surcharge: https://www.derc.gov.in/sites/default/files/FPPAS%20FINAL_0.pdf
