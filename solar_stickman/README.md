@@ -11,6 +11,10 @@ PM Surya Ghar application, DISCOM approval, earthing and lightning arrester, net
 `solar_hisaab_hindi.mp4`: 5:01, 1920x1080, Hindi: how many kW a New Delhi home needs, cost, subsidy, and break-even for
 100% home use and for half sold to the grid (figures as of December 2026). No background music; caption track included.
 
+`ev_cell_telugu_short.mp4` (1:27) and `ev_cell_hindi_short.mp4` (1:32): 1080x1920 Shorts, how an EV battery cell is made. Captions are burned in.
+
+`ev_pack_telugu.mp4` (4:55) and `ev_pack_hindi.mp4` (5:11): 1920x1080, how a whole EV battery pack is made. Captions are in the `.srt` files.
+
 The animation is authored in Python and baked to normal keyframes, so `solar_panels_stickman.blend`
 opens and plays in stock Blender without these scripts.
 
@@ -78,6 +82,7 @@ which ElevenLabs says is for non-commercial use with attribution:
 https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 `voice_hisaab/`: Sarvam AI (sarvam.ai), model bulbul:v3, voice "shubh"; terms: https://www.sarvam.ai/terms-of-service
 `voice_cell_te/`, `voice_pack_te/`, `voice_cell_hi/`, `voice_pack_hi/`: Sarvam AI, model bulbul:v4-flash; the voices are named in the script files; same terms.
+One phrase in `voice_pack_hi/s11.mp3` was recorded again by hand, so running `tts_te.py` for that video would undo it.
 Music and effects are synthesised by `audio.py`.
 Hindi labels use Mukta ExtraBold, under the SIL Open Font License (`fonts/Mukta-OFL.txt`).
 Telugu labels use Baloo Tammudu 2 ExtraBold, under the same licence (`fonts/BalooTammudu2-LICENSE.txt`).
