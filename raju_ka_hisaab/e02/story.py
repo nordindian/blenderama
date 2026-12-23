@@ -178,6 +178,6 @@ def thumb(c, D):
     room(0); raju.play([(0, 0, X(x=1.02, y=-.55, lh='cheek', rh='cheek', look=-.30, gaze=(-.7, -.4), eye=1.45, brow=1.4, mouth='o', worry=.4))])
     def f(t):
         CUTS[:] = [-1]; camera((.0, -4.1, 1.62), (.0, 0, 1.48)); bill('bi', (-1.12, .1, 1.45), Quaternion((1, 0, 0), math.radians(86)) @ Quaternion((0, 0, 1), .06), 1.7, int(E.bill)); q = Quaternion((1, 0, 0), math.radians(80)); C = V((.0, -.9, 1.23)); calc('ca', C, q, 1.42, '₹480'); raju.pose(0)
-        finger('fi', on(C, q, 1.42)(.14, -.20, .20), .95); tag('₹480 की बचत?', 0, .74, .33, WHT, RED); tag('AC 22° से 24°', -1.12, -.80, .17, WHT, BLU)
+        finger('fi', on(C, q, 1.42)(.14, -.20, .20), .95); tag('₹480 की बचत?', 0, .80, .235, WHT, RED); tag('AC 22° से 24°', -1.12, -.80, .17, WHT, BLU)
     return f, []
 SCENES = [s1, s2, s3, s4, s5, s6]
