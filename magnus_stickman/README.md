@@ -21,6 +21,21 @@ Second film, timed from the recorded words in `voice_svaghet/words.json`:
 
 "Det har hon hört hundra gånger" is shown but not spoken.
 
+A week of films, one interview question a day (`vecka.py`; texts in `vecka_manus.py`, TikTok captions in `tiktok_vecka.md`).
+Each voice is recorded once for the whole week; `vecka_rost.py DIR` cuts the recordings into lines and finds the word times:
+
+    python vecka.py 1 dag1.blend
+    python ../solar_stickman/render.py dag1.blend frames 1-1178
+    python audio.py dag1.json mix.wav
+
+The advice follows search summaries of these pages (they could not be opened from the build machine). What Magnus tells about himself, and the salary of 45 000 kr, are made up.
+Tell about yourself: [Arbetsförmedlingen](https://arbetsformedlingen.se/for-arbetssokande/tips-inspiration-och-nyheter/artiklar/2026-11-11-beratta-om-dig-sjalv---sa-kan-du-svara-pa-jobbintervjun).
+Why you: [Arbetsförmedlingen](https://arbetsformedlingen.se/for-arbetssokande/cv-ansokan-och-intervju/jobbintervjun/vanliga-intervjufragor).
+Why you left: [Chef](https://chef.se/artiklar/5-arliga-svar-som-garanterat-gor-succe-pa-jobbintervjun/), [Ledigajobb](https://ledigajobb.se/articles/vanliga-intervjufragor).
+Salary: [Arbetsförmedlingen](https://arbetsformedlingen.se/for-arbetssokande/arbeta-i-sverige/lon-och-formaner), [Fysioterapeuterna](https://www.fysioterapeuterna.se/globalassets/dokument-fortroendevalda/information-studenter/viktigt-infor-anstallning-2024.pdf), [Ledigajobb](https://ledigajobb.se/articles/loneansprak).
+Five years and conflict: [Arbetsförmedlingen](https://arbetsformedlingen.se/for-arbetssokande/tips-inspiration-och-nyheter/artiklar/2026-03-04-sa-klarar-du-de-tuffa-fragorna-pa-anstallningsintervjun), [Vision](https://vision.se/lon-utveckling/soka-jobb/arbetsintervju-fragor).
+No source was found for the three questions in day 7; they are our own suggestions.
+
 Voices: ElevenLabs (elevenlabs.io), free plan: non-commercial use with attribution. Bertil (narrator), Elin (interviewer),
 voice id xLSuMqE8lY6L2H1GZA74 (Magnus), Filip and Sam (the two other candidates).
 
