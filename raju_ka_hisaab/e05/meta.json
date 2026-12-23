@@ -1,6 +1,34 @@
-{"title": "5 स्टार फ्रिज के लिए ₹5,000 ज़्यादा दें? पहले ये नंबर पढ़िए | राजू का हिसाब",
- "description": ["मम्मी की शर्त थी कि इडली का बड़ा डिब्बा फ्रिज के अंदर आना चाहिए। राजू की शर्त: पाँच स्टार के लिए दिए ₹5,000 वापस कब आएँगे? लेबल पर सितारों के नीचे लिखी सालाना यूनिट से हिसाब लगाइए: 80 यूनिट का फ़र्क, ₹640 साल की बचत, करीब 7 साल 10 महीने। और दुकान में ₹2,000 की छूट मिली तो जवाब बदल गया!", "वीडियो के फ्रिज, कीमतें, लेबल और छूट काल्पनिक हैं; बिजली ₹8 प्रति यूनिट मानी है और बिजली की दर व खपत स्थिर रखी है। असली खपत घर की गर्मी, सेटिंग और इस्तेमाल पर निर्भर करती है।"],
- "chapters": ["इडली का डिब्बा", "सितारों के नीचे क्या लिखा है?", "रुपये का लेबल: ₹640 साल", "5 साल या 8 साल?", "₹2,000 की छूट", "घर की असली परीक्षा"],
- "tags": ["#राजूकाहिसाब", "#5StarFridge", "#InfoCapsule4U"], "pin": "आपके फ्रिज के लेबल पर साल की कितनी यूनिट लिखी हैं? और सबसे बड़ा डिब्बा किस चीज़ का है?",
- "sources": [],
- "assumptions": ["Two invented fridges: ₹25,000 and 250 units a year, ₹30,000 and 170 units a year; the green one is the five-star candidate, no official rating is claimed", "₹8 a unit, constant tariff and consumption; repair and resale are left out", "The label in the picture is a drawing and says so"]}
+{
+ "title": "5 स्टार फ्रिज के लिए ₹5,000 ज़्यादा दें? पहले ये नंबर पढ़िए | राजू का हिसाब",
+ "description": [
+  "मम्मी की शर्त थी कि इडली का बड़ा डिब्बा फ्रिज के अंदर आना चाहिए। राजू की शर्त: पाँच स्टार के लिए दिए ₹5,000 वापस कब आएँगे? लेबल पर सितारों के नीचे लिखी सालाना यूनिट से हिसाब लगाइए: 80 यूनिट का फ़र्क, ₹640 साल की बचत, करीब 7 साल 10 महीने। और दुकान में ₹2,000 की छूट मिली तो जवाब बदल गया!",
+  "वीडियो के फ्रिज, कीमतें, लेबल और छूट काल्पनिक हैं; बिजली ₹8 प्रति यूनिट मानी है और बिजली की दर व खपत स्थिर रखी है। असली खपत घर की गर्मी, सेटिंग और इस्तेमाल पर निर्भर करती है।"
+ ],
+ "chapters": [
+  "इडली का डिब्बा",
+  "सितारों के नीचे क्या लिखा है?",
+  "रुपये का लेबल: ₹640 साल",
+  "5 साल या 8 साल?",
+  "₹2,000 की छूट",
+  "घर की असली परीक्षा"
+ ],
+ "tags": [
+  "#राजूकाहिसाब",
+  "#5StarFridge",
+  "#InfoCapsule4U"
+ ],
+ "pin": "आपके फ्रिज के लेबल पर साल की कितनी यूनिट लिखी हैं? और सबसे बड़ा डिब्बा किस चीज़ का है?",
+ "sources": [
+  {
+   "name": "BEE household refrigerator notification, pages 7 and 8",
+   "url": "https://beeindia.gov.in/sites/default/files/REF_Notification_0.pdf#page=7",
+   "use": "the label states a rated energy use and volume",
+   "checked": "named in the brief; the page cannot be opened from the work computer, so it was not read"
+  }
+ ],
+ "assumptions": [
+  "Two invented fridges: ₹25,000 and 250 units a year, ₹30,000 and 170 units a year; the green one is the five-star candidate, no official rating is claimed",
+  "₹8 a unit, constant tariff and consumption; repair and resale are left out",
+  "The label in the picture is a drawing and says so"
+ ]
+}

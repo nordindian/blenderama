@@ -20,7 +20,7 @@ Hindi stickman explainers for InfoCapsule4U. The production brief is `Raju-E02-E
 Python 3.13, ffmpeg and the fonts already used by `../solar_stickman`.
 
 ```bash
-python3.13 -m venv ~/raju && ~/raju/bin/pip install bpy numpy pillow scipy
+python3.13 -m venv ~/raju && ~/raju/bin/pip install bpy numpy pillow fonttools
 ```
 
 Working files (drawn pictures, scenes, sound) go to the folder named in `RAJU_WORK`. Keep that folder: what is in it is not made again.
