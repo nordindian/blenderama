@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """python svaghet.py OUT.blend   - "Var som Magnus", fråga: Vad är din största svaghet? Vertical, Swedish.
-Everything is timed from the recorded words in voice_svaghet/words.json. A line that is not recorded yet gets estimated times and is reported."""
+Everything is timed from the recorded words in voice_svaghet/words.json. A line that is not recorded gets estimated times and is reported; 05_hundra is meant to be silent: the counter tells it."""
 import json, math, os, sys
 from build import *
 import build as B
@@ -17,7 +17,7 @@ for key, gap, who, est in LINES:
     now += gap
     if key in W: q = W[key]; words, dur = q['words'], q['dur']; FILES.append((now, f'voice_svaghet/{key}.mp3'))
     else:
-        print('NOT RECORDED:', key); u, words = 0, []
+        print('SILENT:' if key == '05_hundra' else 'NOT RECORDED:', key); u, words = 0, []
         for x in est.split(): d = .13 + .045 * len(x); words.append([x, u, u + d]); u += d + (.35 if x[-1] in '.!?:' else .05)
         dur = u
     k = key[:2]; T0[k], SAID[k], WHO[k] = now, [(x, now + a, now + b) for x, a, b in words], who; now = SAID[k][-1][2]
@@ -49,7 +49,7 @@ CAPS[0] = (-1, *CAPS[0][1:]); CAPS = [c for c in CAPS if 'VAR SOM' not in c[2].u
 
 A = {k: T0[k] - .12 for k in T0}; koden, wait = at('02', 'Men') - .1, last('09') + .25; hired = A['10']; be = at('10', 'Var') - .15; follow, comment = A['11'], at('11', 'Och') - .1
 svar = [T0['06'], at('06', 'Så') - .05, at('06', 'Det') - .05]; steg = [at('07', x) - .05 for x in ('Ett', 'Två', 'Tre')]; tap = at('11', 'TikTok')
-SFX = [(0, 'stamp'), (A['02'], 'whoosh'), (koden, 'pop'), (A['03'], 'whoosh'), (last('03') + .1, 'buzz'), (A['04'], 'whoosh'), (last('04') + .1, 'buzz'), (A['05'], 'whoosh'), (svar[0], 'pop'), (svar[1], 'pop'), (svar[2], 'pop'), (last('06') + .1, 'ding'),
+SFX = [(0, 'stamp'), (A['02'], 'whoosh'), (koden, 'pop'), (A['03'], 'whoosh'), (last('03') + .1, 'buzz'), (A['04'], 'whoosh'), (last('04') + .1, 'buzz'), (A['05'], 'whoosh'), *[(A['05'] + .2 + (last('05') - A['05'] - .5) * i / 11, 'tap') for i in range(11)], (last('05') - .3, 'thud'), (svar[0], 'pop'), (svar[1], 'pop'), (svar[2], 'pop'), (last('06') + .1, 'ding'),
        (A['07'], 'whoosh'), *[(x, 'pop') for x in steg], (wait, 'crickets'), (hired, 'whoosh'), (hired + .65, 'stamp'), (be + .1, 'ding'), (follow, 'pop'), (tap, 'tap'), (tap + .08, 'ding'), (comment, 'pop')]
 SFX = [(max(0, a), b) for a, b in SFX]
 kx, ky = Man('kandx', None), Man('kandyy', None); HX = SX - 9
