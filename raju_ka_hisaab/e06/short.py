@@ -13,6 +13,9 @@ def slip(n, x, y, s, head_, col, rows):
     if s < .01: return
     card(n, x, y, .50, .62, PAPER, s, 5, .04); card(n + 'h', x, y + .245 * s, .47, .11, col, s, 7, .03, None); T(head_, x, y + .245 * s, fit(head_, .066, .42, WHT), WHT, s, layer=12, k=n)
     for i, (tx, dy, sz, c_) in enumerate(rows): T(tx, x, y + dy * s, fit(tx, sz, .44, c_), c_, s, layer=12, k=f'{n}{i}')
+def think(t, t0, y):
+    """2, 1: time to answer."""
+    if t0 < t < t0 + 2: hud('thk', 'ball', YEL, 0, y, .105 * pop(t, t0) * (1 + .12 * math.sin(PI * ((t - t0) % 1))), 0, 9); T(str(math.ceil(t0 + 2 - t)), 0, y, .135, INK, pop(t, t0), layer=30, k='thk')
 RIDE = dict(x=-.12, y=-.52, z=.29, yaw=PI / 2 - .001, crouch=.95, lean=.14, look=-.7, lh=V((.64, -.92, 1.24)), rh=V((.64, -.12, 1.24)), gaze=(0, 0), worry=0, mouth='grin', brow=.6, eye=1)
 
 def s1(c, D):       # the hook, then the first call to subscribe
@@ -51,8 +54,8 @@ def s3(c, D):       # two bottles, both full
             bottle(n, (x, .1, 0), .02 + .98 * L, r, h, name=nme, s=s)
             if up < t < both + .1: line(n + 'pr', (x, .1, 3.1), (x, .1, .1 + h * L), .05, '#7cc4f5')
             a, b = at((x, .1, h + .62)); tag('100%', a, b, .095, WHT, GRN, pop(t, both + (.25 if n == 'b2' else 0)), k=n)
-        title('2 बोतल का टेस्ट', t, -.2, both, INK, YEL); title('दोनों 100% भरी!', t, both, eq, WHT, GRN); title('पानी बराबर है क्या?', t, eq, 1e9, WHT, BLU, .115)
-    return f, [(0, 'pop'), (small_, 'pop'), (up, 'pour'), (both, 'ding'), (both + .25, 'ding'), (eq, 'boing')]
+        think(t, c.end('पानी बराबर है क्या') + .1, .58); title('2 बोतल का टेस्ट', t, -.2, both, INK, YEL); title('दोनों 100% भरी!', t, both, eq, WHT, GRN); title('पानी बराबर है क्या?', t, eq, 1e9, WHT, BLU, .115)
+    return f, [(0, 'pop'), (small_, 'pop'), (up, 'pour'), (both, 'ding'), (both + .25, 'ding'), (eq, 'boing'), (c.end('पानी बराबर है क्या') + .1, 'ticks')]
 
 def s4(c, D):       # 3.0 and 2.4 units; the screen still says 100
     studio(0, '#e3f3ea', '#c8dccf'); studio(200, '#ffe0b8', '#e5bd88'); studio(400, '#dcebfa', '#c3d5e6'); two, ch, he = c('अब समझ') - .08, c('चार्ज कितना') - .08, c('और बैटरी की सेहत') - .05; n3, old, n24, pct, scr = c('तीन यूनिट') - .1, c('कुछ साल') - .08, c('दो दशमलव') - .08, c('मतलब पहले') - .08, c('फिर भी') - .08; n80, n100 = c('अस्सी') - .08, c('सौ दिखा') - .08
@@ -91,14 +94,14 @@ def s6(c, D):       # what a pack of ₹60,000 does to the savings, twice
             d = 7.5 * t; moving(0, d); scooter('sc', (0, -.5, .03 + .008 * math.sin(t * 30)), SCO, 1.15, dist=d, batt=.8); raju.pose(t); helmet(raju); u = ss(t, .2, q40 + .5) if i == 0 else ss(t, but, n60 + .8); km = 40000 * u if i == 0 else 40000 + 20000 * u; tag(f'{inr(max(1000, round(km / 2000) * 2000))[1:]} किमी', 0, .60, .115, '#ffe066', '#16302a', 1, 9, k='km')
             if t > r15 and i == 0:
                 for k in range(5): a = ((t - r15) * .9 + k / 5) % 1; coin(f'cn{k}', (-.5 - 1.0 * a, -.9, 1.0 + 1.6 * a), (PI / 2, t * 5 + k, 0), .13)
-            title('पेट्रोल बनाम बिजली', t, -.2, r15, INK, YEL, .11); title('हर किमी ₹1.50 बचत', t, r15, q40, WHT, GRN, .11); title('कितने रुपये बचे?', t, q40, a60, k='q'); title('और चल गई तो?', t, but, n90, WHT, BLU, .125); memo('₹1.50: सिर्फ़ उदाहरण', t, r15, q40, .45)
+            title('पेट्रोल बनाम बिजली', t, -.2, r15, INK, YEL, .11); title('हर किमी ₹1.50 बचत', t, r15, q40, WHT, GRN, .11); title('कितने रुपये बचे?', t, q40, a60, k='q'); think(t, c.end('में कितने हुए') + .05, .365) if i == 0 else None; title('और चल गई तो?', t, but, n90, WHT, BLU, .125); memo('₹1.50: सिर्फ़ उदाहरण', t, r15, q40, .45)
         elif i == 1: raju.pose(t); sheet('sh', t, a60, [('40,000 × ₹1.50 = ₹60,000', 0, .15, .10, GRN, a60), ('नया पैक − ₹60,000', 0, .01, .10, RED, pk), ('बचा: ₹0', 0, -.145, .14, INK, zero)], .395, 1.02, .50); title('बचत ₹60,000!', t, a60, pk, WHT, GRN, .13); title('सारी बचत साफ़!', t, pk, but, WHT, RED, .125); memo('उदाहरण; खरीद और बाकी खर्च अलग', t, a60 + .2)
         else:
             raju.pose(t); title('बचत ₹90,000!', t, n90, l30, WHT, GRN, .13); title('दोनों सिर्फ़ उदाहरण!', t, both, no, INK, YEL, .11); title('₹30,000 जेब में!', t, l30, both, WHT, GRN, .12); title('कोई तय तारीख नहीं!', t, no, 1e9, WHT, BLU, .115)
             sheet('s2', t, n90, [('60,000 × ₹1.50 = ₹90,000', 0, .15, .10, GRN, n90), ('नया पैक − ₹60,000', 0, .01, .10, RED, same), ('बचे: ₹30,000', 0, -.145, .13, GRN, l30)], .395, 1.02, .50, no); memo('उदाहरण; खरीद और बाकी खर्च अलग', t, n90 + .2)
             if no > t > l30: confetti('cf', (400, .2, 1.4), t, l30, 30, 1.8)
             if t > no: tag('जाँच से तय होगा,\nकिलोमीटर से नहीं', 0, .47, .088, INK, YEL, pop(t, no + .9))
-    return f, [(0, 'motor'), (r15, 'coin'), (q40, 'boing'), (a60, 'cash'), (pk, 'error'), (zero, 'sad'), (but, 'motor'), (n60, 'ticks'), (n90, 'cash'), (same, 'error'), (l30, 'tada'), (both, 'pop'), (no, 'whoosh'), (no + .9, 'pop')]
+    return f, [(0, 'motor'), (r15, 'coin'), (q40, 'boing'), (c.end('में कितने हुए') + .05, 'ticks'), (a60, 'cash'), (pk, 'error'), (zero, 'sad'), (but, 'motor'), (n60, 'ticks'), (n90, 'cash'), (same, 'error'), (l30, 'tada'), (both, 'pop'), (no, 'whoosh'), (no + .9, 'pop')]
 
 def s7(c, D):       # it starts, the friend's message, and the question for the comments
     street(0); room(200); studio(400, '#ffd45e', '#e0a92f'); msg, wrote, said, wall, you, chk = c('दोस्त का') - .08, c('बैटरी बदली') - .08, c('मैंने कहा') - .08, c('दीवार') - .08, c('आपका स्कूटर') - .08, c('कभी बैटरी') - .08
