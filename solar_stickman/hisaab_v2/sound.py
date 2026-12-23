@@ -68,7 +68,7 @@ def music(total, starts):
             if n is not None: add(s0 + j * beat / 2 + (.012 if j % 2 else 0), ('p', n), lambda n=n: pluck(deg(n), 1.4, .55), (.34 if j % 4 == 0 else .25) * m[1])
         for j in (0, 2.5): add(s0 + j * beat, ('b', bass[bar % 8]), lambda n=bass[bar % 8]: tone(deg(n) / 2, 1.0, 4, ((1, 1), (2, .25)), .01), .34 * m[2])
         for j, kd in ((0, 'ge'), (1, 'na'), (1.5, 'na'), (2, 'ge'), (3, 'na'), (3.5, 'ge')): add(s0 + j * beat, kd, lambda kd=kd: drum(kd), (.42 if kd == 'ge' else .20) * m[3])
-    return band(out[:int(total * SR)], 60, 7000)
+    return band(out[:int(round(total * SR))], 60, 7000)
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 def smooth(x, up, down):                        # level follower at 200 Hz: up/down = seconds to rise and fall
     y = np.empty(len(x)); v = 0.
