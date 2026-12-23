@@ -46,6 +46,8 @@ def make_scenes(whos, scenes, jobs, small=False):
 def join(parts, wav, out, args):
     lst = f'{out}.txt'; open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts)); T = sum(info(int(re.search(r's(\d\d)[-.]', os.path.basename(p)[-24:])[1]))['frames'] for p in parts) / FPS
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', *args, '-c:a', 'aac', '-b:a', '192k', '-ar', 48000, '-t', f'{T:.3f}', '-movflags', '+faststart', out); os.remove(lst)
+def bad(a, b):      # a poor place for a line break: after a number, or before a small word that belongs to the one before
+    return 14 * (a[0] in '₹0123456789') + 14 * (b.strip('।,!?…') in 'का की के को में से पर तक है हैं था तो भी ही नहीं ने रुपये लिए घर'.split()) - 7 * (a[-1] in ',।!?')
 def srt():
     out, s0, k = [], 0, 0; ts = lambda s: (lambda m: f'{m // 3600000:02d}:{m // 60000 % 60:02d}:{m // 1000 % 60:02d},{m % 1000:03d}')(int(round(s * 1000)))
     for i in range(1, N + 1):
@@ -58,7 +60,7 @@ def srt():
             parts.append(cur); tot = sum(map(len, parts)); a += s0 + j['lead']; b += s0 + j['lead']; at = a
             for p in parts:
                 e = at + (b - a) * len(p) / tot; k += 1
-                if len(p) > 40: q = p.split(); c = min(range(1, len(q)), key=lambda c: abs(len(' '.join(q[:c])) - len(p) / 2)); p = ' '.join(q[:c]) + '\n' + ' '.join(q[c:])
+                if len(p) > 40: q = p.split(); c = min(range(1, len(q)), key=lambda c: abs(len(' '.join(q[:c])) - len(p) / 2) + bad(q[c - 1], q[c])); p = ' '.join(q[:c]) + '\n' + ' '.join(q[c:])
                 out.append(f'{k}\n{ts(at)} --> {ts(e)}\n{p}\n'); at = e
         s0 += j['frames'] / FPS
     open(f'{HERE}/solar_hisaab_v2_hindi.srt', 'w', encoding='utf-8').write('\n'.join(out)); print(k, 'subtitles')
