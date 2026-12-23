@@ -4,3 +4,4 @@
 *.blend -filter -diff -merge -text
 *.ttf -filter -diff -merge -text
 *.jpg -filter -diff -merge -text
+*.png -filter -diff -merge -text
