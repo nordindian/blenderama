@@ -11,7 +11,7 @@ bpy.ops.wm.open_mainfile(filepath=os.path.abspath(blend)); sc = bpy.context.scen
 if '-' in a: a, _, step = a.partition('/'); lo, hi = map(int, a.split('-')); frames = range(lo, hi + 1, int(step or 1))
 else: frames = [int(x) for x in a.split(',')]
 r.resolution_percentage = scale; sc.display.render_aa = 'OFF' if scale > 60 and scale != 100 else '5'; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = JPG
-W, H = int(r.resolution_x * scale / 100), int(r.resolution_y * scale / 100); L = V((.45, .45, -.77))       # the way the shadows fall
+W, H = int(r.resolution_x * scale / 100), int(r.resolution_y * scale / 100); L = V((.45, .77, -.45))       # the way the shadows fall (Blender turns display.light_direction: y and z change places)
 in_a = [o for o in sc.objects if 'raju.' in o.name or 'onlyA' in o.name]; in_b = [o for o in sc.objects if 'onlyB' in o.name]
 if who != 'both':
     for o in (in_b if who == 'on' else in_a): bpy.data.objects.remove(o)

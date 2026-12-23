@@ -265,12 +265,12 @@ def s10(P, D):
             tag('5 kW', *at((1.8, .8, 2.02)), .13, WHT, BLU, pop(t, .2)); tag('हर महीने का औसत बिल', -.1, .84, .10, INK, WHT, pop(t, .4)); note('4 kW से 5 kW लोड का फ़िक्स्ड चार्ज शामिल', t, less + .4)
         else:
             for y in range(4):                          # one pile of notes for each year
-                t0 = (a + .5 if y == 0 else b + .55 + .45 * y); u = ss(t, t0, t0 + .4); x = O - 1.05 + .98 * y
+                t0 = (a + .08 if y == 0 else b + .55 + .45 * y); u = ss(t, t0, t0 + .4); x = O - 1.05 + .98 * y
                 if u > .02: stack(f'y{y}', x, .4, 0, C5['gain'] * 1.65, GRN, '#4cc486', 1, .72, 0, u); tag(f'साल {y + 1}', *at((x, 0, -.14)), .080, WHT, INK, pop(t, t0))
                 if t > t0 and t < t0 + .5: coin(f'co{y}', (x, .2, .75 + 1.4 * (1 - ss(t, t0, t0 + .4))), (PI / 2, 0, t * 9), .13)
-            if i == 1: tag('साल की बचत करीब ₹35,000', .22, .80, .13, WHT, GRN, pop(t, a + .7, b + .1)); tag('₹1,44,000  ÷  ₹35,000', .22, .82, .105, INK, WHT, pop(t, b + .3)); tag('करीब 4 साल', .22, .56, .15, WHT, GRN, pop(t, b + 2.45) * pulse(t, b + 2.8, .08))
+            if i == 1: tag('साल की बचत करीब ₹35,000', .22, .80, .13, WHT, GRN, pop(t, a + .25, b + .1)); tag('₹1,44,000  ÷  ₹35,000', .22, .82, .105, INK, WHT, pop(t, b + .3)); tag('करीब 4 साल', .22, .56, .15, WHT, GRN, pop(t, b + 2.45) * pulse(t, b + 2.8, .08))
             else: tag('इससे बेहतर?', .75, .62, .16, INK, YEL, pop(t, c + 1.3))
-    return f, [(P[0] + .5, 'paper'), (less - .1, 'whoosh'), (less + .2, 'ding'), (a + .7, 'coin')] + [(b + .55 + .45 * y, 'coin') for y in (1, 2, 3)] + [(b + 2.45, 'ding'), (c + 1.3, 'pop')]
+    return f, [(P[0] + .5, 'paper'), (less - .1, 'whoosh'), (less + .2, 'ding'), (a + .25, 'coin')] + [(b + .55 + .45 * y, 'coin') for y in (1, 2, 3)] + [(b + 2.45, 'ding'), (c + 1.3, 'pop')]
 
 # ---------- 10 kW ----------
 def slider(x, y, s, v, lay=9):
@@ -410,7 +410,7 @@ def s15(P, D):
         for j, (h, C, n) in enumerate(HOMES): h.fix(f'h{j}', (xs[j], .6, 0), 0, g) if R.frame == 1 else 0; X_, Y = at((xs[j], .3, 1.98)); tag(n, X_, Y, .11, WHT, BLU, 1 if i in (0, 2) or (i == 1 and j == 0) else 0)
         if i == 0: tag('बड़ा = सबसे जल्दी वापस?', .1, .81, .12, INK, YEL, pop(t, .9)); R.tick('no', .1 + .82, .81, .07, pop(t, 3.0), 12, False)
         if i == 1: tag('सबसे जल्दी वापस: 3 kW', 0, .82, .13, WHT, GRN, pop(t, a + .8))
-        if i == 2: tag('बिल सबसे कम: 5 kW', 0, .84, .13, WHT, GRN, pop(t, b + .9)); tag('₹330 / महीना', *at((xs[1], -.2, .2)), .085, WHT, GRN, pop(t, b + 1.4)); tag('₹1,090 / महीना', *at((xs[0] - .25, -.2, .2)), .080, WHT, INK, pop(t, b + 1.4))
+        if i == 2: tag('बिल ज़्यादा कम: 5 kW', 0, .84, .13, WHT, GRN, pop(t, b + .9)); tag('₹330 / महीना', *at((xs[1], -.2, .2)), .085, WHT, GRN, pop(t, b + 1.4)); tag('₹1,090 / महीना', *at((xs[0] - .25, -.2, .2)), .080, WHT, INK, pop(t, b + 1.4))
         if i == 3:
             tag('राजू का फ़ैसला: 3 kW', .0, .80, .155, WHT, GRN, pop(t, big) * pulse(t, big + .35, .08)); confetti('cf', (-1.5, -1.4, .7), t, big)
         note('राजू के हिसाब का नतीजा। आपका हिसाब अलग हो सकता है।', t, a)
