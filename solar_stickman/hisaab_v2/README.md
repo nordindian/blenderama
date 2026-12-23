@@ -13,10 +13,10 @@ Everything (pictures, movement, music, effects, subtitles) comes from the Python
 
 ## Make it
 
-Python 3.13 and ffmpeg; no Blender installation and no graphics card needed.
+Python 3.13 and ffmpeg; no Blender installation and no graphics card needed (headless Linux: also `apt install libegl1 libgl1-mesa-dri`).
 
 ```bash
-pip install bpy==5.3.1 numpy uharfbuzz fonttools skia-pathops
+pip install bpy==5.3.1 numpy uharfbuzz fonttools skia-pathops pillow
 ```
 
 ```bash
@@ -36,6 +36,7 @@ python make.py render --scenes 12 --raju off
 
 `python make.py --help` lists all steps. The switch between the versions is `SHOW_RAJU` in `config.py` (or the environment variable, or `--raju`).
 Both are drawn from the same `.blend`: objects whose name contains `raju.` are left out for version B. Bill, wallet and light bulb stay, so B still makes sense.
+With `--raju both`, B is A with the area around Raju and his shadow drawn again without him, which saves about two thirds of the time for B.
 
 The voice is only needed again if the words change:
 

@@ -11,6 +11,9 @@ PM Surya Ghar application, DISCOM approval, earthing and lightning arrester, net
 `solar_hisaab_hindi.mp4`: 5:01, 1920x1080, Hindi: how many kW a New Delhi home needs, cost, subsidy, and break-even for
 100% home use and for half sold to the grid (figures as of December 2026). No background music; caption track included.
 
+**`hisaab_v2/`**: the same subject made again as a story, 4:20, 30 fps, with music, in two versions for an audience test, with and without the stickman.
+It has its own [README](hisaab_v2/README.md) and [sources](hisaab_v2/SOURCES.md), and corrects some figures of the video above.
+
 `ev_cell_telugu_short.mp4` (1:27) and `ev_cell_hindi_short.mp4` (1:32): 1080x1920 Shorts, how an EV battery cell is made. Captions are burned in.
 
 `ev_pack_telugu.mp4` (4:55) and `ev_pack_hindi.mp4` (5:11): 1920x1080, how a whole EV battery pack is made. Captions are in the `.srt` files.

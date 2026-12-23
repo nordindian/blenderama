@@ -1,6 +1,6 @@
 # Sources and corrections
 
-Checked on 22 December 2026. `python finance.py` computes every rupee in the video and stops with an error if the script and the model disagree.
+Checked on 22 and 23 December 2026. `python finance.py` computes every rupee in the video and stops with an error if the script and the model disagree.
 All results are **illustrations for one example home**, not a promise: 500 units a month on average, 4 kW sanctioned load, New Delhi.
 
 ## What the video says, and where it comes from
@@ -51,5 +51,8 @@ and still assumes equal solar output every month. The model gives the six offici
 - The split of the cost into panels, inverter, structure and so on is an estimate; only the total is the portal's.
 - Simple payback leaves out interest, falling output (ageing panels), cleaning, repairs, a new inverter and tariff changes. Paying for a new inverter lengthens
   the picture over 25 years for every size.
+- **pmsuryaghar.gov.in could not be read.** It answered every request from our server with "403 Forbidden" on 23 December 2026. The national figures come from the
+  Delhi portal and from the [scheme guidelines](https://solar.delhi.gov.in/public/assets/solar/PMSG_Guidelines_for_Residential_CFA_Capex_Mode.pdf) published there.
+  Please look at the site once in a normal browser before publishing.
 - The Delhi portal's calculator still counted the old state subsidy (₹10,000/kW) when checked; its page on the state subsidy and the Second Amendment give the new one.
 - Homes that use up to 400 units a month may be able to get 3 kW free of cost under the Second Amendment; the example home uses 500, so the video leaves this out.

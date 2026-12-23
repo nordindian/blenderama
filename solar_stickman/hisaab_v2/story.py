@@ -20,7 +20,7 @@ def s1(P, D):
         raju.pose(t); u = cl((t + .65) / .55); m = raju.L.lerp(raju.R, .5) if t < r else raju.L; near = a - .22 < t < r - .06; q = Quaternion((0, 0, 1), PI - .80 * near) @ Quaternion((1, 0, 0), math.radians(66 if t < r else 80)); home_ = m + V((.03, -.02, .34)) if near else m + V((0, -.02, .13)) if t < r else m + V((-.13, -.05, .10)); w = 1 - ss(u, 0, 1)
         loc = home_ + V((1.9 * w, -.4 * w, 1.5 * w + .15 * math.sin(u * 9) * w)); q = Quaternion((0, 1, 0), 3.5 * w) @ q; bill('b', loc, q, .74 * (pulse(t, a + .2, .10) if near else 1))
         if not near: b = q @ Quaternion((0, 1, 0), PI); put('bk', 'cube', BLU, loc + b @ V((0, .255, .012)), b, (.46, .11, .01)); text3('bk', 'बिजली बिल', WHT, loc + b @ V((0, .255, .022)), b, .063); text3('bk', '₹₹₹', RED, loc + b @ V((0, -.02, .015)), b, .12)
-        skysun(t, 1.50, .80, .35)
+        if not near: skysun(t, 1.50, .80, .35)
         if t > r: tag('₹3,240', .95, .52, .20, WHT, RED, pop(t, r + .05) * (1 + .02 * math.sin(t * 9)))
     return f, [(-.6, 'paper'), (.02, 'boing'), (a - .22, 'whoosh'), (a + .2, 'thud'), (r, 'slip'), (r + .95, 'pop')]
 
