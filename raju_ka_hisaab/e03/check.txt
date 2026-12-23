@@ -1,0 +1,14 @@
+E03 checked
+ok    picture: h264 High 1920x1080 yuv420p 30/1
+ok    sound: aac 48000 Hz, 2 channels
+ok    4724 pictures, planned 4724
+ok    length 157.47 s, planned 157.47 s
+ok    loudness -14.0 LUFS
+ok    true peak -1.4 dBTP
+ok    no black pictures
+ok    nothing frozen longer than 1.2 s
+ok    50 subtitles in order, the last ends at 155.9 s
+ok    longest subtitle line: 40 letters
+ok    numbers agree with the brief (facts.py)
+ok    the recorded text is the script, word for word
+ok    every line was heard by speech recognition
