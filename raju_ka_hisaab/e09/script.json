@@ -1,0 +1,61 @@
+{
+ "episode": 9,
+ "title": "इतनी धूप में भी पावर कट! छत का सोलर क्यों बंद हुआ?",
+ "scenes": [
+  {
+   "id": "09.1",
+   "title": "दोपहर का धोखा",
+   "vis": "Hard cut from a rooftop in full sun to a running fan winding down naturally. A hand fan made of the solar quotation opens with a snap. No live hardware in reach.",
+   "vo": [
+    "छत पर पाँच किलोवॉट का सोलर है। दोपहर के बारह बजे हैं। धूप इतनी कि बाहर चप्पल भी गरम हो गई। और मैं अंदर बैठकर उसी सोलर के कोटेशन से हवा कर रहा हूँ! बिजली जाते ही मेरा सोलर कहाँ गया?"
+   ]
+  },
+  {
+   "id": "09.2",
+   "title": "एक शब्द छूट गया",
+   "vis": "Circle “ग्रिड से जुड़ा • बैकअप नहीं” on the fictional quote. Show a conceptual chain from panels to grid-following inverter to household and grid. After outage keep DC side visibly energized, with grid and house AC arrows off.",
+   "vo": [
+    "इंस्टॉलर ने जब मुझे कागज़ दिया था, मैंने सबसे बड़ा नंबर पढ़ा। पाँच किलोवॉट। उसके नीचे लिखा था, ऑन ग्रिड, बिना बैकअप। इस लाइन का मतलब आज समझ आया।",
+    "पैनल धूप में डी सी बिजली दे सकते हैं। घर के सामान के लिए इन्वर्टर उसे ए सी में बदलता है। मेरे वाले सिस्टम का इन्वर्टर ग्रिड की वोल्टेज और फ़्रीक्वेंसी को देखकर उसके साथ ताल मिलाता है। ग्रिड की सप्लाई गायब हुई, तो इसने भी अपने सामान्य ए सी आउटपुट से बिजली देना बंद कर दिया।"
+   ]
+  },
+  {
+   "id": "09.3",
+   "title": "गली के दूसरे छोर पर",
+   "vis": "Move to a utility crew seen at a safe distance. Show a conceptual hazard bubble over the street line, then a protective barrier graphic. Never depict bypasses, live repair, switch sequences, opened equipment or connection instructions.",
+   "vo": [
+    "मान लीजिए गली में लाइन की मरम्मत हो रही है। कंपनी की तरफ़ से सप्लाई बंद है। अब अगर कई घरों के सोलर उसी लाइन में बिजली भेजते रहें, तो वहाँ काम कर रहे लोगों के लिए ख़तरा हो सकता है।",
+    "इस तरह ग्रिड से अलग हुए हिस्से को अनजाने में चालू रखने से रोकने वाली सुरक्षा को एंटी आइलैंडिंग कहते हैं। और एक ज़रूरी बात। घर का पंखा रुक गया, इसका मतलब ये बिल्कुल नहीं कि धूप में पैनल और उनकी तारें छूने के लिए सुरक्षित हैं।"
+   ]
+  },
+  {
+   "id": "09.4",
+   "title": "सामने वाले का पंखा",
+   "vis": "Compare two design diagrams at system level only. In the backup home the grid boundary is visibly isolated and only supported loads light up. Keep the street line off.",
+   "vo": [
+    "अब सामने वाले घर की खिड़की देखिए। वहाँ तो पंखा घूम रहा है! उसने क्या अलग लगवाया? उसके पास बैकअप देने वाला सिस्टम है। पावर कट में वो घर के चुने हुए हिस्से को बाहर की लाइन से सुरक्षित तरीके से अलग कर सकता है। फिर बैटरी और उपलब्ध सोलर से उन चीज़ों को बिजली मिल सकती है।",
+    "सिर्फ़ हाइब्रिड शब्द सुनकर भी पूरी कहानी तय मत कीजिए। कौन सा मॉडल है, बैटरी चाहिए या नहीं, कौन से उपकरण जुड़े हैं और एक साथ कितना लोड चल सकता है, ये सब पूछिए।"
+   ]
+  },
+  {
+   "id": "09.5",
+   "title": "कितनी देर की हवा?",
+   "vis": "Icons show two 50 W fans plus four 10 W LEDs. Show 140 W × 4 h = 560 Wh = 0.56 kWh delivered. No recommended battery size. Raju reaches for an AC icon and the neat budget changes to “फिर से हिसाब करें”.",
+   "vo": [
+    "मुझे तो बस दो पंखे और चार लाइटें चार घंटे चलानी हैं। मान लीजिए एक पंखा पचास वॉट का और एक लाइट दस वॉट की। दोनों पंखे मिलाकर सौ वॉट, चार लाइटें चालीस वॉट। कुल एक सौ चालीस वॉट।",
+    "चार घंटे के लिए पाँच सौ साठ वॉट घंटे, यानी शून्य दशमलव पाँच छह यूनिट ऊर्जा उपकरणों तक पहुँचनी चाहिए। इतने ही नंबर वाली बैटरी सीधे मत खरीद लीजिए। बैटरी का कितना हिस्सा इस्तेमाल कर सकते हैं, इन्वर्टर में कितना नुकसान होगा, और उपकरण चालू होते समय कितनी पावर माँगेंगे, ये भी देखना है।"
+   ]
+  },
+  {
+   "id": "09.6",
+   "title": "अगला कोटेशन",
+   "vis": "A qualified installer hands Raju a written list. Close on “क्या चलेगा? एक साथ कितना? कितनी देर?” Raju retires the hand fan. No electrical instructions.",
+   "vo": [
+    "अब मैं कोटेशन पर तीन जवाब लिखवाऊँगा। पावर कट में क्या चलेगा? एक साथ कितना चलेगा? और बिना धूप के कितनी देर चलेगा? इसकी जाँच और इंस्टॉलेशन योग्य सोलर तकनीशियन से ही करवाइए। सुरक्षा को कभी बायपास मत कीजिए।",
+    "और आप बताइए, अगर बैकअप में सिर्फ़ तीन चीज़ें चुननी हों, तो कौन सी चुनेंगे? मेरे घर में पंखे के बाद वाई फ़ाई का नाम सबसे पहले आया!"
+   ]
+  }
+ ],
+ "cover": "5 kW सोलर, पंखा बंद?",
+ "cover_visual": "Bright sun, working neighbourhood roofs before outage, one drooping paper streamer under a stopped fan."
+}
