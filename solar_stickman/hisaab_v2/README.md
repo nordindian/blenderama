@@ -48,6 +48,15 @@ SARVAM_API_KEY=... python tts.py
 
 The key is read from the environment and never stored. Lines that already exist are reused.
 
+## The vertical Short
+
+`solar_hisaab_short_hindi.mp4` (1080x1920, under a minute, captions in the picture) is made by the same code with `SHORT=1`: narration in `short_script.py`,
+scenes in `short_story.py`, voice in `voice_short/`. Both homes stand on what they cost, drawn to scale; the amounts come from `finance.py`.
+
+```bash
+SHORT=1 python make.py all --raju on
+```
+
 ## Files
 
 | File | What it holds |

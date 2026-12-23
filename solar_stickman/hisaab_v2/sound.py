@@ -54,6 +54,7 @@ def drum(kind): return seq((0, glide(210, 92, .30, 5, .002), 1), (0, noise(.03, 
 # mood of each scene: (drone, strings, bass, drum); numbers carry less music
 MOOD = {1: (.7, .7, .5, .5), 2: (.8, 1, .8, .7), 3: (.8, 1, .8, .8), 4: (.9, .8, .7, .6), 5: (.9, .7, .6, .4), 6: (.9, .8, .7, .5), 7: (.9, .35, .35, 0), 8: (.9, .3, .3, 0), 9: (.9, .7, .6, .35), 10: (.9, .45, .4, .2),
         11: (.9, .35, .4, .15), 12: (.9, .4, .35, .2), 13: (.9, .30, .3, 0), 14: (.9, .45, .35, .1), 15: (.9, .9, .8, .7), 16: (.9, 1, .9, .9)}
+if SHORT: MOOD = {1: (.7, .7, .5, .5), 2: (.8, 1, .8, .7), 3: (.9, .7, .6, .5), 4: (.9, .7, .6, .5), 5: (.9, .4, .4, .1), 6: (.9, 1, .9, .9)}
 def music(total, starts):
     beat = 60 / 92; out = np.zeros(int((total + 4) * SR)); scene = lambda s: int(np.searchsorted(starts, s, 'right')); cache = {}
     def add(s, key, make, g):
@@ -61,7 +62,7 @@ def music(total, starts):
         x = cache.get(key); x = cache.setdefault(key, make()) if x is None else x; i = int(s * SR); out[i:i + len(x)] += (x * g)[:len(out) - i]
     phrases = ((5, None, 7, 6, 5, None, 3, None), (5, 7, 8, None, 7, 6, 5, None), (10, None, 8, 7, 8, None, 7, 5), (6, 5, 3, None, 5, None, None, None), (7, 8, 10, None, 8, 7, 5, None), (5, None, 3, 2, 3, None, 5, None)); order = (0, 1, 2, 3, 0, 4, 5, 3); bass = (0, 0, 3, 0, 4, 2, 3, 0)
     for bar in range(int(total / (4 * beat)) + 1):
-        s0 = bar * 4 * beat; m = MOOD[min(16, max(1, scene(s0)))]
+        s0 = bar * 4 * beat; m = MOOD[min(len(MOOD), max(1, scene(s0)))]
         for j, n in enumerate((3, 5, 5, 0)): add(s0 + j * beat, ('d', n), lambda n=n: pluck(deg(n) / 2 if n else SA / 2, 3.2, .12), .30 * m[0])
         for j, n in enumerate(phrases[order[bar % 8]]):
             if n is not None: add(s0 + j * beat / 2 + (.012 if j % 2 else 0), ('p', n), lambda n=n: pluck(deg(n), 1.4, .55), (.34 if j % 4 == 0 else .25) * m[1])
@@ -78,18 +79,18 @@ def measure(p):
     return float(re.search(r'I:\s+(\S+) LUFS', e)[1]), float(re.search(r'Peak:\s+(\S+) dBFS', e)[1])
 def write(p, x): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', p], input=x.astype(np.float32).tobytes(), check=True)
 def mix_all(build, out, only=None):
-    J = [json.load(open(f'{build}/s{i:02d}.json')) for i in (only or range(1, 17))]; starts = np.cumsum([0] + [j['frames'] / j['fps'] for j in J]); total = starts[-1]; n = int(round(total * SR)); vo = np.zeros(n); fx = np.zeros((n, 2))
+    J = [json.load(open(f'{build}/s{i:02d}.json')) for i in (only or range(1, len(MOOD) + 1))]; starts = np.cumsum([0] + [j['frames'] / j['fps'] for j in J]); total = starts[-1]; n = int(round(total * SR)); vo = np.zeros(n); fx = np.zeros((n, 2))
     for j, s in zip(J, starts):
-        v = band(load(f"{HERE}/voice/s{j['scene']}.mp3"), 75, 16000); i = int((s + j['lead']) * SR); v = v[:n - i]; vo[i:i + len(v)] += v
+        v = band(load(f"{VOICE_DIR}/s{j['scene']}.mp3"), 75, 16000); i = int((s + j['lead']) * SR); v = v[:n - i]; vo[i:i + len(v)] += v
         for k, (at, kind) in enumerate(j['sfx']):
             g, make = SFX[kind]; x = make(); x = x / (np.abs(x).max() + 1e-9) * g; i = max(0, int((s + j['lead'] + at) * SR)); x = x[:n - i]; pan = .5 + .18 * math.sin(k * 2.4)
             if len(x): fx[i:i + len(x)] += np.outer(x, (math.sqrt(1 - pan), math.sqrt(pan))) * 1.2
     hop = SR // 200; e = np.sqrt(np.add.reduceat(vo ** 2, np.arange(0, n, hop)) / hop); talk = smooth(np.minimum(1, e / .02), .03, .45); lift = np.interp(np.arange(n), np.arange(len(talk)) * hop, talk)
     gate = smooth(e, .01, .15); lv = np.interp(np.arange(n), np.arange(len(gate)) * hop, gate); ref = np.percentile(gate, 80); vo *= np.minimum(1.25, np.maximum(.7, (ref / np.maximum(lv, ref * .25)) ** .35)); vo *= .16 / np.sqrt(np.mean(vo[lift > .6] ** 2))
     mu = music(total, starts[:-1] if not only else np.array([0])); mu *= .16 / np.sqrt(np.mean(mu ** 2)); duck = 10 ** ((-17 - 6 * lift) / 20)      # 17 dB under the voice in gaps, 23 dB while someone speaks
-    calc = np.ones(n); num = {7, 8, 10, 11, 12, 13}
+    calc = np.ones(n); num = {3, 4} if SHORT else {7, 8, 10, 11, 12, 13}
     for j, s in zip(J, starts): calc[int(s * SR):int((s + j['frames'] / j['fps']) * SR)] = .66 if j['scene'] in num else 1
-    if not only: a = int(starts[11] * SR); calc[a - int(.1 * SR):a + int(1.45 * SR)] = 0                # silence: 'wait...'
+    if not only and not SHORT: a = int(starts[11] * SR); calc[a - int(.1 * SR):a + int(1.45 * SR)] = 0                # silence: 'wait...'
     calc = np.convolve(calc, np.ones(4801) / 4801, 'same') if n > 4801 else calc; fade = np.minimum(1, np.minimum(np.arange(n) / (.4 * SR), (n - np.arange(n)) / (2.5 * SR))); mu *= duck * calc * fade
     room = np.roll(mu, 331) * .25; x = np.stack([mu + room, mu - room], 1) + fx * (1 - .35 * lift)[:, None] + vo[:, None]; tmp = out + '.tmp.wav'; write(tmp, x); I, _ = measure(tmp); g = LUFS - I
     for _ in range(4):                          # loudness, then a limiter that also sees the peaks between samples

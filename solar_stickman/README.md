@@ -12,6 +12,7 @@ PM Surya Ghar application, DISCOM approval, earthing and lightning arrester, net
 100% home use and for half sold to the grid (figures as of December 2026). No background music; caption track included.
 
 **`hisaab_v2/`**: the same subject made again as a story, 4:20, 30 fps, with music, in two versions for an audience test, with and without the stickman.
+`hisaab_v2/solar_hisaab_short_hindi.mp4` is the YouTube Short of it (1080x1920, 58 s): 3 kW or 5 kW?
 It has its own [README](hisaab_v2/README.md) and [sources](hisaab_v2/SOURCES.md), and corrects some figures of the video above.
 
 `ev_cell_telugu_short.mp4` (1:27) and `ev_cell_hindi_short.mp4` (1:32): 1080x1920 Shorts, how an EV battery cell is made. Captions are burned in.

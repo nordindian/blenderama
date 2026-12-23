@@ -8,12 +8,13 @@
   srt       subtitles                                           -> solar_hisaab_v2_hindi.srt
   thumb     thumbnail 1280x720                                  -> solar_hisaab_v2_thumbnail.jpg
   all       everything above except preview
+With SHORT=1 in the environment all steps make the vertical Short instead                -> solar_hisaab_short_hindi.mp4
 Which version is made without --raju: SHOW_RAJU in config.py. An interrupted render goes on where it stopped."""
 import argparse, glob, json, os, re, shutil, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from config import *
-B = f'{WORK}/build'; N = 16; PY = sys.executable
-FILM = {'A': f'{HERE}/solar_hisaab_v2_A_raju.mp4', 'B': f'{HERE}/solar_hisaab_v2_B_no_raju.mp4'}
+B = f'{WORK}/build'; N = 6 if SHORT else 16; PY = sys.executable
+FILM = {'A': f'{HERE}/solar_hisaab_short_hindi.mp4', 'B': f'{HERE}/solar_hisaab_short_hindi_no_raju.mp4'} if SHORT else {'A': f'{HERE}/solar_hisaab_v2_A_raju.mp4', 'B': f'{HERE}/solar_hisaab_v2_B_no_raju.mp4'}
 info = lambda i: json.load(open(f'{B}/s{i:02d}.json'))
 sh = lambda *a: subprocess.run([str(x) for x in a], check=True)
 def frames_in(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().strip(',') or 0)
@@ -27,7 +28,7 @@ def encode(fs, out, small):                     # pictures -> one scene; checked
     lst = f'{os.path.dirname(fs[0])}/n%05d.jpg'; tmp = out + '.part.mp4'
     for k, f in enumerate(fs):
         if not os.path.exists(lst % k): os.link(f, lst % k)
-    sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS / (3 if small else 1), '-i', lst, '-vf', f"scale={'640:360' if small else f'{WIDTH}:{HEIGHT}'}:flags=bicubic:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 26 if small else 12, '-g', FPS * 2, tmp)
+    sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS / (3 if small else 1), '-i', lst, '-vf', f"scale={f'{WIDTH // 3}:{HEIGHT // 3}' if small else f'{WIDTH}:{HEIGHT}'}:flags=bicubic:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 26 if small else 12, '-g', FPS * 2, tmp)
     assert frames_in(tmp) == len(fs), out; os.replace(tmp, out)
 def make_scenes(whos, scenes, jobs, small=False):
     todo = []; place = lambda i, w: f'{WORK}/preview/{w}_s{i:02d}.mp4' if small else segment(i, w)
@@ -75,5 +76,5 @@ if __name__ == '__main__':
     if do('render'): make_scenes(whos, scenes, a.jobs)
     if do('film'):
         for w in whos: join([segment(i, w) for i in range(1, N + 1)], f'{WORK}/mix.wav', FILM[w], ['-c:v', 'libx264', '-preset', 'slow', '-crf', 23, '-maxrate', '6M', '-bufsize', '12M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']); print(FILM[w], f'{os.path.getsize(FILM[w]) / 1e6:.0f} MB')
-    if do('srt'): srt()
-    if do('thumb'): d = f'{WORK}/thumb'; shutil.rmtree(d, True); draw(N + 1, 'A', d, '1-1', 200); sh('ffmpeg', '-v', 'error', '-y', '-i', f'{d}/00001.jpg', '-vf', 'scale=1280:720:flags=lanczos', '-q:v', 2, f'{HERE}/solar_hisaab_v2_thumbnail.jpg')
+    if do('srt') and not SHORT: srt()            # the Short has its captions in the picture
+    if do('thumb') and not SHORT: d = f'{WORK}/thumb'; shutil.rmtree(d, True); draw(N + 1, 'A', d, '1-1', 200); sh('ffmpeg', '-v', 'error', '-y', '-i', f'{d}/00001.jpg', '-vf', 'scale=1280:720:flags=lanczos', '-q:v', 2, f'{HERE}/solar_hisaab_v2_thumbnail.jpg')

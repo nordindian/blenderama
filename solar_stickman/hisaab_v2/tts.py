@@ -5,20 +5,23 @@ The key is read from the environment variable SARVAM_API_KEY (or added by a prox
 import base64, difflib, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-from config import HERE, WORK
-from script import S
+from config import HERE, SHORT, VOICE_DIR, WORK
+if SHORT: from short_script import S
+else: from script import S
 sys.path.insert(1, os.path.dirname(HERE))
 import hisaab_script as old
-SR = 24000; C = os.path.join(WORK, 'tts'); os.makedirs(C, exist_ok=True); os.makedirs(f'{HERE}/voice', exist_ok=True)
+SR = 24000; C = os.path.join(WORK, 'tts'); os.makedirs(C, exist_ok=True); os.makedirs(VOICE_DIR, exist_ok=True)
 VOICE = dict(target_language_code='hi-IN', model='bulbul:v3', speaker='shubh', pace=.95, speech_sample_rate=SR)
-OLD_T = json.load(open(f'{HERE}/../voice_hisaab/timing.json')); OLD = {a: (i, j) for i, s in enumerate(old.S) for j, (a, _) in enumerate(s)}
+OLD_T = json.load(open(f'{HERE}/../voice_hisaab/timing.json')); OLD = {a: (i, j) for i, s in enumerate(old.S) for j, (a, _) in enumerate(s)}; CUT = f'{HERE}/../voice_hisaab', .12
+if SHORT:                                       # the Short reuses lines of the long video
+    import script; OLD_T = json.load(open(f'{HERE}/voice/timing.json')); OLD = {l[0]: (i, j) for i, s in enumerate(script.S) for j, l in enumerate(s)}; CUT = f'{HERE}/voice', .10
 TAKES = {'बारह से भाग दिया, तो औसत निकला, महीने की पाँच सौ यूनिट।': 1, 'क्या ये खर्च करना समझदारी है?': 1}                                      # {spoken line: n} asks for another take of a line that came out badly
 def pcm(f, *a): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, *a, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
 def head(): return {'Content-Type': 'application/json', **({'api-subscription-key': os.environ['SARVAM_API_KEY']} if os.environ.get('SARVAM_API_KEY') else {})}
 def say(line):
     s, _, opt = (*line, {})[:3]; f = None
     if s in OLD:
-        i, j = OLD[s]; P = OLD_T[i]; x = pcm(f'{HERE}/../voice_hisaab/s{i + 1}.mp3'); x = x[int(P[j] * SR):int((P[j + 1] - (.12 if j + 2 < len(P) else 0)) * SR)]
+        i, j = OLD[s]; P = OLD_T[i]; x = pcm(f'{CUT[0]}/s{i + 1}.mp3'); x = x[int(P[j] * SR):int((P[j + 1] - (CUT[1] if j + 2 < len(P) else 0)) * SR)]
     else:
         v = {**VOICE, **opt}; f = f'{C}/{hashlib.sha1(json.dumps([s, v, TAKES.get(s, 0)], sort_keys=True).encode()).hexdigest()[:16]}.wav'
         for a in range(5):
@@ -48,5 +51,5 @@ if __name__ == '__main__':
             t = next(h); g = np.zeros(int(SR * gap(l[0])), np.float32); P.append(round(n / SR, 3)); y += [x, g]; n += len(x) + len(g); n_old += f is None; n_new += f is not None
             q = difflib.SequenceMatcher(None, k(l[0]), k(t)).ratio() if t else 1; print(f'{i + 1}.{len(P)} {len(x) / SR:4.1f}s', 'reused' if not f else f'{q:.2f}' + (f'  SAID {l[0]} | HEARD {t}' if q < .93 else ''))
         P.append(round((n - len(g)) / SR, 3)); T.append(P)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '160k', f'{HERE}/voice/s{i + 1}.mp3'], input=np.concatenate(y).tobytes(), check=True)
-    json.dump(T, open(f'{HERE}/voice/timing.json', 'w')); print('seconds', round(sum(p[-1] for p in T), 1), [p[-1] for p in T], 'reused', n_old, 'new', n_new, 'new characters', sum(len(l[0]) for s in S for l in s if l[0] not in OLD))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '160k', f'{VOICE_DIR}/s{i + 1}.mp3'], input=np.concatenate(y).tobytes(), check=True)
+    json.dump(T, open(f'{VOICE_DIR}/timing.json', 'w')); print('seconds', round(sum(p[-1] for p in T), 1), [p[-1] for p in T], 'reused', n_old, 'new', n_new, 'new characters', sum(len(l[0]) for s in S for l in s if l[0] not in OLD))

@@ -4,12 +4,13 @@ A file holds both audience-test versions: objects called ...raju... or ...onlyA.
 import hashlib, json, sys
 import core
 from core import *
-import world, story
+import world
 from raju import raju
-from script import S
+if SHORT: import short_story as story; from short_script import S
+else: import story; from script import S
 
 def ends():      # length of every scene in frames; the same for both versions
-    P = json.load(open(f'{HERE}/voice/timing.json')); assert [len(p) for p in P] == [len(s) + 1 for s in S], 'run tts.py first'
+    P = json.load(open(f'{VOICE_DIR}/timing.json')); assert [len(p) for p in P] == [len(s) + 1 for s in S], 'run tts.py first'
     return P, [round((story.LEADS.get(i + 1, LEAD) + p[-1] + story.TAILS.get(i + 1, TAIL)) * FPS) for i, p in enumerate(P)]
 
 def print_of():        # a hash of everything that is drawn: equal hash = equal pictures, so finished frames can be kept
@@ -26,8 +27,9 @@ def build(i, out):
     else: P, n = P[i], F[i]; lead = story.LEADS.get(i + 1, LEAD); D = n / FPS - lead
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; world.init()
     R.SHAPED_FONT = os.path.join(HERE, '..', 'fonts', 'Mukta-ExtraBold.ttf'); R.LATIN = R.MERGE = True; R.PFX = f's{i + 1}.'; R.EDGE = 1.70
+    if SHORT: R.K = 18 / 35; R.EDGE = .53       # tall picture: x runs -.56..+.56, y -1..1
     cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera')); sc.collection.objects.link(cam); cam.data.lens = 35; cam.data.sensor_width = 36; cam.data.clip_start = .1; cam.data.clip_end = 300; sc.camera = cam
-    raju.voice = Voice(f'{HERE}/voice/s{min(i, len(S) - 1) + 1}.mp3'); fn, cues = (story.SCENES + [story.thumb])[i](P, D)
+    raju.voice = Voice(f'{VOICE_DIR}/s{min(i, len(S) - 1) + 1}.mp3'); fn, cues = (story.SCENES + [getattr(story, 'thumb', None)])[i](P, D)
     for k in range(n): R.frame = k + 1; fn(k / FPS - lead)
     only_a = sorted({f for name, tr in R.tracks.items() if any(w in name for w in ('raju.', 'onlyA', 'onlyB')) for f in tr})
     core.bake(n); sc.frame_start, sc.frame_end = 1, n; r = sc.render; r.engine = 'BLENDER_WORKBENCH'; r.fps = FPS; r.resolution_x, r.resolution_y = WIDTH, HEIGHT
@@ -39,7 +41,7 @@ def build(i, out):
     json.dump(dict(scene=i + 1, frames=n, fps=FPS, lead=lead, sfx=cues, subs=subs, raju_frames=only_a, print=print_of()), open(f + '.json', 'w'), ensure_ascii=False); print(f's{i + 1:02d}: {n} frames, {n / FPS:.1f} s, {len(bpy.data.objects)} objects, Raju in {len(only_a)}', flush=True)
 
 if __name__ == '__main__':
-    todo = [int(x) - 1 for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(len(S) + 1)
+    todo = [int(x) - 1 for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(len(S) + (not SHORT))
     if len(todo) == 1: build(todo[0], sys.argv[1])
     else:                                       # every scene in its own process: names and caches never mix
         from concurrent.futures import ThreadPoolExecutor
