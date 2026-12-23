@@ -9,7 +9,7 @@ def add(buf, t, x): i = int(t * SR); buf[i:i + len(x)] += x[:len(buf) - i]
 def smooth(x, k): return np.convolve(x, np.ones(k) / k, 'same')
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > .01] ** 2))
 for i, t in enumerate(T['voice']):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{HERE}/voice/v{i + 1}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f"{HERE}/{T['files'][i] if 'files' in T else f'voice/v{i + 1}.mp3'}", '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float); add(voice, t, x / rms(x) * .12)      # three speakers, one level
 def sfx(k):
     if k == 'pop': t = tt(.12); return np.sin(2 * np.pi * (380 * t + 2600 * t * t)) * np.exp(-t * 32) * .16

@@ -116,12 +116,13 @@ def frame(t):
     for i, (a, b, s, fg, bg) in enumerate(CAPS):
         if a <= t < b: label(f'cap{i}', s, 0, .6, .108 if 'anställ' not in s else .100, fg, bg, pop(t, a, b - .2, .25), layer=8)
 
-if __name__ == '__main__':
+def make(out, end, frame, setup, meta):
+    """Author every frame, bake it to keyframes and save the .blend with its timing file."""
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     R.FONT = bpy.data.fonts.load('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf')
     cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera')); sc.collection.objects.link(cam)
     cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 24; cam.data.lens = 12 / HALF; cam.data.clip_start = .1; cam.data.clip_end = 200; sc.camera = cam
-    build(); n = round(END * R.FPS)
+    setup(); n = round(end * R.FPS)
     for i in range(n): R.frame = i + 1; frame(i / R.FPS)
     R.bake(n); sc.frame_start, sc.frame_end = 1, n
     r = sc.render; r.engine = 'BLENDER_WORKBENCH'; r.fps = R.FPS; r.resolution_x, r.resolution_y = 1080, 1920
@@ -130,5 +131,7 @@ if __name__ == '__main__':
     s = sc.display.shading; s.light = 'STUDIO'; s.color_type = 'OBJECT'; s.background_type = 'WORLD'
     s.show_shadows = True; s.shadow_intensity = .3; s.show_cavity = False; s.show_object_outline = False; s.show_specular_highlight = False
     sc.display.light_direction = (-.45, .45, .77); sc.display.render_aa = '5'
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[1]), compress=True)
-    json.dump({'len': n / R.FPS, 'voice': VOICE, 'sfx': SFX}, open(os.path.splitext(sys.argv[1])[0] + '.json', 'w')); print('frames', n)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out), compress=True)
+    json.dump({'len': n / R.FPS, **meta}, open(os.path.splitext(out)[0] + '.json', 'w')); print('frames', n)
+
+if __name__ == '__main__': make(sys.argv[1], END, frame, build, {'voice': VOICE, 'sfx': SFX})
