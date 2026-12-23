@@ -7,12 +7,15 @@ Hindi stickman explainers for InfoCapsule4U. The production brief is `Raju-E02-E
 | Path | What it holds |
 |---|---|
 | `eNN/story.py` | the pictures of one episode: six scenes and a thumbnail |
-| `eNN/voice.py`, `eNN/voice/` | how the text is spoken; the recorded voice and its timing |
+| `eNN/short.py` | the same episode as a vertical Short (from E05 on) |
+| `eNN/voice.py`, `eNN/voice/`, `eNN/voice_short/` | how the text is spoken; the recorded voice and its timing |
 | `eNN/meta.json` | title, description, chapters, pinned comment, sources, assumptions |
+| `eNN/raju_eNN_short_hindi.mp4` | the finished Short, captions in the picture |
 | `eNN/raju_eNN_hindi.mp4`, `.srt`, `thumbnail.jpg`, `check.txt` | the finished film and its check |
 | `engine/facts.py` | every number of the series, with the sums the films rely on |
 | `engine/props.py`, `engine/props2.py` | the things Raju handles, for all episodes |
 | `engine/tts.py`, `build.py`, `sheet.py`, `run.py` | voice, scene building, contact sheets, the whole run |
+| `engine/tall.py`, `engine/cut.py` | Shorts: placing, captions, end card; the voice of a Short |
 | `STATUS.md`, `status.json` | what is finished; written by `run.py` |
 
 ## Setting up
@@ -63,9 +66,19 @@ The sums:
 python engine/facts.py
 ```
 
+## Shorts
+
+E02 to E04 are 16:9 films. From E05 on an episode is a vertical Short, 1080x1920, at most 90 seconds. `SHORT=0` or `SHORT=1` in the environment overrides that. A Short opens with a hook and a call to subscribe and ends with the subscribe outro; its lines are listed in `SHORT` in `eNN/voice.py`, spoken by a livelier voice (`engine/cut.py`), with the pauses inside sentences shortened.
+
+Its voice cost, before anything is sent:
+
+```bash
+EP=5 python engine/cut.py --estimate
+```
+
 ## Rules
 
-- The narration is the text of the brief, word for word. The one exception is the price paragraph of E06, where the brief's own fallback is spoken because the price page could not be opened.
+- The narration is the text of the brief, word for word; a Short uses a selection of those lines plus its own hook, call and outro. The one exception is the price paragraph of E06, where the brief's own fallback is spoken because the price page could not be opened.
 - Raju stays as he is: black figure, white head, black hair. A helmet only on the scooter.
 - Every film ends with the spoken request to subscribe to InfoCapsule4U and the credit "आवाज़: Sarvam AI".
 - A film without Raju is private. `run.py` writes it to `RAJU_WORK`, never into this folder.

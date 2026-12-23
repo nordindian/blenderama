@@ -8,7 +8,7 @@ from core import *
 import world, props, cue
 from raju import raju
 def story():
-    p = importlib.util.spec_from_file_location('story_ep', f'{EPDIR}/story.py'); m = importlib.util.module_from_spec(p); p.loader.exec_module(m); return m
+    p = importlib.util.spec_from_file_location('story_ep', STORY); m = importlib.util.module_from_spec(p); p.loader.exec_module(m); return m
 def print_of():
     h = hashlib.sha1(open(f'{HV2}/draw.py', 'rb').read()); D_ = bpy.data; g = lambda c, a, n, t=np.float32: (lambda x: (c.foreach_get(a, x), h.update(x.tobytes())))(np.empty(len(c) * n, t)); h.update(repr([round(c, 4) for c in bpy.context.scene.world.color]).encode())
     for o in sorted(bpy.context.scene.objects, key=lambda o: o.name):
@@ -19,11 +19,13 @@ def print_of():
     return h.hexdigest()[:12]
 def build(i, out):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; world.init(); R.SHAPED_FONT = f'{SOLAR}/fonts/Mukta-ExtraBold.ttf'; R.LATIN = R.MERGE = True; R.PFX = f's{i + 1}.'; R.EDGE = 1.70
-    st = story(); SC = st.SCENES + [props.endcard]; lead = getattr(st, 'LEADS', {}).get(i + 1, LEAD); subs = []
+    if SHORT: import tall; R.K = 18 / 35; R.EDGE = .53          # tall picture: x runs -.56..+.56, y -1..1
+    st = story(); SC = st.SCENES + [tall.endcard if SHORT else props.endcard]; lead = getattr(st, 'LEADS', {}).get(i + 1, LEAD); subs = []
     cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera')); sc.collection.objects.link(cam); cam.data.lens = 35; cam.data.sensor_width = 36; cam.data.clip_start = .1; cam.data.clip_end = 300; sc.camera = cam
     if i == len(SC): n, lead = 1, 0; raju.voice = lambda t, soft=False: 0.; fn, cues = st.thumb(None, 1)
     else:
-        c = cue.Cue(i); n = round((lead + c.stop + getattr(st, 'TAILS', {}).get(i + 1, 1.7 if i == len(SC) - 1 else TAIL)) * FPS); D = n / FPS - lead; raju.voice = Voice(f'{VOICE_DIR}/s{i + 1}.mp3'); fn, cues = SC[i](c, D); subs = [(l['start'], l['end'], l['text']) for l in c.lines]
+        c = cue.Cue(i); n = round((lead + c.stop + getattr(st, 'TAILS', {}).get(i + 1, (1.0 if SHORT else 1.7) if i == len(SC) - 1 else TAIL)) * FPS); D = n / FPS - lead; raju.voice = Voice(f'{VOICE_DIR}/s{i + 1}.mp3'); fn, cues = SC[i](c, D); subs = [(l['start'], l['end'], l['text']) for l in c.lines]
+        if SHORT: pic = fn; fn = lambda t: (pic(t), tall.spoken(c, t, D))
     for k in range(n): R.frame = k + 1; fn(k / FPS - lead)
     only_a = sorted({f for name, tr in R.tracks.items() if any(w in name for w in ('raju.', 'onlyA', 'onlyB')) for f in tr})
     core.bake(n); sc.frame_start, sc.frame_end = 1, n; r = sc.render; r.engine = 'BLENDER_WORKBENCH'; r.fps = FPS; r.resolution_x, r.resolution_y = WIDTH, HEIGHT
@@ -34,7 +36,7 @@ def build(i, out):
     import mix; sound = mix.sound; bad = {k for _, k in cues} - set(sound.SFX); assert not bad, f'unknown sounds: {bad}'
     json.dump(dict(scene=i + 1, frames=n, fps=FPS, lead=lead, sfx=sorted(cues), subs=subs, raju_frames=only_a, print=print_of()), open(f + '.json', 'w'), ensure_ascii=False); print(f'E{EP:02d} s{i + 1:02d}: {n} frames, {n / FPS:.1f} s, {len(bpy.data.objects)} objects', flush=True)
 if __name__ == '__main__':
-    todo = [int(x) - 1 for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(8)
+    todo = [int(x) - 1 for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(len(json.load(open(f'{VOICE_DIR}/timing.json'))['scenes']) + (not SHORT))
     if len(todo) == 1: build(todo[0], sys.argv[1])
     else:
         from concurrent.futures import ThreadPoolExecutor
