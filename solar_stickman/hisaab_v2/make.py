@@ -19,28 +19,30 @@ sh = lambda *a: subprocess.run([str(x) for x in a], check=True)
 def frames_in(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().strip(',') or 0)
 def draw(i, who, d, frames, scale):             # Blender sometimes crashes: try again, finished frames are skipped
     for k in range(4):
-        r = subprocess.run([PY, f'{HERE}/draw.py', f'{B}/s{i:02d}.blend', d, frames, 'on' if who == 'A' else 'off', str(scale)], capture_output=True, text=True)
+        r = subprocess.run([PY, f'{HERE}/draw.py', f'{B}/s{i:02d}.blend', d, frames, {'A': 'on', 'B': 'off', 'AB': 'both'}[who], str(scale)], capture_output=True, text=True)
         if r.returncode == 0: return
     sys.exit(f'scene {i} frames {frames}: {r.stderr[-1500:]}')
 def segment(i, who): return f"{WORK}/scenes/{who}/s{i:02d}-{info(i)['print']}.mp4"
+def encode(fs, out, small):                     # pictures -> one scene; checked before it counts as finished
+    lst = f'{os.path.dirname(fs[0])}/n%05d.jpg'; tmp = out + '.part.mp4'
+    for k, f in enumerate(fs):
+        if not os.path.exists(lst % k): os.link(f, lst % k)
+    sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS / (3 if small else 1), '-i', lst, '-vf', f"scale={'640:360' if small else f'{WIDTH}:{HEIGHT}'}:flags=bicubic:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 26 if small else 12, '-g', FPS * 2, tmp)
+    assert frames_in(tmp) == len(fs), out; os.replace(tmp, out)
 def make_scenes(whos, scenes, jobs, small=False):
-    todo = []
-    for who in whos:
-        for i in scenes:
-            out = f'{WORK}/preview/{who}_s{i:02d}.mp4' if small else segment(i, who); n = info(i)['frames']
-            if not small and os.path.exists(out): print(f'{who} s{i:02d}: kept', flush=True); continue
-            os.makedirs(os.path.dirname(out), exist_ok=True); d = f"{WORK}/frames/{'p' if small else ''}{who}{i:02d}-{info(i)['print']}"; step = 3 if small else 1; size = 180 if small else 60
-            todo.append((i, who, out, d, n, step, [f'{a}-{min(n, a + size - 1)}/{step}' for a in range(1, n + 1, size)]))
-    left = {(t[0], t[1]): len(t[6]) for t in todo}; lock = threading.Lock(); t0 = time.time()
+    todo = []; place = lambda i, w: f'{WORK}/preview/{w}_s{i:02d}.mp4' if small else segment(i, w)
+    for i in scenes:
+        want = ''.join(w for w in whos if small or not os.path.exists(place(i, w))); n = info(i)['frames']
+        if not want: print(f's{i:02d}: kept', flush=True); continue
+        step, size = (3, 180) if small else (1, 60); todo.append((i, want, f"{WORK}/frames/{'p' if small else ''}{want}{i:02d}-{info(i)['print']}", range(1, n + 1, step), [f'{a}-{min(n, a + size - 1)}/{step}' for a in range(1, n + 1, size)]))
+    left = {t[0]: len(t[4]) for t in todo}; lock = threading.Lock(); t0 = time.time()
     def work(job):
-        t, fr = job; i, who, out, d, n, step, _ = t; draw(i, who, d, fr, 68 if small else 200)
-        with lock: left[(i, who)] -= 1; last = left[(i, who)] == 0
+        (i, want, d, nums, _), fr = job; draw(i, want, d, fr, 68 if small else 150)
+        with lock: left[i] -= 1; last = left[i] == 0
         if not last: return
-        fs = [f'{d}/{k:05d}.jpg' for k in range(1, n + 1, step)]; assert all(map(os.path.exists, fs)), f'{d}: frames missing'; tmp = out + '.part.mp4'
-        for k, f in enumerate(fs): os.replace(f, f'{d}/n{k:05d}.jpg')
-        sh('ffmpeg', '-v', 'error', '-y', '-framerate', FPS / step, '-i', f'{d}/n%05d.jpg', '-vf', f"scale={'640:360' if small else f'{WIDTH}:{HEIGHT}'}:flags=area:in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 26 if small else 12, '-g', FPS * 2, tmp)
-        assert frames_in(tmp) == len(fs), out; os.replace(tmp, out); shutil.rmtree(d); print(f'{who} s{i:02d}: done after {(time.time() - t0) / 60:.1f} min', flush=True)
-    with ThreadPoolExecutor(jobs) as ex: list(ex.map(work, [(t, fr) for t in todo for fr in t[6]]))
+        for w in want: os.makedirs(os.path.dirname(place(i, w)), exist_ok=True); encode([f"{d}/{w + '/' if len(want) > 1 else ''}{k:05d}.jpg" for k in nums], place(i, w), small)
+        shutil.rmtree(d); print(f'{want} s{i:02d}: done after {(time.time() - t0) / 60:.1f} min', flush=True)
+    with ThreadPoolExecutor(jobs) as ex: list(ex.map(work, [(t, fr) for t in todo for fr in t[4]]))
 def join(parts, wav, out, args):
     lst = f'{out}.txt'; open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts)); T = sum(info(int(re.search(r's(\d\d)[-.]', os.path.basename(p)[-24:])[1]))['frames'] for p in parts) / FPS
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', *args, '-c:a', 'aac', '-b:a', '192k', '-ar', 48000, '-t', f'{T:.3f}', '-movflags', '+faststart', out); os.remove(lst)

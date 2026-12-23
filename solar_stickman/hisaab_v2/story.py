@@ -437,10 +437,10 @@ def s16(P, D):
     return f, [(0, 'ding'), (a + .1, 'pop'), (a + .9, 'card'), (a + 1.9, 'card'), (b + .2, 'pop'), (c + .5, 'whoosh'), (sub, 'pop'), (press, 'click'), (press + .1, 'tada')]
 # ---------- thumbnail (one frame) ----------
 def thumb(P, D):
-    plaza(0, seed=4); H3.fix('a', (.05, 1.6, 0), 0, .42); H10.fix('b', (3.45, 1.6, 0), 0, .42)
-    raju.play([(0, 0, X(x=-2.25, y=-4.0, yaw=.12, lh='cheek', rh=(.52, .22, -.10), eye=1.55, brow=1.4, mouth='o', gaze=(.8, .2), tilt=-.08))])
+    plaza(0, seed=4); H3.fix('a', (.15, 1.6, 0), 0, .42); H10.fix('b', (3.85, 1.6, 0), 0, .42)
+    raju.play([(0, 0, X(x=-1.95, y=-3.6, yaw=.12, lh='cheek', rh=(.52, .22, -.10), eye=1.55, brow=1.4, mouth='o', gaze=(.8, .2), tilt=-.08))])
     def f(t):
         shots(0, D, (-1, (0, -8.8, 1.9), (0, 0, 1.75))); raju.pose(0); bill('b', raju.R + V((.16, -.10, -.12)), Quaternion((0, 0, 1), .15) @ Quaternion((0, 1, 0), .08) @ SOUTH, .74, 3240, RED)
-        tag('पैसा पहले कहाँ वापस?', .10, .78, .235, INK, YEL, 1); tag('3 kW', *at((.05, 1.0, 2.35)), .20, WHT, BLU, 1); tag('10 kW', *at((3.45, 1.0, 2.35)), .20, WHT, BLU, 1); tag('₹24,000', *at((.05, .3, .0)), .20, WHT, GRN, 1); tag('₹3,94,000', *at((3.45, .3, .0)), .20, WHT, RED, 1)
+        tag('पैसा पहले कहाँ वापस?', .05, .76, .235, INK, YEL, 1); tag('3 kW', *at((.15, 1.0, 2.35)), .18, WHT, BLU, 1); tag('10 kW', *at((3.85, 1.0, 2.35)), .18, WHT, BLU, 1); tag('₹24,000', *at((.0, .3, .0)), .165, WHT, GRN, 1); tag('₹3,94,000', *at((3.55, .3, .0)), .165, WHT, RED, 1)
     return f, []
 SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16]
