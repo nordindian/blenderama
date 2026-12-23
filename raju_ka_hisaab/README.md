@@ -68,7 +68,7 @@ python engine/facts.py
 
 ## Shorts
 
-E02 to E04 are 16:9 films. From E05 on an episode is a vertical Short, 1080x1920, at most 90 seconds. `SHORT=0` or `SHORT=1` in the environment overrides that. A Short opens with a hook and a call to subscribe and ends with the subscribe outro; its lines are listed in `SHORT` in `eNN/voice.py`, spoken by a livelier voice (`engine/cut.py`), with the pauses inside sentences shortened.
+E02 to E04 are 16:9 films. From E05 on an episode is a vertical Short, 1080x1920, at most 3 minutes (the YouTube limit). `SHORT=0` or `SHORT=1` in the environment overrides that. A Short opens with a hook and a call to subscribe and ends with the subscribe outro; its lines are listed in `SHORT` in `eNN/voice.py`, spoken by a livelier voice (`engine/cut.py`) at a normal pace. E05 is the exception: it was recorded faster (`SHORT_CUT` in `e05/voice.py`).
 
 Its voice cost, before anything is sent:
 

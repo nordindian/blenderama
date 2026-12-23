@@ -16,7 +16,7 @@ say((v['codec_name'], v['width'], v['height'], v['pix_fmt'], v['r_frame_rate']) 
 say(int(v['nb_read_packets']) == n, f"{v['nb_read_packets']} pictures, planned {n}"); say(abs(d - n / FPS) < .1, f'length {d:.2f} s, planned {n / FPS:.2f} s')
 e = c.result().stderr; I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]); pk = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1]); say(abs(I - LUFS) < .8, f'loudness {I} LUFS'); say(pk <= -.8, f'true peak {pk} dBTP')
 e = b.result().stderr; say('black_start' not in e, 'no black pictures'); fr = re.findall(r'freeze_start: ([\d.]+)', e); say(not fr, 'nothing frozen longer than 1.2 s' + (f': {fr}' if fr else ''))
-if SHORT: say(d <= 90, f'a Short of at most 90 seconds: {d:.1f} s')
+if SHORT: say(d <= 180, f'a Short of at most 3 minutes: {d:.1f} s')
 else:
   t = open(f'{EPDIR}/captions_hi.srt', encoding='utf-8').read(); T = [sum(float(x.replace(',', '.')) * k for x, k in zip(z.split(':'), (3600, 60, 1))) for z in re.findall(r'\d\d:\d\d:\d\d,\d{3}', t)]
   say(all(x < y for x, y in zip(T[::2], T[1::2])) and all(x <= y + 1e-3 for x, y in zip(T[1::2], T[2::2])) and T[-1] <= d, f'{len(T) // 2} subtitles in order, the last ends at {T[-1]:.1f} s'); L = [l for q in t.strip().split('\n\n') for l in q.split('\n')[2:]]; say(max(map(len, L)) <= 48, f'longest subtitle line: {max(map(len, L))} letters')
