@@ -48,5 +48,15 @@
   "10 units into the pack at an average 60 kW and 20 kW, losses left out",
   "The clock and the percentages at the dhaba, and the route (90 km, range 140 km) are invented; the picture says so",
   "The charging curve, the car park and the graphite are drawings, not measurements"
+ ],
+ "short_title": "80% तक रॉकेट, फिर कछुआ! EV चार्जिंग का असली राज़ 🐢 #shorts",
+ "short_description": [
+  "फ़ास्ट चार्जर ने राजू को धोखा दे दिया! 80% तक गाड़ी रॉकेट की तरह चार्ज हुई, उसके बाद कछुआ, और चाय ठंडी हो गई। चार्जर पर 100 kW लिखा है, फिर स्पीड किसने कम की? पार्किंग की मिसाल से समझिए कि बैटरी के अंदर क्या होता है, और क्या फ़ास्ट चार्जिंग से बैटरी खराब होती है।",
+  "प्रतिशत, 100/40 kW और 60/20 kW के आँकड़े सिर्फ़ उदाहरण हैं। हर गाड़ी की चार्जिंग की रफ़्तार अलग होती है; रोज़ की चार्जिंग के लिए अपनी गाड़ी की कंपनी की सलाह देखिए।"
+ ],
+ "short_assumptions": [
+  "10 units into the pack at an average 60 kW and 20 kW, losses left out",
+  "The percentages in the hook, the car that asks for 40 kW and the 88 % at the end are invented",
+  "The car park, the graphite and the metal on it are drawings, not measurements; the picture says so"
  ]
 }

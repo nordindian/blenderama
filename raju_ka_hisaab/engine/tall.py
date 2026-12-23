@@ -58,6 +58,14 @@ def channel(t, t0, tap, y=.45, big=1.):
     done = t > tap + .06; q = 1 - .12 * ss(t, tap - .05, tap + .04) * (1 - ss(t, tap + .10, tap + .28)); b = 1 if done else 1 + .05 * abs(math.sin(t * 6)); tag('सब्सक्राइब किया' if done else 'सब्सक्राइब', 0, y - .235, .098, WHT, GREY if done else RED, pop(t, t0 + .12) * q * b * big, 12)
     u = ss(t, tap - .5, tap - .05); xx, yy = mix(.50, .24, u), mix(y - .75, y - .30, u)
     if t > tap - .6: hud('cu', 'arrow', WHT, xx, yy, .10 * q, layer=24); hud('cub', 'arrow', INK, xx - .006, yy + .009, .116 * q, layer=23)
+def slip(n, x, y, s, head_, col, rows):
+    """A phone message or a bill on the screen: it stays bright at night. rows = [(text, dy, size, colour), ...]"""
+    if s < .01: return
+    card(n, x, y, .50, .62, PAPER, s, 5, .04); card(n + 'h', x, y + .245 * s, .47, .11, col, s, 7, .03, None); T(head_, x, y + .245 * s, fit(head_, .066, .42, WHT), WHT, s, layer=12, k=n)
+    for i, (tx, dy, sz, c_) in enumerate(rows): T(tx, x, y + dy * s, fit(tx, sz, .44, c_), c_, s, layer=12, k=f'{n}{i}')
+def think(t, t0, y):
+    """2, 1: time to answer."""
+    if t0 < t < t0 + 2: hud('thk', 'ball', YEL, 0, y, .105 * pop(t, t0) * (1 + .12 * math.sin(PI * ((t - t0) % 1))), 0, 9); T(str(math.ceil(t0 + 2 - t)), 0, y, .135, INK, pop(t, t0), layer=30, k='thk')
 def endcard(c, D):
     plaza(0); k = c('सब्सक्राइब'); n = c('अगला हिसाब'); tap = k + .5
     raju.play([(0, 0, X(x=0, y=-1.2, rh='up', lh='up', mouth='grin', brow=1)), (c('इन्फ़ो') - .1, .3, X(rh='point', lh='hip', gaze=(0, .8), nod=-.1)), (tap, .3, X(rh='up', lh='up', eye=1.15, gaze=(0, 0), nod=0)), (n, .35, X(rh='fist', lh='hip', brow=1.2, lean=.08))])

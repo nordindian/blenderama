@@ -8,14 +8,6 @@ def screen_(n, loc, s, txt='100%', low='स्कूटर की स्क्�
     """The scooter's display, large."""
     if s < .01: return
     x, y, z = loc; put(n + 'a', ('card', 1.9, 1.15, .12), INK, (x, y, z), SOUTH, s); put(n + 'b', ('card', 1.76, 1.01, .08), '#16302a', (x, y - .04, z), SOUTH, s); text3(n + 'c', txt, '#7dffb0', (x, y - .08, z + .12 * s), size=.55 * s); text3(n + 'd', low, '#cfeadd', (x, y - .08, z - .33 * s), size=.16 * s)
-def slip(n, x, y, s, head_, col, rows):
-    """A phone message or a bill on the screen: it stays bright at night. rows = [(text, dy, size, colour), ...]"""
-    if s < .01: return
-    card(n, x, y, .50, .62, PAPER, s, 5, .04); card(n + 'h', x, y + .245 * s, .47, .11, col, s, 7, .03, None); T(head_, x, y + .245 * s, fit(head_, .066, .42, WHT), WHT, s, layer=12, k=n)
-    for i, (tx, dy, sz, c_) in enumerate(rows): T(tx, x, y + dy * s, fit(tx, sz, .44, c_), c_, s, layer=12, k=f'{n}{i}')
-def think(t, t0, y):
-    """2, 1: time to answer."""
-    if t0 < t < t0 + 2: hud('thk', 'ball', YEL, 0, y, .105 * pop(t, t0) * (1 + .12 * math.sin(PI * ((t - t0) % 1))), 0, 9); T(str(math.ceil(t0 + 2 - t)), 0, y, .135, INK, pop(t, t0), layer=30, k='thk')
 RIDE = dict(x=-.12, y=-.52, z=.29, yaw=PI / 2 - .001, crouch=.95, lean=.14, look=-.7, lh=V((.64, -.92, 1.24)), rh=V((.64, -.12, 1.24)), gaze=(0, 0), worry=0, mouth='grin', brow=.6, eye=1)
 
 def s1(c, D):       # the hook, then the first call to subscribe

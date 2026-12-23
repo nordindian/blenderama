@@ -7,7 +7,7 @@ Hindi stickman explainers for InfoCapsule4U. The production brief is `Raju-E02-E
 | Path | What it holds |
 |---|---|
 | `eNN/story.py` | the pictures of one episode: six scenes and a thumbnail |
-| `eNN/short.py` | the same episode as a vertical Short (from E05 on) |
+| `eNN/short.py` | the same episode as a vertical Short |
 | `eNN/voice.py`, `eNN/voice/`, `eNN/voice_short/` | how the text is spoken; the recorded voice and its timing |
 | `eNN/meta.json` | title, description, chapters, pinned comment, sources, assumptions |
 | `eNN/raju_eNN_short_hindi.mp4` | the finished Short, captions in the picture |
@@ -68,7 +68,7 @@ python engine/facts.py
 
 ## Shorts
 
-E02 to E04 are 16:9 films. From E05 on an episode is a vertical Short, 1080x1920, at most 3 minutes (the YouTube limit). `SHORT=0` or `SHORT=1` in the environment overrides that. A Short opens with a hook and a call to subscribe and ends with the subscribe outro; its lines are listed in `SHORT` in `eNN/voice.py`, spoken by a livelier voice (`engine/cut.py`) with real pauses between the sentences; `SHORT_PAUSE` in `eNN/voice.py` makes single pauses longer. E05 has hardly any pauses (`SHORT_CUT` in `e05/voice.py`).
+E02 to E04 are 16:9 films, and there is a Short of each: put `SHORT=1` in front of the commands. From E05 on an episode is only a vertical Short. Shorts are 1080x1920 and at most 3 minutes long (the YouTube limit). The Shorts of E02 to E04 have their own texts: `youtube_short.md`, `SOURCES_short.md`, `check_short.txt`. A Short opens with a hook and a call to subscribe and ends with the subscribe outro; its lines are listed in `SHORT` in `eNN/voice.py`, spoken by a livelier voice (`engine/cut.py`) with real pauses between the sentences; `SHORT_PAUSE` in `eNN/voice.py` makes single pauses longer. E05 has hardly any pauses (`SHORT_CUT` in `e05/voice.py`).
 
 Its voice cost, before anything is sent:
 

@@ -23,4 +23,4 @@ else:
 facts.ALL[EP](); say(True, 'numbers agree with the brief (facts.py)'); P = script.load(EP)[1]; W = json.load(open(f'{VOICE_DIR}/timing.json'))['scenes']; say(all(l.get('new') or l['text'][:-1] in {z[:-1] for z in sum(P, [])} for x in W for l in x['lines']) if SHORT else [[l['text'] for l in x['lines']] for x in W] == P, 'every spoken line is a line of the script, or a new hook, call or outro' if SHORT else 'the recorded text is the script, word for word')
 low = [(l['text'][:40], l['heard'][:40]) for x in W for l in x['lines'] if not l.get('heard')]; say(not low, 'every line was heard by speech recognition')
 F = [round((k + .5) * n / 30) for k in range(30)]; run('ffmpeg', '-v', 'error', '-y', '-i', film, '-vf', "select='" + '+'.join(f'eq(n,{f})' for f in F) + f"',scale={220 if SHORT else 480}:-1,tile={'10x3' if SHORT else '6x5'}", '-frames:v', 1, '-fps_mode', 'vfr', f'{WORK}/film_sheet.jpg')
-open(f'{EPDIR}/check.txt', 'w').write(f'E{EP:02d} checked\n' + '\n'.join(out) + '\n'); print('\n'.join(out)); sys.exit(bad > 0)
+open(f'{EPDIR}/check{TWIN}.txt', 'w').write(f'E{EP:02d} checked\n' + '\n'.join(out) + '\n'); print('\n'.join(out)); sys.exit(bad > 0)
