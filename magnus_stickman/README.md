@@ -6,6 +6,13 @@
 |---|---|---|
 | `var_som_magnus.mp4` | 0:29 | "Varför vill du jobba hos oss?" |
 | `var_som_magnus_svaghet.mp4` | 0:59 | "Vad är din största svaghet?": two bad answers, Magnus's answer, the three steps behind it, follow on TikTok |
+| `magnus_1_beratta_om_dig.mp4` | 0:49 | Interview question 1 of 7: "Berätta om dig själv" |
+| `magnus_2_varfor_just_dig.mp4` | 0:47 | Interview question 2 of 7: "Varför ska vi anställa just dig?" |
+| `magnus_3_varfor_slutade_du.mp4` | 0:44 | Interview question 3 of 7: "Varför slutade du på ditt förra jobb?" |
+| `magnus_4_loneansprak.mp4` | 0:46 | Interview question 4 of 7: "Vad har du för löneanspråk?" |
+| `magnus_5_om_fem_ar.mp4` | 0:43 | Interview question 5 of 7: "Var ser du dig själv om fem år?" |
+| `magnus_6_konflikt.mp4` | 0:47 | Interview question 6 of 7: "Berätta om en konflikt på jobbet" |
+| `magnus_7_fragor_till_oss.mp4` | 0:45 | Interview question 7 of 7: "Har du några frågor till oss?" |
 
 First film:
 
