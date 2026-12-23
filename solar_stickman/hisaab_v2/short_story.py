@@ -124,10 +124,10 @@ def s6(P, D):
             if s: card('cm', 0, .66, .84, .17, PAPER, s, 6); T('कमेंट कीजिए: 3 या 5?', 0, .66, .070, INK, s, layer=9)
             s = pop(t, b + .05)
             if s:
-                card('ch', 0, .80, .98, .19, PAPER, s, 6, .06); card('ci', -.37, .80, .15, .105, RED, s, 8, .03, None); hud(nm('tri'), 'tri', WHT, -.368, .80, .05 * s, 0, 10); T('InfoCapsule4U', 0.09, .80, .092, INK, s, layer=9)
-            q = 1 - .1 * ss(t, press, press + .08) * (1 - ss(t, press + .14, press + .3)); done = t > press + .1; tag('सब्सक्राइब किया' if done else 'सब्सक्राइब', 0, .635, .082, WHT, GREY if done else RED, pop(t, b + .35) * q); u = ss(t, press - .7, press - .1)
-            if press - .8 < t < press + 1.2: hud('cu', 'arrow', WHT, mix(.50, .17, u), mix(.36, .615, u), .10 * q, layer=24); hud('cub', 'arrow', INK, mix(.50, .17, u) - .006, mix(.36, .615, u) + .010, .118 * q, layer=23)
-            e = pop(t, b + .2); tag('आवाज़: Sarvam AI', 0, .487, .040, WHT, INK, e, 6); tag('अनुमान है, वित्तीय सलाह नहीं। सफ़ाई और मरम्मत अलग।', 0, .425, .040, WHT, INK, e, 6)
+                card('ch', 0, .812, .98, .19, PAPER, s, 6, .06); card('ci', -.37, .812, .15, .105, RED, s, 8, .03, None); hud(nm('tri'), 'tri', WHT, -.368, .812, .05 * s, 0, 10); T('InfoCapsule4U', 0.09, .812, .092, INK, s, layer=9)
+            q = 1 - .1 * ss(t, press, press + .08) * (1 - ss(t, press + .14, press + .3)); done = t > press + .1; tag('सब्सक्राइब किया' if done else 'सब्सक्राइब', 0, .655, .082, WHT, GREY if done else RED, pop(t, b + .35) * q); u = ss(t, press - .7, press - .1)
+            if press - .8 < t < press + 1.2: hud('cu', 'arrow', WHT, mix(.50, .17, u), mix(.38, .635, u), .10 * q, layer=24); hud('cub', 'arrow', INK, mix(.50, .17, u) - .006, mix(.38, .635, u) + .010, .118 * q, layer=23)
+            e = pop(t, b + .2); tag('आवाज़: Sarvam AI', 0, .505, .040, WHT, INK, e, 6); tag('अनुमान है, वित्तीय सलाह नहीं। सफ़ाई और मरम्मत अलग।', 0, .402, .040, WHT, INK, e, 6)
         confetti('cf', (-.6, -1.2, .7), t, big, 40, 2.0); confetti('cg', (0, -1.2, .9), t, press + .1, 40, 2.6); captions(t, 5, P)
     return f, [(big, 'tada'), (a + .05, 'pop'), (ask, 'pop'), (b + .05, 'whoosh'), (b + .35, 'pop'), (press, 'click'), (press + .1, 'tada')]
 SCENES = [s1, s2, s3, s4, s5, s6]
