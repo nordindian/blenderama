@@ -37,6 +37,8 @@ python make.py render --scenes 12 --raju off
 `python make.py --help` lists all steps. The switch between the versions is `SHOW_RAJU` in `config.py` (or the environment variable, or `--raju`).
 Both are drawn from the same `.blend`: objects whose name contains `raju.` are left out for version B. Bill, wallet and light bulb stay, so B still makes sense.
 With `--raju both`, B is A with the area around Raju and his shadow drawn again without him, which saves about two thirds of the time for B.
+The published version B was drawn completely without him (`make.py render --raju off`): an early build of the quick method left scraps of his shadow behind.
+That is fixed, but `--raju on` followed by `--raju off` remains the method with nothing to check.
 
 The voice is only needed again if the words change:
 

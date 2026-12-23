@@ -74,6 +74,6 @@ if __name__ == '__main__':
         for w in whos: join([f'{WORK}/preview/{w}_s{i:02d}.mp4' for i in scenes], wav, f'{WORK}/preview_{w}' + ('' if len(scenes) == N else f'_s{scenes[0]:02d}') + '.mp4', ['-c:v', 'copy'])
     if do('render'): make_scenes(whos, scenes, a.jobs)
     if do('film'):
-        for w in whos: join([segment(i, w) for i in range(1, N + 1)], f'{WORK}/mix.wav', FILM[w], ['-c:v', 'libx264', '-preset', 'slow', '-crf', 18, '-maxrate', '6M', '-bufsize', '12M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']); print(FILM[w], f'{os.path.getsize(FILM[w]) / 1e6:.0f} MB')
+        for w in whos: join([segment(i, w) for i in range(1, N + 1)], f'{WORK}/mix.wav', FILM[w], ['-c:v', 'libx264', '-preset', 'slow', '-crf', 23, '-maxrate', '6M', '-bufsize', '12M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']); print(FILM[w], f'{os.path.getsize(FILM[w]) / 1e6:.0f} MB')
     if do('srt'): srt()
     if do('thumb'): d = f'{WORK}/thumb'; shutil.rmtree(d, True); draw(N + 1, 'A', d, '1-1', 200); sh('ffmpeg', '-v', 'error', '-y', '-i', f'{d}/00001.jpg', '-vf', 'scale=1280:720:flags=lanczos', '-q:v', 2, f'{HERE}/solar_hisaab_v2_thumbnail.jpg')
