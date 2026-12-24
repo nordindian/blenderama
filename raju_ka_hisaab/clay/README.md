@@ -4,6 +4,7 @@ Everything is made in Python: Raju, the room, the pigeon and the electricity met
 
 | File | What it does |
 |---|---|
+| `Raju_AC_clay_short.mp4` | the finished film, 1080×1920 |
 | `puppet.py` | the Raju puppet: poses, faces, mouths, hands |
 | `stage.py` | room, AC, door, bill, meter, remote, ice, snow, pigeon |
 | `skit.py` | timeline and cameras: `python skit.py OUT 720 1280 8 all` (or `0/4` … `3/4` in parallel) |
