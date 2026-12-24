@@ -12,7 +12,7 @@ X = lambda n: SFX[n][1](); u = lambda x: x / (np.abs(x).max() + 1e-9)
 wind = lambda d, lo, hi: noise(d, lo, hi) * (.65 + .35 * np.sin(TAU * .55 * t_(d) + 1)) * np.minimum(1, t_(d) / .3) * np.minimum(1, (d - t_(d)) / .4); beep = tone(1480, .09, 2, ((1, 1), (2, .2)))
 for i in range(11): put(fx, .1 + i * .385, swish(.2, 300, 1800), .07)                                                     # fanning
 for t in (.5, 1.3, 2.05, 2.9, 3.7, 4.9, 5.6): put(fx, t, glide(900, 1700, .07, 3, .003), .10)                               # drops
-put(fx, 4.62, u(X('idea')), .15); put(fx, 6.45, u(X('rise')), .12)
+put(fx, 4.62, u(X('idea')), .15); put(fx, 5.0, u(X('pop')), .2); put(fx, 6.45, u(X('rise')), .12)
 for i in range(2, 9): put(fx, 7.4 + .2 * i, beep, .20); put(fx, 7.4 + .2 * i, click(1500, .02), .15)
 put(fx, 9.72, u(X('switch')), .2); put(fx, 9.85, u(glide(120, 260, .5, 1)), .12); put(fx, 9.95, wind(4.4, 250, 2600), .16); put(fx, 14.1, wind(10.0, 300, 1700), .19)
 for i in range(54): put(fx, 15.55 + i * .085, click(2300 + 500 * (i % 2), .02), .10 + .05 * (i % 3 == 0))                   # teeth
