@@ -1,7 +1,7 @@
 // node engine/render.js <episode> stills 1.2,3.4 out_prefix   |   node engine/render.js <episode> video [workers] [fromSec toSec]
 const {chromium}=require('playwright'),fs=require('fs'),{spawn,execFileSync}=require('child_process'),path=require('path');
 const root=path.resolve(__dirname,'..'),[,,ep,mode,a,b,c]=process.argv,dir=`${root}/episodes/${ep}`,tm=JSON.parse(fs.readFileSync(dir+'/timing.json')),[w,h]=tm.size||[1080,1920],F=30,work=`${root}/work/${ep}`;fs.mkdirSync(work,{recursive:true});
-async function open(){const br=await chromium.launch({args:['--allow-file-access-from-files']});const p=await br.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto(`file://${__dirname}/anim.html?ep=${ep}&w=${w}&h=${h}`);await p.evaluate(async tm=>{await document.fonts.load('800 40px Baloo');TM=tm;chunks()},tm);
+async function open(){const br=await chromium.launch({args:['--allow-file-access-from-files']});const p=await br.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto(`file://${__dirname}/anim.html?ep=${ep}&w=${w}&h=${h}`);await p.evaluate(async tm=>{await Promise.all([document.fonts.load('800 40px Baloo'),document.fonts.load('800 40px Baloo','₹')]);TM=tm;chunks()},tm);
  return{grab:t=>p.evaluate(t=>{render(t);return cv.toDataURL('image/jpeg',.93).split(',')[1]},t).then(s=>Buffer.from(s,'base64')),close:()=>br.close()}}
 (async()=>{if(mode=='stills'){const o=await open();let i=0;for(const t of a.split(','))fs.writeFileSync(`${b}_${String(i++).padStart(3,'0')}.jpg`,await o.grab(+t));return o.close()}
  const n=+(a||6),f0=Math.round((+b||0)*F),f1=c?Math.round(+c*F):Math.round(tm.duration*F),t0=Date.now();

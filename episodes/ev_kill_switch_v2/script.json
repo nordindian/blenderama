@@ -1,0 +1,171 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "pace": 1.2,
+ "temperature": 0.8,
+ "gap": 0.13,
+ "scenes": [
+  {
+   "id": "hook",
+   "lines": [
+    [
+     "आपकी गाड़ी!",
+     "Aapki gaadi!",
+     {
+      "gap": 0.1
+     }
+    ],
+    [
+     "किसी और का फ़ोन!",
+     "Kisi aur ka phone!",
+     {
+      "gap": 0.1
+     }
+    ],
+    [
+     "एक टैप... और गाड़ी बंद!",
+     "Ek tap... aur gaadi band!"
+    ]
+   ]
+  },
+  {
+   "id": "ex",
+   "lines": [
+    [
+     "अरे नहीं, ये किसी एक्स का बदला नहीं है। सच में हुआ है!",
+     "Arre nahi, yeh kisi ex ka badla nahi hai. Sach mein hua hai!"
+    ]
+   ]
+  },
+  {
+   "id": "delhi",
+   "lines": [
+    [
+     "जुलाई, दिल्ली।",
+     "July, Delhi."
+    ],
+    [
+     "चलते हुए ई-रिक्शा, बीच सड़क पे... स्टैचू!",
+     "Chalte hue e-rickshaw, beech sadak pe... STATUE!",
+     {
+      "gap": 0.4
+     }
+    ]
+   ]
+  },
+  {
+   "id": "app",
+   "lines": [
+    [
+     "और असली विलेन? एक चाइनीज़ बैटरी ऐप!",
+     "Aur asli villain? Ek Chinese battery app!"
+    ],
+    [
+     "ब्लूटूथ से बैटरी ढूंढो, एक टैप... टाटा, बाय बाय!",
+     "Bluetooth se battery dhoondho, ek tap... tata, bye bye!"
+    ]
+   ]
+  },
+  {
+   "id": "pass",
+   "lines": [
+    [
+     "और पासवर्ड? पुलिस बोली, था ही नहीं!",
+     "Aur password? Police boli, tha hi nahi!"
+    ],
+    [
+     "इतना खुला तो पड़ोसी का वाई-फ़ाई भी नहीं होता!",
+     "Itna khula toh padosi ka WiFi bhi nahi hota!"
+    ]
+   ]
+  },
+  {
+   "id": "bms",
+   "lines": [
+    [
+     "असली बॉस है बी एम एस, यानी बैटरी का दिमाग।",
+     "Asli boss hai BMS, yaani battery ka dimaag."
+    ],
+    [
+     "बोले चल, तो चल। बोले रुक, तो रुक। बिल्कुल मम्मी जैसा!",
+     "Bole chal, toh chal. Bole ruk, toh ruk. Bilkul mummy jaisa!"
+    ]
+   ]
+  },
+  {
+   "id": "grid",
+   "lines": [
+    [
+     "अब यही दिमाग, पावर ग्रिड की बैटरीज़ में भी है।",
+     "Ab yahi dimaag, power grid ki batteries mein bhi hai."
+    ],
+    [
+     "वहाँ छुपा हुआ किल स्विच निकला, तो पूरा शहर पूछेगा... लाइट गई क्या?",
+     "Wahan chhupa hua kill switch nikla, toh poora sheher poochega... light gayi kya?"
+    ]
+   ]
+  },
+  {
+   "id": "govt",
+   "lines": [
+    [
+     "इसलिए मिंट की रिपोर्ट है, सरकारी वर्किंग ग्रुप कह सकता है, बी एम एस सिर्फ़ इंडियन चलेगा!",
+     "Isliye Mint ki report hai, sarkari working group keh sakta hai, BMS sirf Indian chalega!"
+    ]
+   ]
+  },
+  {
+   "id": "draft",
+   "lines": [
+    [
+     "पर शांत, व्हाट्सऐप वाले अंकल! ये अभी प्रपोज़ल है, कानून नहीं।",
+     "Par shaant, WhatsApp wale uncle! Yeh abhi proposal hai, kanoon nahi."
+    ]
+   ]
+  },
+  {
+   "id": "truth",
+   "lines": [
+    [
+     "और सिर्फ़ मेड इन इंडिया स्टिकर से, बैटरी संस्कारी नहीं हो जाती। सॉफ्टवेयर टेस्टिंग भी चाहिए!",
+     "Aur sirf Made in India sticker se, battery sanskaari nahi ho jaati. Software testing bhi chahiye!"
+    ]
+   ]
+  },
+  {
+   "id": "tip",
+   "lines": [
+    [
+     "ब्लूटूथ वाली बैटरी है? डीलर से पासवर्ड बदलवाओ।",
+     "Bluetooth wali battery hai? Dealer se password badalwao."
+    ],
+    [
+     "और प्लीज़, अपना बर्थडे मत रखना!",
+     "Aur please, apna birthday mat rakhna!"
+    ]
+   ]
+  },
+  {
+   "id": "cta",
+   "lines": [
+    [
+     "आपकी ई-वी का पासवर्ड क्या है?",
+     "Aapki EV ka password kya hai?",
+     {
+      "gap": 0.45
+     }
+    ],
+    [
+     "अरे! कमेंट में मत लिखना!",
+     "Arre! Comment mein mat likhna!"
+    ],
+    [
+     "बस फ़ॉलो करो, इन्फ़ो कैप्सूल फ़ॉर यू!",
+     "Bas follow karo, Infocapsule4u!"
+    ]
+   ]
+  }
+ ]
+}

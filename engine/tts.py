@@ -57,5 +57,5 @@ for s in J['scenes']:
         sc['lines'].append(round(T,3));sc['words']+=words(a,l[1],T);o=l[2] if len(l)>2 else {};g=np.zeros(int(SR*o.get('gap',gap if i<len(s['lines'])-1 else gap+J.get('scene_gap',.06))));parts+=[a,g];T+=(len(a)+len(g))/SR
     sc['end']=round(T,3);out.append(sc)
 parts.append(np.zeros(int(SR*J.get('tail',.9))));full=np.concatenate(parts);json.dump(dict(size=J['size'],duration=len(full)/SR,scenes=out),open(D+'/timing.json','w'),indent=1)
-subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-af','highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000','-ac','1','-b:a','160k',D+'/voice/voice.mp3'],input=full.tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-af','highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7,volume=1.3dB,alimiter=limit=0.84:level=false,aresample=48000','-ac','1','-b:a','160k',D+'/voice/voice.mp3'],input=full.tobytes(),check=True)
 print('total',round(len(full)/SR,1),[(s['id'],round(s['end']-s['start'],1)) for s in out])

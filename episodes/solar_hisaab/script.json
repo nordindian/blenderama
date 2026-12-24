@@ -1,0 +1,491 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "pace": 1.1,
+ "temperature": 0.75,
+ "gap": 0.24,
+ "scene_gap": 0.2,
+ "tail": 1.6,
+ "warn": 0.72,
+ "scenes": [
+  {
+   "id": "s1",
+   "lines": [
+    [
+     "अरे बाप रे!",
+     "Arre baap re!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "तीन हज़ार दो सौ चालीस रुपये का बिजली बिल!",
+     "₹3,240 ka bijli bill!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    [
+     "अब सोलर लगवाना है।",
+     "Ab solar lagwana hai."
+    ],
+    [
+     "लेकिन तीन किलोवॉट लगवाऊँ, या पाँच?",
+     "Lekin 3 kilowatt lagwaun, ya 5?",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    [
+     "सिर्फ़ दो किलोवॉट का फ़र्क...",
+     "Sirf 2 kilowatt ka fark..."
+    ],
+    [
+     "और जेब से, एक लाख बीस हज़ार रुपये ज़्यादा!",
+     "Aur jeb se, ₹1,20,000 zyada!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "क्या ये खर्च करना समझदारी है?",
+     "Kya yeh kharch karna samajhdaari hai?"
+    ],
+    [
+     "चलिए, हिसाब लगाते हैं!",
+     "Chaliye, hisaab lagate hain!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "lines": [
+    [
+     "पहले ये समझते हैं, कि बिल बनता किससे है। यूनिट से!",
+     "Pehle yeh samajhte hain, ki bill banta kisse hai. Unit se!"
+    ],
+    [
+     "एक हज़ार वॉट का हीटर, एक घंटा चले, तो एक यूनिट खर्च होती है।",
+     "1,000 watt ka heater, 1 ghanta chale, toh 1 unit kharch hoti hai."
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "lines": [
+    [
+     "सिर्फ़ एक महीने का बिल मत देखिए।",
+     "Sirf ek mahine ka bill mat dekhiye."
+    ],
+    [
+     "गर्मी में ए सी चलता है, सर्दी में नहीं।",
+     "Garmi mein AC chalta hai, sardi mein nahi."
+    ],
+    [
+     "इसलिए मैंने, पूरे बारह महीने के बिल निकाले।",
+     "Isliye maine, poore 12 mahine ke bill nikaale."
+    ],
+    [
+     "कुल छह हज़ार यूनिट!",
+     "Kul 6,000 unit!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "बारह से भाग दिया, तो औसत निकला, महीने की पाँच सौ यूनिट।",
+     "12 se bhaag diya, toh ausat nikla, mahine ki 500 unit."
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    [
+     "दिल्ली में एक किलोवॉट सोलर, महीने में करीब सौ यूनिट बनाता है।",
+     "Delhi mein 1 kilowatt solar, mahine mein kareeb 100 unit banata hai."
+    ],
+    [
+     "तो पाँच सौ यूनिट के लिए, चाहिए पाँच किलोवॉट।",
+     "Toh 500 unit ke liye, chahiye 5 kilowatt."
+    ],
+    [
+     "पर क्या मेरी छत पर इतनी जगह है?",
+     "Par kya meri chhat par itni jagah hai?"
+    ],
+    [
+     "पेड़ की छाया हटाओ, पड़ोसी की दीवार की छाया हटाओ...",
+     "Ped ki chhaya hatao, padosi ki deewar ki chhaya hatao..."
+    ],
+    [
+     "बची, पाँच सौ वर्ग फुट! पाँच किलोवॉट, आराम से आ जाएगा।",
+     "Bachi, 500 sq ft! 5 kilowatt, aaram se aa jayega.",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "lines": [
+    [
+     "अब पाँच किलोवॉट का खर्च जोड़ते हैं।",
+     "Ab 5 kilowatt ka kharch jodte hain."
+    ],
+    [
+     "मोटे तौर पर, पैनल के एक लाख पैंतीस हज़ार।",
+     "Mote taur par, panel ke ₹1,35,000."
+    ],
+    [
+     "इन्वर्टर के तीस हज़ार।",
+     "Inverter ke ₹30,000."
+    ],
+    [
+     "स्ट्रक्चर के तीस हज़ार।",
+     "Structure ke ₹30,000."
+    ],
+    [
+     "वायरिंग और अर्थिंग के, पंद्रह हज़ार।",
+     "Wiring aur earthing ke, ₹15,000."
+    ],
+    [
+     "बाकी नब्बे हज़ार में, लगाने की मज़दूरी, नेट मीटर, वेंडर का मुनाफ़ा, और जी एस टी।",
+     "Baaki ₹90,000 mein, lagane ki mazdoori, net meter, vendor ka munafa, aur GST."
+    ],
+    [
+     "कुल, तीन लाख रुपये!",
+     "Kul, ₹3,00,000!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "यह बँटवारा अंदाज़ा है, इसलिए कम से कम तीन कोटेशन ज़रूर लीजिए।",
+     "Yeh bantwara andaaza hai, isliye kam se kam 3 quotation zaroor lijiye."
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "lines": [
+    [
+     "इतने में तो, मेरा बजट ही हिल गया!",
+     "Itne mein toh, mera budget hi hil gaya!"
+    ],
+    [
+     "पर रुकिए, सब्सिडी भी तो है!",
+     "Par rukiye, subsidy bhi toh hai!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "केंद्र सरकार की पी एम सूर्य घर योजना से, अठहत्तर हज़ार रुपये तक।",
+     "Kendra sarkar ki PM Surya Ghar yojana se, ₹78,000 tak."
+    ],
+    [
+     "और दिल्ली सरकार से, अठहत्तर हज़ार रुपये तक और।",
+     "Aur Delhi sarkar se, ₹78,000 tak aur."
+    ],
+    [
+     "दोनों पूरी मिलीं, तो मेरी जेब से लगेंगे, एक लाख चवालीस हज़ार।",
+     "Dono poori mili, toh meri jeb se lagenge, ₹1,44,000."
+    ],
+    [
+     "पर याद रहे, ये ज़्यादा से ज़्यादा रकम है, गारंटी नहीं।",
+     "Par yaad rahe, yeh zyada se zyada rakam hai, guarantee nahi."
+    ],
+    [
+     "और तीन किलोवॉट के बाद, सब्सिडी बढ़ती ही नहीं!",
+     "Aur 3 kilowatt ke baad, subsidy badhti hi nahi!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "lines": [
+    [
+     "अब देखिए, नेट मीटर का कमाल।",
+     "Ab dekhiye, net meter ka kamaal."
+    ],
+    [
+     "दिन में सोलर, पहले घर चलाता है।",
+     "Din mein solar, pehle ghar chalata hai."
+    ],
+    [
+     "बची हुई बिजली, ग्रिड में जाती है, और मीटर उसे गिनता है।",
+     "Bachi hui bijli, grid mein jaati hai, aur meter use ginta hai."
+    ],
+    [
+     "रात में, घर ग्रिड से बिजली लेता है। मीटर उसे भी गिनता है।",
+     "Raat mein, ghar grid se bijli leta hai. Meter use bhi ginta hai."
+    ],
+    [
+     "और यूनिट का पैसा लगता है, सिर्फ़ दोनों के फ़र्क पर।",
+     "Aur unit ka paisa lagta hai, sirf dono ke fark par."
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    [
+     "तो पाँच किलोवॉट से, तीन हज़ार दो सौ चालीस का बिल, रह गया करीब तीन सौ तीस!",
+     "Toh 5 kilowatt se, ₹3,240 ka bill, reh gaya kareeb ₹330!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "साल की बचत, करीब पैंतीस हज़ार रुपये।",
+     "Saal ki bachat, kareeb ₹35,000."
+    ],
+    [
+     "यानी मेरे एक लाख चवालीस हज़ार वापस आएँगे, करीब चार साल में।",
+     "Yaani mere ₹1,44,000 waapas aayenge, kareeb 4 saal mein."
+    ],
+    [
+     "बुरा नहीं है! पर क्या इससे बेहतर हो सकता है?",
+     "Bura nahi hai! Par kya isse behtar ho sakta hai?"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    [
+     "अब थोड़ा लालच! छत बड़ी हो, और दस किलोवॉट लगवा लूँ, तो?",
+     "Ab thoda laalach! Chhat badi ho, aur 10 kilowatt lagwa loon, toh?",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "महीने में, हज़ार यूनिट बनेगी।",
+     "Mahine mein, 1,000 unit banegi."
+    ],
+    [
+     "पाँच सौ यूनिट घर के लिए, और पाँच सौ ग्रिड के लिए।",
+     "500 unit ghar ke liye, aur 500 grid ke liye.",
+     {
+      "take": 1
+     }
+    ],
+    [
+     "आपकी जेब से, तीन लाख चौरानवे हज़ार रुपये।",
+     "Aapki jeb se, ₹3,94,000."
+    ],
+    [
+     "और मीटर का लोड बढ़ा, तो फ़िक्स्ड चार्ज भी बढ़ेगा!",
+     "Aur meter ka load badha, toh fixed charge bhi badhega!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "बची यूनिट का रेट, साढ़े छह रुपये मानें, तो पैसा वापस, करीब सवा छह साल में।",
+     "Bachi unit ka rate, ₹6.50 maane, toh paisa waapas, kareeb sawa 6 saal mein."
+    ],
+    [
+     "पर रेट तीन रुपये ही मिला, तो साढ़े नौ साल!",
+     "Par rate ₹3 hi mila, toh saadhe 9 saal!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "lines": [
+    [
+     "रुकिए...",
+     "Rukiye...",
+     {
+      "pace": 0.95,
+      "gap": 0.35
+     }
+    ],
+    [
+     "अगर मैं, सिर्फ़ तीन किलोवॉट ही लगवाऊँ, तो?",
+     "Agar main, sirf 3 kilowatt hi lagwaun, toh?",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "खर्च, एक लाख अस्सी हज़ार।",
+     "Kharch, ₹1,80,000."
+    ],
+    [
+     "सब्सिडी, एक लाख छप्पन हज़ार तक।",
+     "Subsidy, ₹1,56,000 tak."
+    ],
+    [
+     "जेब से, सिर्फ़ चौबीस हज़ार!",
+     "Jeb se, sirf ₹24,000!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "और साल की बचत, करीब पच्चीस हज़ार सात सौ।",
+     "Aur saal ki bachat, kareeb ₹25,700."
+    ],
+    [
+     "यानी पैसा, एक साल के अंदर वापस!",
+     "Yaani paisa, 1 saal ke andar waapas!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "क्योंकि सब्सिडी, तीन किलोवॉट पर पूरी मिल जाती है,",
+     "Kyunki subsidy, 3 kilowatt par poori mil jaati hai,"
+    ],
+    [
+     "और सोलर, सबसे पहले आपकी महँगी यूनिट काटता है।",
+     "Aur solar, sabse pehle aapki mehngi unit kaatta hai."
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "lines": [
+    [
+     "अब तीनों को, आमने सामने रखते हैं।",
+     "Ab teeno ko, aamne saamne rakhte hain."
+    ],
+    [
+     "लगाने का खर्च।",
+     "Lagane ka kharch."
+    ],
+    [
+     "सब्सिडी की सीमा, तीनों में बराबर।",
+     "Subsidy ki seema, teeno mein barabar."
+    ],
+    [
+     "जेब से सबसे कम, तीन किलोवॉट में।",
+     "Jeb se sabse kam, 3 kilowatt mein."
+    ],
+    [
+     "साल का फ़ायदा सबसे ज़्यादा, दस किलोवॉट में।",
+     "Saal ka fayda sabse zyada, 10 kilowatt mein."
+    ],
+    [
+     "पर पैसा सबसे जल्दी वापस, तीन किलोवॉट में!",
+     "Par paisa sabse jaldi waapas, 3 kilowatt mein!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "और वो, एक लाख बीस हज़ार का सवाल?",
+     "Aur woh, ₹1,20,000 ka sawaal?"
+    ],
+    [
+     "उससे साल की बचत, सिर्फ़ नौ हज़ार बढ़ती है। यानी वापसी में, करीब तेरह साल!",
+     "Usse saal ki bachat, sirf ₹9,000 badhti hai. Yaani waapsi mein, kareeb 13 saal!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "lines": [
+    [
+     "पर कुछ बातें, ध्यान में रखिए।",
+     "Par kuch baatein, dhyan mein rakhiye."
+    ],
+    [
+     "दिल्ली की सब्सिडी न मिली, तो तीन किलोवॉट में भी, करीब चार साल लगेंगे।",
+     "Delhi ki subsidy na mili, toh 3 kilowatt mein bhi, kareeb 4 saal lagenge."
+    ],
+    [
+     "सफ़ाई और मरम्मत का खर्च अलग है।",
+     "Safaai aur marammat ka kharch alag hai."
+    ],
+    [
+     "इन्वर्टर, दस से बारह साल में बदलना पड़ता है।",
+     "Inverter, 10 se 12 saal mein badalna padta hai."
+    ],
+    [
+     "और दिल्ली पोर्टल पर, आखिरी तारीख अट्ठाईस फ़रवरी, दो हज़ार सत्ताईस है।",
+     "Aur Delhi portal par, aakhri tareekh 28 February, 2027 hai."
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "lines": [
+    [
+     "तो देखा आपने? बड़ा सोलर सिस्टम, हर बार सबसे जल्दी पैसा वापस नहीं दिलाता।",
+     "Toh dekha aapne? Bada solar system, har baar sabse jaldi paisa waapas nahi dilata."
+    ],
+    [
+     "इस उदाहरण में, तीन किलोवॉट का पैसा जल्दी वापस आता है,",
+     "Is udaharan mein, 3 kilowatt ka paisa jaldi waapas aata hai,"
+    ],
+    [
+     "जबकि पाँच किलोवॉट से, बिजली का बिल ज़्यादा कम हो सकता है।",
+     "Jabki 5 kilowatt se, bijli ka bill zyada kam ho sakta hai."
+    ],
+    [
+     "मैंने तो फ़ैसला कर लिया। तीन किलोवॉट!",
+     "Maine toh faisla kar liya. 3 kilowatt!",
+     {
+      "temperature": 0.9
+     }
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "lines": [
+    [
+     "अब आपकी बारी!",
+     "Ab aapki baari!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "अपना शहर, और महीने की बिजली खपत, कमेंट में लिखिए।",
+     "Apna sheher, aur mahine ki bijli khapat, comment mein likhiye."
+    ],
+    [
+     "अगला हिसाब, आपके शहर का भी हो सकता है!",
+     "Agla hisaab, aapke sheher ka bhi ho sakta hai!",
+     {
+      "temperature": 0.9
+     }
+    ],
+    [
+     "ऐसे ही आसान हिसाब के लिए, इन्फ़ो कैप्सूल फ़ॉर यू को सब्सक्राइब कीजिए!",
+     "Aise hi aasaan hisaab ke liye, Infocapsule4u ko subscribe kijiye!"
+    ]
+   ]
+  }
+ ]
+}
