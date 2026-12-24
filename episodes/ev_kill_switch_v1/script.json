@@ -1,0 +1,13 @@
+[
+{"id":"hook","tts":"सोचो, आप गाड़ी चला रहे हो... और कोई अजनबी, अपने phone से, उसे बंद कर दे!","cap":"Socho, aap gaadi chala rahe ho... aur koi ajnabi, apne phone se, use band kar de!"},
+{"id":"delhi","tts":"ये film नहीं है। July में, Delhi में, चलते हुए, ई-रिक्शा, अचानक बीच सड़क पे रुक गए।","cap":"Yeh film nahi hai. July mein, Delhi mein, chalte hue e-rickshaw achanak beech sadak pe ruk gaye."},
+{"id":"app","tts":"वजह क्या थी? एक Chinese battery app. Bluetooth से battery ढूंढो, और एक tap में power cut!","cap":"Wajah kya thi? Ek Chinese battery app. Bluetooth se battery dhoondho, aur ek tap mein power cut!"},
+{"id":"pass","tts":"Police के मुताबिक, app में password protection ही नहीं था।","cap":"Police ke mutabik, app mein password protection hi nahi tha."},
+{"id":"bms","tts":"ये सब होता है BMS से, यानी battery का दिमाग। वही decide करता है, battery कब चलेगी, और कब बंद होगी।","cap":"Yeh sab hota hai BMS se, yaani battery ka dimaag. Wahi decide karta hai, battery kab chalegi, aur kab band hogi."},
+{"id":"grid","tts":"अब ऐसी ही बड़ी batteries, हमारे पावर ग्रिड में भी लग रही हैं। अगर वहां कोई छुपा हुआ kill switch निकला, तो?","cap":"Ab aisi hi badi batteries, hamare power grid mein bhi lag rahi hain. Agar wahan koi chhupa hua kill switch nikla, toh?"},
+{"id":"govt","tts":"इसलिए, Mint की report के मुताबिक, सरकारी working group सिर्फ Indian BMS की सिफारिश कर सकता है। पहले ग्रिड, फिर शायद ई-वी।","cap":"Isliye, Mint ki report ke mutabik, sarkari working group sirf Indian BMS ki sifarish kar sakta hai. Pehle grid, phir shayad EV."},
+{"id":"draft","tts":"पर ध्यान रहे, ये, अभी, एक proposal है, कानून नहीं।","cap":"Par dhyan rahe, yeh abhi ek proposal hai, kanoon nahi."},
+{"id":"truth","tts":"और सच ये है... सिर्फ Made in India लिखने से battery safe नहीं होती... Software की testing भी ज़रूरी है।","cap":"Aur sach yeh hai, sirf Made in India likhne se battery safe nahi hoti. Software ki testing bhi zaroori hai."},
+{"id":"tip","tts":"आपकी battery में Bluetooth है? तो dealer से उसका default password, आज ही बदलवाओ।","cap":"Aapki battery mein Bluetooth hai? Toh dealer se uska default password, aaj hi badalwao."},
+{"id":"cta","tts":"आपकी ई-वी कितनी safe है? Comment में बताओ, और follow करो Infocapsule for you.","cap":"Aapki EV kitni safe hai? Comment mein batao, aur follow karo Infocapsule4u."}
+]
