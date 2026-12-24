@@ -90,7 +90,7 @@ class Skit:
             if i % 3: x = math.sin(a) * .262; o.location = (x, -math.cos(a) * .262 - .012, .24 - .30 * v); o.rotation_euler = (0, 0, 0); o.scale = (1.15,) * 3        # runs down the face
             else: o.location = (math.sin(a) * (.26 + .55 * v), -.2, .24 + .75 * v - 1.25 * v * v); o.rotation_euler = (0, a * 2.0, 0); o.scale = (1.5,) * 3       # flies off
     def wind(s, u, k, on):
-        for i, o in enumerate(s.g.swirl): v = (u * .62 + i / 6) % 1; o.hide_render = on < .5 or u < .45; x = (i % 3 - 1) * .52; o.location = (x + .35 + .10 * math.sin(i * 3), 1.05 - 1.7 * v, 2.62 - 1.55 * v); o.rotation_euler = (0, .9 + .25 * math.sin(i), 0); o.scale = (.35 + .75 * math.sin(math.pi * min(1, v * 1.15)) ** .8,) * 3
+        for i, o in enumerate(s.g.swirl): v = (u * .62 + i / 6) % 1; o.hide_render = on < .5 or u < .45 or (i % 3 < 2 and v > .52); x = (i % 3 - 1) * .52; o.location = (x + .35 + .10 * math.sin(i * 3), 1.05 - 1.7 * v, 2.62 - 1.55 * v); o.rotation_euler = (0, .9 + .25 * math.sin(i), 0); o.scale = (.35 + .75 * math.sin(math.pi * min(1, v * 1.15)) ** .8,) * 3
     def snow(s, t, amount):
         for i, (o, x, y, ph, sp) in enumerate(s.g.flakes): v = (t * .42 * sp + ph) % 1; o.hide_render = i / len(s.g.flakes) > amount; o.location = (x + .16 * math.sin(6 * v + i), y, 3.5 - 3.5 * v); o.scale = (.75 + .6 * ph,) * 3
     def fallen(s, c):
