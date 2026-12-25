@@ -48,5 +48,41 @@
   "2 fans at 50 W and 4 lamps at 10 W for 4 hours: 140 W, 560 Wh, 0.56 kWh delivered to the appliances",
   "No battery size is recommended",
   "The two waves and both houses are simple drawings, not wiring diagrams"
+ ],
+ "short_title": "5 kW सोलर, कड़क धूप, फिर भी घर में अंधेरा! धोखा? 😡 | राजू का हिसाब #shorts",
+ "short_description": [
+  "छत पर 5 किलोवॉट सोलर, सिर पर आग बरसाती धूप, और पंखा बंद! इंस्टॉलर ने चूना लगाया, या राजू ने एक लाइन पढ़ी ही नहीं? जानिए कि बिजली जाते ही ऑन ग्रिड सोलर क्यों रुकता है, सामने वाले घर का पंखा कैसे चल रहा है, और कोटेशन पर कौन से 3 जवाब लिखवाने हैं।",
+  "घर, गली और कोटेशन काल्पनिक हैं और चित्र सरल किए गए हैं। पावर कट में भी धूप में पैनल और उनकी तारें मत छुइए; जाँच और इंस्टॉलेशन योग्य सोलर तकनीशियन से ही करवाइए।"
+ ],
+ "short_assumptions": [
+  "The 5 kW quotation, the street and both houses are invented",
+  "The two waves and the house with a battery are simple drawings, not wiring diagrams",
+  "No battery size is recommended"
+ ],
+ "short_sources": [
+  {
+   "name": "US DOE, Solar and Resilience Basics",
+   "url": "https://www.energy.gov/cmei/systems/solar-and-resilience-basics",
+   "use": "grid-tied solar stops in an outage; backup needs a system that can separate itself",
+   "checked": "December 2026, through web search"
+  },
+  {
+   "name": "US DOE, On the Road to Resilience with Rooftop Solar",
+   "url": "https://www.energy.gov/cmei/articles/road-resilience-rooftop-solar",
+   "use": "the same point, for homes",
+   "checked": "December 2026, through web search"
+  },
+  {
+   "name": "Delhi Solar Portal, FAQ",
+   "url": "https://solar.delhi.gov.in/solar/faq",
+   "use": "a grid-connected system feeds power as long as the grid is available",
+   "checked": "December 2026, the page itself was read"
+  },
+  {
+   "name": "US DOE, Solar Integration: Inverters and Grid Services Basics",
+   "url": "https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics",
+   "use": "a grid-following inverter needs the signal of the grid; solar with a battery can run on its own if designed to",
+   "checked": "December 2026, through web search"
+  }
  ]
 }

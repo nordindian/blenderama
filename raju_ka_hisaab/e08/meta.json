@@ -1,8 +1,70 @@
-{"title": "रात में सोलर पैनल बिजली बनाते हैं? फिर पंखा कैसे चल रहा है? | राजू का हिसाब",
- "description": ["रात के 11 बजे, सोलर 0 W, घर में बैटरी नहीं, फिर भी पंखा चल रहा है! राजू ने पहले चाँद से पूछा, फिर मीटर से। देखिए दिन की 10 यूनिट में से 4 घर में, 6 बाहर, और रात में 5 यूनिट ग्रिड से वापस कैसे आती हैं, और 0 यूनिट का मतलब ₹0 क्यों नहीं है।", "10, 4, 6 और 5 यूनिट काल्पनिक उदाहरण हैं, और नेट मीटरिंग भी एक सरल उदाहरण है। क्रेडिट, भुगतान की दर और फ़िक्स्ड चार्ज आपके राज्य और आपके कनेक्शन के नियम तय करते हैं।"],
- "chapters": ["आधी रात का रहस्य", "सूरज की जगह चाँद?", "दस में से चार", "रात की रसीद", "एक यूनिट बची, तो पैसे मिलेंगे?", "कल की पहेली"],
- "tags": ["#राजूकाहिसाब", "#SolarPanel", "#InfoCapsule4U"], "pin": "धूप थी, फिर भी पंखा रुक गया। गड़बड़ पैनल में थी या कहीं और? अपना जवाब लिखिए!",
- "sources": [{"name": "Delhi Solar Portal, FAQ", "url": "https://solar.delhi.gov.in/solar/faq", "use": "generation by day; the rest of the load is served from the grid", "checked": "December 2026, the page itself was read"},
-  {"name": "Delhi net metering regulations 2014, regulation on energy accounting (PDF page 6)", "url": "https://solar.delhi.gov.in/public/assets/solar/1-Renewable-Energy-Net-Metering-Regulations2014.pdf#page=6", "use": "surplus carried forward as energy credit; only a historical example, current rules are not promised", "checked": "December 2026, the PDF itself was read"},
-  {"name": "US DOE, solar radiation basics", "url": "https://www.energy.gov/cmei/systems/solar-radiation-basics", "use": "direct and diffuse sunlight", "checked": "named in the brief; the page cannot be opened from the work computer"}],
- "assumptions": ["10 units from solar to the house in a day, 4 used at once, 6 exported, 5 imported at night", "One-for-one net metering inside one settlement window", "No figure is given for moonlight: only that a normal roof system makes no useful power from it"]}
+{
+ "title": "रात में सोलर पैनल बिजली बनाते हैं? फिर पंखा कैसे चल रहा है? | राजू का हिसाब",
+ "description": [
+  "रात के 11 बजे, सोलर 0 W, घर में बैटरी नहीं, फिर भी पंखा चल रहा है! राजू ने पहले चाँद से पूछा, फिर मीटर से। देखिए दिन की 10 यूनिट में से 4 घर में, 6 बाहर, और रात में 5 यूनिट ग्रिड से वापस कैसे आती हैं, और 0 यूनिट का मतलब ₹0 क्यों नहीं है।",
+  "10, 4, 6 और 5 यूनिट काल्पनिक उदाहरण हैं, और नेट मीटरिंग भी एक सरल उदाहरण है। क्रेडिट, भुगतान की दर और फ़िक्स्ड चार्ज आपके राज्य और आपके कनेक्शन के नियम तय करते हैं।"
+ ],
+ "chapters": [
+  "आधी रात का रहस्य",
+  "सूरज की जगह चाँद?",
+  "दस में से चार",
+  "रात की रसीद",
+  "एक यूनिट बची, तो पैसे मिलेंगे?",
+  "कल की पहेली"
+ ],
+ "tags": [
+  "#राजूकाहिसाब",
+  "#SolarPanel",
+  "#InfoCapsule4U"
+ ],
+ "pin": "धूप थी, फिर भी पंखा रुक गया। गड़बड़ पैनल में थी या कहीं और? अपना जवाब लिखिए!",
+ "sources": [
+  {
+   "name": "Delhi Solar Portal, FAQ",
+   "url": "https://solar.delhi.gov.in/solar/faq",
+   "use": "generation by day; the rest of the load is served from the grid",
+   "checked": "December 2026, the page itself was read"
+  },
+  {
+   "name": "Delhi net metering regulations 2014, regulation on energy accounting (PDF page 6)",
+   "url": "https://solar.delhi.gov.in/public/assets/solar/1-Renewable-Energy-Net-Metering-Regulations2014.pdf#page=6",
+   "use": "surplus carried forward as energy credit; only a historical example, current rules are not promised",
+   "checked": "December 2026, the PDF itself was read"
+  },
+  {
+   "name": "US DOE, solar radiation basics",
+   "url": "https://www.energy.gov/cmei/systems/solar-radiation-basics",
+   "use": "direct and diffuse sunlight",
+   "checked": "named in the brief; the page cannot be opened from the work computer"
+  }
+ ],
+ "assumptions": [
+  "10 units from solar to the house in a day, 4 used at once, 6 exported, 5 imported at night",
+  "One-for-one net metering inside one settlement window",
+  "No figure is given for moonlight: only that a normal roof system makes no useful power from it"
+ ],
+ "short_title": "सोलर 0, बैटरी 0, फिर भी पंखा फुल स्पीड! घर में भूत? 👻 | राजू का हिसाब #shorts",
+ "short_description": [
+  "रात के 11 बजे सोलर ज़ीरो, बैटरी ज़ीरो, फिर भी पंखा फुल स्पीड! राजू ने पहले चाँद से पूछा, फिर मीटर की कॉपी खोली। दिन में 6 यूनिट बाहर, रात में 5 यूनिट वापस, और 0 यूनिट का मतलब ₹0 क्यों नहीं होता।",
+  "10, 4, 6 और 5 यूनिट काल्पनिक उदाहरण हैं, और एक के बदले एक वाली नेट मीटरिंग भी। क्रेडिट, भुगतान की दर और बाकी चार्ज आपके राज्य और कनेक्शन के नियम तय करते हैं।"
+ ],
+ "short_assumptions": [
+  "10 units from solar to the house in a day, 4 used at once, 6 exported, 5 imported at night",
+  "One-for-one net metering inside one settlement window",
+  "No figure is given for moonlight: only that a normal roof system makes no useful power from it"
+ ],
+ "short_sources": [
+  {
+   "name": "Delhi Solar Portal, FAQ",
+   "url": "https://solar.delhi.gov.in/solar/faq",
+   "use": "generation by day; the rest of the load is served from the grid",
+   "checked": "December 2026, the page itself was read"
+  },
+  {
+   "name": "Delhi net metering regulations 2014, regulation on energy accounting (PDF page 6)",
+   "url": "https://solar.delhi.gov.in/public/assets/solar/1-Renewable-Energy-Net-Metering-Regulations2014.pdf#page=6",
+   "use": "surplus carried forward as energy credit; only a historical example, current rules are not promised",
+   "checked": "December 2026, the PDF itself was read"
+  }
+ ]
+}

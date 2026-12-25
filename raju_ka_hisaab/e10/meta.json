@@ -42,5 +42,29 @@
   "Compressor only, one invented hour: A 1,600 W for 30 minutes = 0.8 units; B 600 W on average for 60 minutes = 0.6 units",
   "Labels of 1,100 and 900 units a year, price gap ₹8,000, ₹8 a unit: ₹1,600 a year, 5 years",
   "Guest room: 80 units a year, ₹640, 12.5 years; not a promise about the life of the machine"
+ ],
+ "short_title": "आधा घंटा vs 1 घंटा: किस AC ने ज़्यादा बिजली पी? सब गलत! 🤯 | राजू का हिसाब #shorts",
+ "short_description": [
+  "एक AC का कम्प्रेसर आधा घंटा चला, दूसरे का पूरा एक घंटा। ज़्यादा बिजली किसने पी? राजू ने झट से जवाब दिया और अपना समोसा हार गया! इन्वर्टर AC असल में क्या बदलता है, और ₹8,000 ज़्यादा देने पर 5 साल कब साढ़े 12 साल बन जाते हैं।",
+  "1,600 W, 600 W, 1,100 और 900 यूनिट और ₹8,000 का फ़र्क काल्पनिक उदाहरण हैं; बिजली ₹8 प्रति यूनिट मानी है। शर्त में सिर्फ़ कम्प्रेसर गिना है, दो AC की ठंडक की बराबर तुलना नहीं है।"
+ ],
+ "short_assumptions": [
+  "Compressor only, one invented hour: A 1,600 W for 30 minutes = 0.8 units; B 600 W on average for 60 minutes = 0.6 units",
+  "Labels of 1,100 and 900 units a year, price gap ₹8,000, ₹8 a unit: ₹1,600 a year, 5 years",
+  "Guest room: 80 units a year, ₹640, 12.5 years; not a promise about the life of the machine"
+ ],
+ "short_sources": [
+  {
+   "name": "Down To Earth, what the star label of an air conditioner tells you",
+   "url": "https://www.downtoearth.org.in/energy/what-is-the-star-rating-label-of-an-air-conditioner-telling-you",
+   "use": "ISEER and the yearly units on the label",
+   "checked": "December 2026, through web search"
+  },
+  {
+   "name": "Daikin India, which is better, normal AC or inverter AC",
+   "url": "https://www.daikinindia.com/blog-details/which-better-normal-ac-or-inverter-ac",
+   "use": "fixed speed switches on and off, inverter changes the speed of the compressor; principle only",
+   "checked": "December 2026, through web search"
+  }
  ]
 }

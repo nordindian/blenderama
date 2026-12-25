@@ -12,6 +12,7 @@ def group(n): s = str(n); return s if n < 1000 else (lambda h: ','.join([h[max(0
 def number(ws):
     """The value of a run of number words, as it is written."""
     if 'दशमलव' in ws: k = ws.index('दशमलव'); return number(ws[:k])[0] + '.' + ''.join(str(W[w]) for w in ws[k + 1:]), 0
+    if ws == ['साढ़े']: return ws[0]            # the number itself comes with the next word
     if ws[0] in ('ढाई', 'साढ़े', 'डेढ़'): x = {'ढाई': 2.5, 'डेढ़': 1.5}.get(ws[0]) or W[ws[1]] + .5; m = W.get(ws[-1], 1) if ws[-1] in ('सौ', 'हज़ार') else 1; x *= m; return group(int(x)) if x == int(x) else f'{x:g}', x
     t = c = 0
     for w in ws:
