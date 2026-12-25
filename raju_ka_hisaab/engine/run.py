@@ -65,11 +65,18 @@ class Episode:
         if not small: ok = all(os.path.exists(place(i, w)) for i in range(1, s.ns + 1) for w in whos); status(s.n, 'render', ok=ok, note='' if ok else f'{done[0]}/{total}')
     def join(s, parts, wav, out, args, T):
         lst = f'{s.work}/{os.path.basename(out)}.txt'; open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts)); tmp = f'{s.work}/{os.path.basename(out)}.part.mp4'
-        sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', *args, '-c:a', 'aac', '-b:a', '192k', '-ar', 48000, '-t', f'{T:.3f}', '-movflags', '+faststart', tmp); os.remove(lst); shutil.move(tmp, out)
+        sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', 0, '-i', lst, '-i', s.aac(wav), '-map', '0:v', '-map', '1:a', *args, '-c:a', 'copy', '-t', f'{T:.3f}', '-movflags', '+faststart', tmp); os.remove(lst); shutil.move(tmp, out)
     def length(s, sc=None): return sum(s.info(i)['frames'] for i in sc or range(1, s.ns + 1)) / FPS
     def preview(s):
         if not s.a.scenes or not os.path.exists(f'{s.work}/mix.wav'): s.sound()
         assert s.sc == list(range(s.sc[0], s.sc[-1] + 1)); s.scenes('A', True); wav = f'{s.work}/part.wav'; sh('ffmpeg', '-v', 'error', '-y', '-ss', s.length(range(1, s.sc[0])), '-i', f'{s.work}/mix.wav', wav); s.join([f'{s.work}/preview/A_s{i:02d}.mp4' for i in s.sc], wav, f'{s.work}/preview.mp4', ['-c:v', 'copy'], s.length(s.sc)); print(f'{s.work}/preview.mp4')
+    def aac(s, wav):
+        """The sound as AAC. Encoding can lift single peaks by more than 1 dB, so it is measured afterwards and limited a little lower until it fits."""
+        out = wav[:-4] + '.m4a'
+        for lim in (None, .75, .68, .60, .52):
+            sh('ffmpeg', '-v', 'error', '-y', '-i', wav, *(['-af', f'alimiter=limit={lim}:level=0'] if lim else []), '-c:a', 'aac', '-b:a', '192k', '-ar', 48000, out); e = subprocess.run(['ffmpeg', '-nostats', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; pk = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1]); print(f'E{s.n:02d}: AAC, limiter {lim}, true peak {pk} dBTP', flush=True)
+            if pk <= -1.0: return out
+        raise SystemExit(f'E{s.n:02d}: the encoded sound still peaks at {pk} dBTP')
     def film(s, whos):
         for w in whos:
             parts = [s.seg(i, w) for i in range(1, s.ns + 1)]; out = s.film_path(w); key = hashlib.sha1((''.join(map(os.path.basename, parts)) + hashlib.sha1(open(f'{s.work}/mix.wav', 'rb').read()).hexdigest()).encode()).hexdigest()[:16]; old = json.load(open(SF)).get(str(s.n), {}).get('film' if w == 'A' else 'film_no_raju', {}) if os.path.exists(SF) else {}
