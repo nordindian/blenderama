@@ -63,11 +63,11 @@ def s4(c, D):       # 0.8 against 0.6 units
     def panel_(k, x, col, nme, t, t0, tw, tn, watt, mins, val):
         s = pop(t, t0)
         if not s: return
-        card(k, x, .445, .50, .54, PAPER, s, 3, .04); card(k + 'h', x, .665, .48, .10, col, s, 5, .03, None); T(nme, x, .665, .065, WHT, s, layer=9, k=k); T(watt, x, .545, .092, INK, s * pop(t, tw), layer=9, k=k); T('× ' + mins, x, .435, .075, GREY, s * pop(t, tw + .25), layer=9, k=k); u = pop(t, tn); u and (T(val, x, .305, .15 * pulse(t, tn + .1, .15), col, s * u, layer=9, k=k), T('यूनिट', x, .205, .055, INK, s * u, layer=9, k=k))
+        card(k, x, .445, .50, .54, PAPER, s, 3, .04); card(k + 'h', x, .665, .48, .10, col, s, 5, .03, None); T(nme, x, .665, .065, WHT, s, layer=9, k=k); T(watt, x, .556, .080, INK, s * pop(t, tw), layer=9, k=k); T('× ' + mins, x, .472, .062, GREY, s * pop(t, tw + .25), layer=9, k=k); u = pop(t, tn); u and (T(val, x, .368, .132 * pulse(t, tn + .1, .15), col, s * u, layer=9, k=k), T('यूनिट', x, .265, .058, INK, s * u, layer=9, k=k))
     def f(t):
         i = go(t, D, (-1, 0, 1.70, 7.2, 6.8), (less, 200, 1.70, 5.2, 4.7), (lost, 400, 1.55, 5.2, 4.7)); raju.pose(t)
         if i == 0:
-            duo(t, 0, 1, .5, .3, 0, .95, 1.05); panel_('pa', -.27, CA, 'A: आधा घंटा', t, pa, wa, na, '1,600 W', '½ घंटा', '0.8'); panel_('pb', .27, CB, 'B: पूरा घंटा', t, pb, wb, nb, '600 W', '1 घंटा', '0.6'); title('अब असली हिसाब!', t, -.2, pa, INK, YEL, .12); title('A ने पी: 0.8', t, na, pb, WHT, CA, .13); title('A: आधा घंटा', t, pa, na, WHT, CA, .13); title('B: पूरा 1 घंटा', t, pb, nb, WHT, CB, .13); title('B ने पी: सिर्फ़ 0.6!', t, nb, 1e9, WHT, CB, .11); memo('काल्पनिक घंटा, सिर्फ़ कम्प्रेसर', t, .3, 1e9, .140)
+            duo(t, 0, 1, .5, .3, 0, .95, 1.05); panel_('pa', -.27, CA, 'A: आधा घंटा', t, pa, wa, na, '1,600 W', '½ घंटा', '0.8'); panel_('pb', .27, CB, 'B: पूरा घंटा', t, pb, wb, nb, '600 W', '1 घंटा', '0.6'); title('अब असली हिसाब!', t, -.2, pa, INK, YEL, .12); title('A ने पी: 0.8', t, na, pb, WHT, CA, .13); title('A: आधा घंटा', t, pa, na, WHT, CA, .13); title('B: पूरा 1 घंटा', t, pb, nb, WHT, CB, .13); title('B ने पी: सिर्फ़ 0.6!', t, nb, 1e9, WHT, CB, .11); memo('काल्पनिक घंटा, सिर्फ़ कम्प्रेसर', t, .3, 1e9, .128)
         elif i == 1: title('ज़्यादा देर, कम बिजली!', t, less, lost, WHT, GRN, .092); T('0.6 < 0.8', 0, .48, .22, WHT, pop(t, less + .3)); burst(t, less, YEL, 0, .4)
         else: dk.pose(t); bowl('ch', (400.05, -1.3, Z), s=2.2); u = min(1, (t - lost) / .5); SAMOSA.put('sm', dk.L + V((0, -.10, .02 + .12 * math.sin(PI * u))), .2, 1.5); title('मेरा समोसा गया!', t, lost, 1e9, WHT, RED, .125)
     return f, [(0, 'pop'), (pa, 'card'), (wa, 'calc'), (na, 'ding'), (pb, 'card'), (wb, 'calc'), (nb, 'ding'), (less, 'tada'), (lost, 'sad')]
