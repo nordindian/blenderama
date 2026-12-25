@@ -1,15 +1,25 @@
 # Short: EV kill switch
 
-**Title:** Kisi aur ka phone, aapki gaadi BAND! 😱 #shorts
-**Other option:** Ek tap... aur e-rickshaw STATUE! 🛺 #shorts
+## Title
+Ek tap aur E-Rickshaw BAND! 😱 EV Kill Switch ka sach
 
-**Description**
-July 2026 mein Delhi mein chalte hue e-rickshaw ek battery app se band kiye gaye. BMS kya hai, sarkar kya soch rahi hai, aur aapko abhi kya karna chahiye.
-Dhyan rahe: sirf Indian BMS wali baat abhi proposal hai, kanoon nahi.
+## Description
+Kisi aur ka phone, ek tap... aur aapki gaadi band? 😱
+July 2026 mein Delhi mein chalte hue e-rickshaw ek battery app se band kiye gaye. Asli khel BMS ka hai, yaani battery ka dimaag.
 
-Sources:
-- https://www.industryodisha.com/india/india-may-require-locally-made-battery-systems-to-protect-power-grid (Mint ki report ke hawale se)
-- https://www.moneylife.in/article/batbms-lossigy-and-epochiion-govt-cracks-down-on-chinese-battery-apps-after-videos-show-erickshaws-remotely-disabled/80965.html
-- https://www.theweek.in/news/india/2026/07/03/how-a-battery-management-app-is-being-used-to-shut-down-e-rickshaws-police-launch-probe-in-delhi.html
+✅ Bluetooth wali battery hai? Dealer se default password aaj hi badalwao.
+⚠️ "Sirf Indian BMS" abhi PROPOSAL hai, kanoon nahi.
 
-#EV #ERickshaw #BMS #Infocapsule4u
+Aapki EV mein Bluetooth hai? Comment mein YES ya NO likho (password mat likhna 😅)
+
+Sources: Mint ki report (via Industry Odisha, 23 Dec 2026), PIB / MeitY, The Week (3 July 2026)
+
+#EV #ERickshaw #Infocapsule4u
+
+## Tags
+ev kill switch, e rickshaw band, e rickshaw app, battery app se e rickshaw band, bms kya hai, battery management system, bat bms app, ev battery safety, ev hacking, e rickshaw battery, bluetooth battery, electric scooter battery, ev news hindi, delhi e rickshaw, made in india bms, infocapsule4u
+
+## Pinned comment
+Aapki EV ki battery mein Bluetooth hai? YES / NO 👇 (Password mat likhna 😅)
+Update: Sarkar ne July mein aisi battery apps ko app stores se hatane ka order diya tha. Phir bhi default password zaroor badalwao.
+Sources: pib.gov.in/PressReleasePage.aspx?PRID=2287651 | industryodisha.com (23 Dec 2026)
