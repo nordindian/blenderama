@@ -96,7 +96,7 @@ if __name__ == '__main__':
     x, _, y = (a.ep or sys.exit('--ep 2 or --ep 2-10')).partition('-'); whos = {'on': 'A', 'off': 'B', 'both': 'AB'}[a.raju]
     for n in range(int(x), int(y or x) + 1):
         e = Episode(n, a)
-        if a.step == 'final' and not os.path.exists(f"{e.dir}/{'short' if e.short else 'story'}.py"): print(f'E{n:02d}: no scenes written yet'); continue
+        if a.step == 'final' and not os.path.exists(f"{SERIES}/e{n:02d}/{'short' if e.short else 'story'}.py"): print(f'E{n:02d}: no scenes written yet'); continue
         if a.step == 'final': e.voice(); e.build(); e.sound(); e.scenes(whos); e.film(whos); e.srt(); e.thumb(); e.check()
         elif a.step == 'render': e.scenes(whos)
         elif a.step == 'film': e.film(whos)
