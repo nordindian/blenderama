@@ -1,0 +1,39 @@
+{
+ "title": "पेट्रोल या EV? ₹3 लाख का फ़र्क कितने km में बराबर? | राजू का हिसाब",
+ "description": [
+  "राजू और उसकी बहन एक ही शोरूम गए, वही दो कारें देखीं, और दोनों का जवाब उल्टा निकला! राजू के लिए पेट्रोल सस्ती, बहन के लिए इलेक्ट्रिक। और मज़े की बात: गणित में दोनों पास। इस वीडियो में देखिए कि महीने के किलोमीटर और चार्जिंग की जगह से जवाब कैसे पलट जाता है।",
+  "वीडियो की सारी कीमतें मान कर ली गई हैं: पेट्रोल कार ₹10 लाख, EV ₹13 लाख, पेट्रोल ₹100/लीटर, 20 किमी/लीटर, 100 किमी पर 15 यूनिट, घर पर ₹8 और बाहर ₹20 प्रति यूनिट। हिसाब सिर्फ़ खरीद और ऊर्जा का है; ब्याज, चार्जर, बीमा, सर्विस और बेचने की कीमत अलग से जोड़िए।"
+ ],
+ "chapters": [
+  "एक शोरूम, दो जवाब",
+  "₹3 लाख ज़्यादा क्यों?",
+  "100 किमी का खर्च: ₹500 या ₹120",
+  "राजू: 800 किमी महीना",
+  "बहन: 1,600 किमी महीना और बराबरी",
+  "₹20 यूनिट पर जवाब पलटा"
+ ],
+ "tags": [
+  "#राजूकाहिसाब",
+  "#ElectricCar",
+  "#InfoCapsule4U"
+ ],
+ "pin": "आपकी कार महीने में कितने km चलती है, और रात को चार्ज कहाँ होगी? नीचे लिखिए!",
+ "sources": [],
+ "assumptions": [
+  "Petrol car ₹10,00,000, electric car ₹13,00,000 on road (invented, no model named)",
+  "Petrol ₹100 a litre, 20 km a litre; 15 units per 100 km at the home meter, charging losses included",
+  "₹8 a unit at home, ₹20 a unit outside; five years with constant prices",
+  "Only purchase and energy are compared: interest, home charger, insurance, service and resale are named in scene 6 and left out"
+ ],
+ "short_title": "EV के लिए ₹3 लाख ज़्यादा? राजू vs बहन, पैसे किसके डूबे? 🔥 #shorts",
+ "short_description": [
+  "इलेक्ट्रिक कार के लिए ₹3 लाख ज़्यादा? राजू बोला पागल हो क्या, और बहन ने बोलती बंद कर दी! महीने में 800 किमी चलाने वाले राजू के लिए पेट्रोल सस्ती, 1,600 किमी चलाने वाली बहन के लिए EV। और घर पर चार्जर न हो तो जवाब फिर पलट जाता है!",
+  "सारी कीमतें मान कर ली गई हैं: पेट्रोल कार ₹10 लाख, EV ₹13 लाख, पेट्रोल ₹100/लीटर, 20 किमी/लीटर, 100 किमी पर 15 यूनिट, घर पर ₹8 और बाहर ₹20 प्रति यूनिट। हिसाब सिर्फ़ खरीद और ऊर्जा का है; ब्याज, चार्जर, बीमा, सर्विस और बेचने की कीमत अलग से जोड़िए।"
+ ],
+ "short_assumptions": [
+  "Petrol car ₹10,00,000, electric car ₹13,00,000 on road (invented, no model named)",
+  "Petrol ₹100 a litre, 20 km a litre; 15 units per 100 km at the home meter, charging losses included",
+  "₹8 a unit at home, ₹20 a unit outside; five years with constant prices",
+  "Only purchase and energy are compared: interest, insurance and service are named on the screen in scene 6 and left out"
+ ]
+}

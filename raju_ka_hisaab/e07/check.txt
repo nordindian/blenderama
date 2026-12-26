@@ -1,0 +1,13 @@
+E07 checked
+ok    picture: h264 High 1080x1920 yuv420p 30/1
+ok    sound: aac 48000 Hz, 2 channels
+ok    3288 pictures, planned 3288
+ok    length 109.60 s, planned 109.60 s
+ok    loudness -14.3 LUFS
+ok    true peak -2.2 dBTP
+ok    no black pictures
+ok    nothing frozen longer than 1.2 s
+ok    a Short of at most 3 minutes: 109.6 s
+ok    numbers agree with the brief (facts.py)
+ok    every spoken line is a line of the script, or a new hook, call or outro
+ok    every line was heard by speech recognition

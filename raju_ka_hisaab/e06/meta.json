@@ -1,0 +1,52 @@
+{
+ "title": "इलेक्ट्रिक स्कूटर की बैटरी बदलने में ₹60,000? पहले ये जाँचिए | राजू का हिसाब",
+ "description": [
+  "रात के बारह बजे राजू के स्कूटर की वारंटी ख़त्म! सुबह स्कूटर चलेगा या ₹60,000 का बिल आएगा? दो बोतलों से समझिए कि स्क्रीन का 100% और बैटरी की सेहत अलग बातें हैं, वारंटी में कौन सी तीन लाइनें पढ़नी हैं, और बैटरी बदलनी पड़े तो पेट्रोल वाली बचत का क्या होता है।",
+  "₹60,000, ₹1.50 प्रति किमी की बचत और 3.0/2.4 यूनिट की क्षमता सिर्फ़ उदाहरण हैं। आपके स्कूटर का सही खर्च कंपनी के अधिकृत सर्विस सेंटर के लिखित कोटेशन से पता चलेगा। Ather Eight70 का ज़िक्र सिर्फ़ उदाहरण है, कोई प्रायोजन नहीं; शर्तें कंपनी की वेबसाइट पर देखिए।"
+ ],
+ "chapters": [
+  "आधी रात का अलार्म",
+  "सही कीमत कैसे पता चले?",
+  "100% का धोखा",
+  "वारंटी का कागज़",
+  "₹60,000 का हिसाब",
+  "सुबह का जवाब"
+ ],
+ "tags": [
+  "#राजूकाहिसाब",
+  "#ElectricScooter",
+  "#InfoCapsule4U"
+ ],
+ "pin": "आपका स्कूटर कितने km चला है? कभी बैटरी की जाँच करवाई है? नीचे लिखिए!",
+ "sources": [
+  {
+   "name": "Ather Energy, battery warranty FAQ",
+   "url": "https://www.atherenergy.com/faq/vehicle/ather-battery-warranty",
+   "use": "Eight70: 8 years or 80,000 km, battery health 70 %",
+   "checked": "December 2026, through web search"
+  },
+  {
+   "name": "Autocar Professional, Eight70 launch",
+   "url": "https://www.autocarpro.in/news/ather-energy-launches-eight70-warranty-for-electric-scooter-batteries-123650",
+   "use": "the plan is bought separately",
+   "checked": "December 2026, through web search"
+  }
+ ],
+ "assumptions": [
+  "The maker's price page named in the brief (₹55,000 to ₹75,000) could not be opened from the work computer, so the brief's own fallback paragraph is spoken and no price range is shown",
+  "₹60,000 for a pack is invented and labelled so; saving ₹1.50 a km compared with petrol; 40,000 km and 60,000 km",
+  "3.0 and 2.4 units of usable capacity are an invented test"
+ ],
+ "short_title": "स्क्रीन पर 100%, बैटरी अंदर से बूढ़ी? ₹60,000 का झटका! | राजू का हिसाब #Shorts",
+ "short_description": [
+  "स्कूटर की स्क्रीन 100% दिखाए, तब भी बैटरी की क्षमता घटी हो सकती है। राजू ने दो बोतलों से समझाया, वारंटी की तीन ज़रूरी लाइनें बताईं और हिसाब लगाया कि ₹60,000 का पैक बदलना पड़े तो पेट्रोल वाली बचत का क्या होता है।",
+  "₹60,000 का पैक, ₹1.50 प्रति किमी की बचत, 40,000 और 60,000 किमी, और 3 व 2.4 यूनिट सिर्फ़ उदाहरण हैं। खरीद और बाकी खर्च शामिल नहीं। सही खर्च और बैटरी की सेहत अधिकृत सर्विस सेंटर की जाँच और लिखित कोटेशन से पता चलेगी।"
+ ],
+ "short_sources": [],
+ "short_assumptions": [
+  "₹60,000 for a new pack is invented and labelled so on the screen; real prices depend on model, capacity and service terms",
+  "₹1.50 saved per km compared with petrol; 40,000 km and 60,000 km are examples, not a battery's life",
+  "3 and 2.4 units of usable energy are an invented test: 2.4 / 3 = 80 %",
+  "Purchase price and other running costs are left out"
+ ]
+}
