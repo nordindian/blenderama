@@ -8,12 +8,15 @@ import script
 HOP = 200
 def level(f):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '12000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); n = 12000 // HOP; x = x[:len(x) // n * n].reshape(-1, n); return np.sqrt((x ** 2).mean(1))
-def weight(s): return sum(.35 if c in ' ' else .45 if '\u093c' <= c <= '\u094d' or c in 'ंँः' else 0 if c in ',।?!' else 1 for c in s) + 1e-6
+STOP = ',।?!' + '.' * (LNG == 'te'); X = script.extra(EP)
+def weight(s):
+    if LNG == 'te': return sum(.35 if c in ' ' else 0 if c in ',.?!\u200c' else .45 if '\u0c3e' <= c <= '\u0c56' or '\u0c00' <= c <= '\u0c04' else 1 for c in s) + 1e-6
+    return sum(.35 if c in ' ' else .45 if '\u093c' <= c <= '\u094d' or c in 'ंँः' else 0 if c in ',।?!' else 1 for c in s) + 1e-6
 class Cue:
     def __init__(s, i, ep=EP):
-        d = json.load(open(f'{VOICE_DIR}/timing.json'))['scenes'][i]; s.lines = d['lines']; s.stop = d['end']; e = level(f'{VOICE_DIR}/s{i + 1}.mp3'); s.text = ''; s.map = []
+        s.scene = i + 1; d = json.load(open(f'{VOICE_DIR}/timing.json'))['scenes'][i]; s.lines = d['lines']; s.stop = d['end']; e = level(f'{VOICE_DIR}/s{i + 1}.mp3'); s.text = ''; s.map = []
         for l in s.lines:
-            a, b = l['start'], l['end']; q = [x for x in re.split(r'(?<=[,।?!])\s*', l['text']) if x]; w = np.array([weight(x) for x in q]); quiet = e[int(a * HOP):int(b * HOP)] < .012; gaps = []; k = 0
+            a, b = l['start'], l['end']; q = [x for x in re.split(f'(?<=[{STOP}])\\s*', l['text']) if x]; w = np.array([weight(x) for x in q]); quiet = e[int(a * HOP):int(b * HOP)] < .012; gaps = []; k = 0
             while k < len(quiet):
                 m = k
                 while m < len(quiet) and quiet[m]: m += 1
@@ -28,10 +31,13 @@ class Cue:
                 for ch in x + ' ': s.map.append(u + (v - u) * min(1, c / t)); s.text += ch; c += weight(ch) - 1e-6
         s.map.append(s.stop)
     def _find(s, p, n):
+        if LNG == 'te': import telugu; p = telugu.cue(X, s.scene, p)
         k = -1
         for _ in range(n + 1):
             k = s.text.find(p, k + 1); assert k >= 0, f'not spoken: {p}'
         return k
     def __call__(s, p, n=0): return s.map[s._find(p, n)]
-    def end(s, p, n=0): return s.map[s._find(p, n) + len(p)]
+    def end(s, p, n=0):
+        if LNG == 'te': import telugu; p = telugu.cue(X, s.scene, p)
+        return s.map[s._find(p, n) + len(p)]
     def words(s, i): return s.lines[i]['start'], s.lines[i]['end'], s.lines[i]['text']

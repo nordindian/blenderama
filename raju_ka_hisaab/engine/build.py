@@ -19,6 +19,7 @@ def print_of():
     return h.hexdigest()[:12]
 def build(i, out):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; world.init(); R.SHAPED_FONT = f'{SOLAR}/fonts/Mukta-ExtraBold.ttf'; R.LATIN = R.MERGE = True; R.PFX = f's{i + 1}.'; R.EDGE = 1.70
+    if LNG == 'te': import telugu; R.SHAPED_FONT = f'{SOLAR}/fonts/BalooTammudu2-ExtraBold.ttf'; m = R.__dict__.setdefault('mesh_hi', R.shaped_mesh); R.shaped_mesh = lambda s: m(telugu.sign(cue.X, s), 1.09, 1.42)      # Telugu letters reach further down: smaller, with more room between two lines
     if SHORT: import tall; R.K = 18 / 35; R.EDGE = .53          # tall picture: x runs -.56..+.56, y -1..1
     st = story(); SC = st.SCENES + [tall.endcard if SHORT else props.endcard]; lead = getattr(st, 'LEADS', {}).get(i + 1, LEAD); subs = []
     cam = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera')); sc.collection.objects.link(cam); cam.data.lens = 35; cam.data.sensor_width = 36; cam.data.clip_start = .1; cam.data.clip_end = 300; sc.camera = cam

@@ -7,7 +7,7 @@ def go(t, D, *S):
     """Shots of a tall picture: (when, x, z, distance, distance at the end[, x at the end, z at the end])."""
     return shots(t, D, *[(a, (x, -d, z + .15), (x, 0, z), (e[0] if e else x, -d2, (e[1] if e else z) + .15), (e[0] if e else x, 0, e[1] if e else z)) for a, x, z, d, d2, *e in S])
 def title(s, t, t0=-9, t1=1e9, fg=INK, bg=YEL, size=.105, y=.86, k=''): tag(s, 0, y, size, fg, bg, pop(t, t0, t1) * (pulse(t, t0 + .3, .06) if t > t0 else 1), 14, k=k)
-def memo(s, t, t0=-9, t1=1e9, y=.697): tag(s, 0, y, .038, WHT, INK, pop(t, t0, t1), 6)                       # what is only assumed
+def memo(s, t, t0=-9, t1=1e9, y=.697): tag(s, 0, y - .04 * (LNG == 'te' and y < .6), .038 if LNG == 'hi' else .044, WHT, INK, pop(t, t0, t1), 6)                       # what is only assumed
 def fit(s, size, w, col=INK): return min(size, w / max(1e-6, core.text(nm('t', s, col, ''), s, col)[1]))
 def sheet(k, t, t0, rows, y=.42, w=1.02, h=.5, t1=1e9, col=PAPER, top=None, x=0, layer=3):
     """A sheet on the screen; rows = [(text, dx, dy, size, colour, when), ...], every line fits by itself."""
@@ -19,6 +19,7 @@ def sheet(k, t, t0, rows, y=.42, w=1.02, h=.5, t1=1e9, col=PAPER, top=None, x=0,
 _num = lambda w: w.strip('।,!?') in _c.W or w.strip('।,!?') in ('दशमलव', 'ढाई', 'साढ़े', 'डेढ़')
 def pages(text):
     """[(where the page starts in the line, how it is written in at most two short rows), ...]; numbers are never torn apart."""
+    if LNG == 'te': import telugu; return telugu.pages(_c.X, text)
     w = text.split(' '); out, cur = [], []; show = lambda q: _c.figures(' '.join(q))
     for i, x in enumerate(w):
         if cur and not (_num(cur[-1]) and (_num(x) or x.strip('।,!?') in _c.UNITS)) and (len(show(cur + [x])) > 34 or cur[-1][-1] in '।!?' or (cur[-1][-1] == ',' and len(show(cur + [x])) > 22)): out.append(cur); cur = []

@@ -5,9 +5,9 @@ The voice of the Shorts is livelier than that of the long films (SHORT_VOICE in 
 SHORT_CUT in eNN/voice.py: keep = longest pause inside a line, gap = pause after a line, tempo = faster afterwards, live = how much faster the lively lines are."""
 import argparse, json, sys
 from config import *
-import script, tts
+import script, telugu, tts
 from tts import np, SR, subprocess
-CUT = dict(keep=.32, gap=.50, tempo=1.06, live=.05); OUTRO = 'मज़ा आया? तो इन्फ़ो कैप्सूल फ़ॉर यू को अभी सब्सक्राइब करो! अगला हिसाब और भी तगड़ा है!'
+CUT = dict(keep=.32, gap=.50, tempo=1.06, live=.05); OUTRO = telugu.join(telugu.OUTRO) if LNG == 'te' else 'मज़ा आया? तो इन्फ़ो कैप्सूल फ़ॉर यू को अभी सब्सक्राइब करो! अगला हिसाब और भी तगड़ा है!'
 def tight(x, keep, tempo, floor=.010):
     """Pauses inside a sentence are cut down to `keep` seconds."""
     h = SR // 100; e = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); out = []; i = a = 0; m = int(keep * 100)
@@ -25,7 +25,7 @@ if __name__ == '__main__':
     def words(r):
         if not ref(r): return r
         i, j = r.rstrip('!').split('.'); t = P[int(i) - 1][int(j)]; return t[:-1] + '!' if r[-1] == '!' else t
-    S = [[(words(r), not ref(r)) for r in s] for s in X.SHORT + [[OUTRO]]]; X.LIVELY = tuple(t for s in S for t, n in s if n); new = {t for s in S for t, _ in s if not os.path.exists(f'{tts.C}/{tts.key(t)}.wav') and tts.key(t) not in tts.OLD}; n = sum(len(tts.spoken(r)) for r in new)
+    S = [[(words(r), not ref(r)) for r in s] for s in X.SHORT + [[OUTRO]]]; X.LIVELY = tuple(t for s in (S if LNG == 'hi' else (S[0], S[-1])) for t, n in s if n); new = {t for s in S for t, _ in s if not os.path.exists(f'{tts.C}/{tts.key(t)}.wav') and tts.key(t) not in tts.OLD}; n = sum(len(tts.spoken(r)) for r in new)
     print(f'E{EP:02d} Short: {sum(map(len, S))} lines, {len(new)} new, {n} characters to send (cap {a.cap})')
     if a.estimate: sys.exit()
     if n > a.cap: sys.exit('above the cap: nothing sent')
@@ -34,7 +34,7 @@ if __name__ == '__main__':
     for i, s in enumerate(S):
         L, y, m = [], [], 0
         for r, fresh in s:
-            f = tts.fetch(r); x = tight(tts.clean(f), CUT['keep'], CUT['tempo']); c = lambda s: tts.re.sub(r'[^\u0900-\u093b\u093d-\u097f]', '', s); g = tts.heard(f); h = round(tts.difflib.SequenceMatcher(None, c(r), c(g)).ratio(), 2)
+            f = tts.fetch(r); x = tight(tts.clean(f), CUT['keep'], CUT['tempo']); c = lambda s: tts.re.sub(r'[^\u0900-\u093b\u093d-\u097f\u0c00-\u0c7f]', '', s); g = tts.heard(f); h = round(tts.difflib.SequenceMatcher(None, c(r), c(g)).ratio(), 2)
             if h < .9 or fresh: print(f'{i + 1}.{len(L)} {h:.2f}  SAID {r}\n         HEARD {g}')
             L.append(dict(key=tts.key(r), start=round(m / SR, 3), end=round((m + len(x)) / SR, 3), text=r, heard=h, new=fresh)); g_ = next((v for k, v in X.SHORT_PAUSE.items() if r.endswith(k)), GAP); z = np.zeros(int(SR * g_), np.float32); y += [x, z]; m += len(x) + len(z)
         T.append(dict(lines=L, end=round(m / SR - (.25 if g_ == GAP else 0), 3)))

@@ -9,7 +9,7 @@ import numpy as np
 from config import *
 import script
 SR = 24000; C = f'{CACHE}/tts'; os.makedirs(C, exist_ok=True); os.makedirs(VOICE_DIR, exist_ok=True); TF = f'{VOICE_DIR}/timing.json'; X = script.extra(EP); _, S = script.load(EP)
-VOICE = dict(target_language_code='hi-IN', model='bulbul:v3', speaker='shubh', pace=.98, temperature=.75, speech_sample_rate=SR); LIVE = dict(pace=1.0, temperature=.9)
+VOICE = dict(target_language_code=f'{LNG}-IN', model='bulbul:v3', speaker='shubh', pace=.98, temperature=.75, speech_sample_rate=SR); LIVE = dict(pace=1.0, temperature=.9)
 def key(s): return hashlib.sha1(json.dumps([spoken(s), {**VOICE, **(LIVE if lively(s) else {})}, X.TAKES.get(s, 0)], sort_keys=True).encode()).hexdigest()[:16]
 def lively(s): return s == script.OUTRO or any(s.startswith(k) for k in X.LIVELY)
 def spoken(s):
@@ -41,7 +41,7 @@ def heard(f):
     if not os.path.exists(f + '.txt'):
         k = ['-H', 'api-subscription-key: ' + os.environ['SARVAM_API_KEY']] if os.environ.get('SARVAM_API_KEY') else []
         for a in range(5):
-            r = subprocess.run(['curl', '-sS', '-m', '50', 'https://api.sarvam.ai/speech-to-text', *k, '-F', f'file=@{f};type=audio/wav', '-F', 'model=saarika:v2.5', '-F', 'language_code=hi-IN'], capture_output=True, text=True).stdout
+            r = subprocess.run(['curl', '-sS', '-m', '50', 'https://api.sarvam.ai/speech-to-text', *k, '-F', f'file=@{f};type=audio/wav', '-F', 'model=saarika:v2.5', '-F', f'language_code={LNG}-IN'], capture_output=True, text=True).stdout
             try: h = json.loads(r)['transcript']; break
             except (ValueError, KeyError, TypeError): h = None; time.sleep(4 * (a + 1))      # rate limit: wait, and never keep an empty answer
         if h is None: return '? ' + r[:100]
