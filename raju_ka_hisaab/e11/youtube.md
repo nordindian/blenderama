@@ -32,4 +32,13 @@ Agla prompt: "Is script ki awaaz ke hisaab se honth hilao, captions lagao, aur M
 
 5) API key kabhi repo mein mat daalna. Fork hamesha public hota hai.
 
+SAARE LINKS
+Blender code: github.com/blender/blender
+bpy: pypi.org/project/bpy
+Claude Code: claude.ai/code
+Claude ke daam: claude.com/pricing
+Sarvam AI: docs.sarvam.ai/api/getting-started/pricing
+ElevenLabs ke niyam: elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+Kokoro: huggingface.co/hexgrad/Kokoro-82M
+
 Aap kaunsa character banaoge? 👇
