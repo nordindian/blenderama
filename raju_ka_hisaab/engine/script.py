@@ -27,7 +27,7 @@ def lines(vo):
         out += q
     return out
 def extra(ep):                                  # eNN/voice.py: SAY (pronunciation), LIVELY (lines with more life), PAUSE (seconds after a line), CAPTION (words -> figures), SWAP (checked replacements of lines)
-    f = f'{SERIES}/e{ep:02d}{SUB}/voice.py'; m = type(sys)('voice_x'); m.SAY = {}; m.LIVELY = (); m.PAUSE = {}; m.CAPTION = {}; m.TAKES = {}; m.SWAP = {}; m.SHORT = []; m.SHORT_VOICE = {}; m.SHORT_TAKES = {}; m.SHORT_CUT = {}; m.SHORT_PAUSE = {}
+    f = f'{SERIES}/e{ep:02d}{SUB}/voice.py'; m = type(sys)('voice_x'); m.SAY = {}; m.LIVELY = (); m.PAUSE = {}; m.CAPTION = {}; m.TAKES = {}; m.SWAP = {}; m.SHORT = []; m.SHORT_VOICE = {}; m.SHORT_TAKES = {}; m.SHORT_CUT = {}; m.SHORT_PAUSE = {}; m.SHORT_OUTRO = ''
     if os.path.exists(f): exec(compile(open(f, encoding='utf-8').read(), f, 'exec'), m.__dict__)
     if LNG == 'te' and m.SHORT: import telugu; telugu.prepare(m)
     return m

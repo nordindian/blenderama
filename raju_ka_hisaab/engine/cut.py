@@ -21,7 +21,7 @@ def tight(x, keep, tempo, floor=.010):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--estimate', action='store_true'); ap.add_argument('--cap', type=int, default=1600); a = ap.parse_args(); assert SHORT
-    X = tts.X; CUT.update(X.SHORT_CUT); GAP = CUT['gap']; P = script.load(EP)[1]; ref = lambda r: r[0].isdigit(); tts.VOICE.update(dict(speaker='mohit', pace=1.12, temperature=1.0), **X.SHORT_VOICE); tts.LIVE.update(pace=tts.VOICE['pace'] + CUT['live'], temperature=1.0); X.TAKES = {**X.TAKES, **X.SHORT_TAKES}
+    X = tts.X; OUTRO = X.SHORT_OUTRO or OUTRO; CUT.update(X.SHORT_CUT); GAP = CUT['gap']; P = script.load(EP)[1]; ref = lambda r: r[0].isdigit(); tts.VOICE.update(dict(speaker='mohit', pace=1.12, temperature=1.0), **X.SHORT_VOICE); tts.LIVE.update(pace=tts.VOICE['pace'] + CUT['live'], temperature=1.0); X.TAKES = {**X.TAKES, **X.SHORT_TAKES}
     def words(r):
         if not ref(r): return r
         i, j = r.rstrip('!').split('.'); t = P[int(i) - 1][int(j)]; return t[:-1] + '!' if r[-1] == '!' else t

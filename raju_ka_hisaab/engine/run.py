@@ -20,7 +20,7 @@ def status(ep=None, step=None, **kw):
         s = json.load(open(SF)) if os.path.exists(SF) else {}
         if ep: s.setdefault(str(ep), {}).setdefault(step, {}).update(kw, at=time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())); open(SF + '.part', 'w').write(json.dumps(s, indent=1, sort_keys=True, ensure_ascii=False)); os.replace(SF + '.part', SF)
         rows = ['# राजू का हिसाब: production status', '', 'Written by `engine/run.py` after every step. A tick means: made and checked for the present inputs.', '', '| Episode | ' + ' | '.join(STEPS) + ' | length | size |', '|' + '---|' * (len(STEPS) + 3)]
-        for n, q in [(n, q) for n in range(2, 11) for q in ('', 'te') if not q or f'{n}te' in s]:
+        for n, q in [(n, q) for n in range(2, 12) for q in ('', 'te') if not q or f'{n}te' in s]:
             e = s.get(f'{n}{q}', {}); t = json.load(open(f'{SERIES}/e{n:02d}/script.json'))['title'] if os.path.exists(f'{SERIES}/e{n:02d}/script.json') else ''; mark = lambda k: ('✓' if e[k].get('ok') else e[k].get('note', '…')) if k in e else ''
             f = e.get('film', {}); rows.append(f"| E{n:02d} {'తెలుగు: ' * bool(q)}{t} | " + ' | '.join(mark(k) for k in STEPS) + f" | {f.get('length', '')} | {f.get('size', '')} |")
         open(f'{SERIES}/STATUS.md', 'w').write('\n'.join(rows) + '\n')

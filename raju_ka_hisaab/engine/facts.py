@@ -25,5 +25,7 @@ def e09():
     f = N(fans=2, fan=50, leds=4, led=10, hours=4); f.watts = f.fans * f.fan + f.leds * f.led; f.wh = f.watts * f.hours; assert (f.watts, f.wh, D(f.wh) / 1000) == (140, 560, D('.56')); return f
 def e10():
     f = N(a=D('1.6'), b=D('.6'), ua=1100, ub=900, gap=D(8000), room=D(80)); f.ka = f.a / 2; f.kb = f.b; f.year = (f.ua - f.ub) * RATE; f.years = f.gap / f.year; f.years_room = f.gap / (f.room * RATE); assert (f.ka, f.kb, f.year, f.years, f.years_room, f.room * RATE) == (D('.8'), D('.6'), 1600, 5, D('12.5'), 640); return f
-ALL = {i: globals()[f'e{i:02d}'] for i in range(2, 11)}
+def e11():                                      # what Sarvam's free credit is worth (Dec 2026: 100 rupees at signup, bulbul:v3 at 30 rupees per 10,000 characters)
+    f = N(credit=D(100), price=D(30) / 10000, short=1350); f.cost = f.short * f.price; f.shorts = int(f.credit / f.cost); assert (f.cost, f.shorts) == (D('4.05'), 24); return f
+ALL = {i: globals()[f'e{i:02d}'] for i in range(2, 12)}
 if __name__ == '__main__': [f() for f in ALL.values()]; print('all', len(ALL), 'episodes: the numbers agree with the brief')

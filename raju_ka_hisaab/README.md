@@ -76,6 +76,10 @@ Its voice cost, before anything is sent:
 EP=5 python engine/cut.py --estimate
 ```
 
+## E11: how these films are made
+
+`e11/` is a Short outside the brief: a five-step tutorial with Hinglish captions in Latin letters. What is said and what the caption shows stand side by side in `LINES` in `e11/voice.py`, and `SHORT_OUTRO` there replaces the usual outro. On Linux without a screen the renderer also needs `apt-get install libegl1 libgl1-mesa-dri`.
+
 ## Rules
 
 - The narration is the text of the brief, word for word; a Short uses a selection of those lines plus its own hook, call and outro. The one exception is the price paragraph of E06, where the brief's own fallback is spoken because the price page could not be opened.
